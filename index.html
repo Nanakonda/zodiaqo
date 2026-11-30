@@ -1452,7 +1452,7 @@ function txInit(){
 }
 /* ---------- paid features (paywall) ---------- */
 /* mode: "off" = everything open (until card payments are connected), "preview" = locks shown (?pw=1), "live" = payments on */
-const PW_LIVE=false;
+const PW_LIVE=true;
 const PW={mode:"off",owned:[],promo:null,ctx:null,
   P:{
     asc_natal:{t:"ასცენდენტის დადგენა",k:"single",p:19.90,inc:["asc","natal"],gift:"natal",pop:true,d:"დაბადების დრო არ იცი? ციალი გამოთვლის, დაახლოებით რომელ საათზე დაიბადე და რომელია შენი ასცენდენტი."},
@@ -1573,7 +1573,7 @@ PW.wire=function(){document.addEventListener("click",e=>{const b=e.target.closes
 $("buyX").addEventListener("click",()=>{$("buyBox").hidden=true;});
 $("buyBox").addEventListener("click",e=>{if(e.target.id==="buyBox"||e.target.closest("[data-bclose]")){$("buyBox").hidden=true;return}
   if(e.target.closest("[data-bacct]")){$("buyBox").hidden=true;window.ACCT_OPEN&&window.ACCT_OPEN();return}
-  if(e.target.id==="buyGo"){$("buyMsg").textContent="გადახდის სისტემა ჯერ არ არის მიერთებული.";}});
+  if(e.target.id==="buyGo"){$("buyMsg").textContent="ბარათით გადახდა რამდენიმე დღეში ჩაირთვება. გთხოვ, ცოტა ხანში შემოგვიარე.";}});
 $("buyBox").addEventListener("change",e=>{if(e.target.id==="buyOk")$("buyGo").disabled=!e.target.checked;});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("buyBox").hidden)$("buyBox").hidden=true;});};
 const S=[

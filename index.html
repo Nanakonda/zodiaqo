@@ -1483,7 +1483,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   sumOf(id){const inc=PW.P[id].inc,ids=[...new Set(inc.filter(f=>f!=="asc").map(f=>f==="natal"&&inc.includes("asc")?"asc_natal":PW.F2P[f]))];return ids.reduce((s,x)=>s+PW.P[x].p,0);},
   key(o){if(!o||o.err||!o.pl)return"";return [o.Y,o.M,o.D,(+o.pl.lat).toFixed(2),(+o.pl.lo).toFixed(2)].join("|");},
   pkey(ks){return [...ks].sort().join("~");},
-  has(feat,keys){if(PW.mode==="off"||PW.admin)return true;if(!keys||!keys.length||keys.some(k=>!k))return false;
+  has(feat,keys){if(PW.mode==="off"||(PW.admin&&!PW.asUser))return true;if(!keys||!keys.length||keys.some(k=>!k))return false;
     return PW.owned.some(o=>{const pr=PW.P[o.product_id];if(!pr||!pr.inc.includes(feat))return false;
       if(pr.k==="bundle")return keys.includes(o.chart_key);
       if(pr.k==="pair")return keys.length===2&&o.chart_key===PW.pkey(keys);
@@ -1580,6 +1580,7 @@ PW.checkRet=async function(){const id=PW.ret;PW.ret=null;if(!id||!ACCT.sb||!ACCT
   for(let i=0;i<8;i++){const {data}=await ACCT.sb.from("purchases").select("status").eq("id",id).maybeSingle();
     if(data&&data.status==="paid"){await PW.loadOwned();PW.retShow(true);return}if(!data)break;await new Promise(r=>setTimeout(r,2000));}
   PW.retShow(false);};
+try{const q=new URLSearchParams(location.search);if(q.has("asuser")){if(q.get("asuser")==="1")sessionStorage.setItem("tsiali_asuser","1");else sessionStorage.removeItem("tsiali_asuser");q.delete("asuser");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash);}PW.asUser=sessionStorage.getItem("tsiali_asuser")==="1";}catch(e){}
 try{const q=new URLSearchParams(location.search);if(q.get("paid")){PW.ret=q.get("paid");q.delete("paid");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash);}}catch(e){}
 PW.wire=function(){document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(!b)return;e.preventDefault();
   const w=b.closest(".pwall"),ks=b.dataset.keys||(w&&w.dataset.keys);PW.buyOpen(b.dataset.buy,ks?ks.split(","):null);});

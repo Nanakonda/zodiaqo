@@ -1546,7 +1546,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   async loadOwned(){if(!ACCT.sb||!ACCT.user){PW.owned=[];PW.admin=false;return}
     try{const r=await ACCT.sb.rpc("is_admin");PW.admin=r.data===true;}catch(e){PW.admin=false;}
     const {data,error}=await ACCT.sb.from("purchases").select("product_id,chart_key,status,created_at").eq("status","paid");
-    PW.owned=error?[]:data;if(PW.mode!=="off")PW.refresh();},
+    PW.owned=error?[]:data;if(PW.mode!=="off")PW.refresh();if(PW.ret)PW.checkRet();},
   renderPricing(){const top=$("prTop"),grid=$("prGrid"),pro=$("prPromo");if(!top)return;
     const days=PW.promo?Math.max(1,Math.ceil((PW.promo.ends-Date.now())/864e5)):0;
     pro.innerHTML=PW.promo?'<div class="prpromo"><b>გახსნის ფასები: ყველაფერი −'+PW.promo.pct+'%</b><span>შეთავაზება '+days+' დღეში მთავრდება</span></div>':"";
@@ -1568,12 +1568,25 @@ PW.buyOpen=function(id,keys){const P=PW.P[id];if(!P)return;PW.ctx={id,keys};cons
      '<label class="amk"><input type="checkbox" id="buyOk"> ვეთანხმები, რომ ანალიზი გადახდისთანავე გაიხსნება და გახსნის შემდეგ შენაძენზე უარის თქმის უფლება აღარ მექნება. ასევე ვეთანხმები <a href="terms.html" target="_blank" rel="noopener">წესებს</a> და <a href="refund.html" target="_blank" rel="noopener">თანხის დაბრუნების პოლიტიკას</a>.</label><button type="button" class="btn primary" id="buyGo" disabled>გადახდა · '+PW.fmt(PW.price(id))+'</button><p class="note" id="buyMsg" aria-live="polite"></p>')+
     '<p class="pwtrust">ერთჯერადი გადახდა ბარათით, ბანკის დაცულ გვერდზე. ბარათის მონაცემები ციალს არ ხვდება.</p>';
   $("buyBox").hidden=false;const f=el.querySelector("button:not([disabled]),a");if(f)f.focus();};
+PW.pay=async function(){const c=PW.ctx,P=c&&PW.P[c.id],m=$("buyMsg"),b=$("buyGo");if(!P||!c.keys||!ACCT.sb)return;
+  const ck=P.k==="pair"?PW.pkey(c.keys):c.keys[0];b.disabled=true;m.textContent="გადახდის გვერდზე გადაგიყვან…";
+  let d=null,code="";try{const r=await ACCT.sb.functions.invoke("flitt",{body:{product_id:c.id,chart_key:ck,back:(location.hash||"").slice(1)}});d=r.data;
+    if(r.error){try{code=(await r.error.context.json()).error||"";}catch(e){}}}catch(e){}
+  if(d&&d.url){location.href=d.url;return}
+  b.disabled=false;m.textContent=code==="not_live"?"ბარათით გადახდა რამდენიმე დღეში ჩაირთვება. გთხოვ, ცოტა ხანში შემოგვიარე.":code==="auth"?"სესია ამოიწურა. გადი და თავიდან შედი ანგარიშზე.":"გადახდა ვერ დაიწყო. სცადე თავიდან ცოტა ხანში.";};
+PW.retShow=function(ok){$("buyBody").innerHTML=ok?'<h3 id="buyT">გადახდა წარმატებით დასრულდა</h3><p class="note">ანალიზი გახსნილია და სამუდამოდ შენს ანგარიშზე დარჩება.</p><button type="button" class="btn primary" data-bclose>გაგრძელება</button>':
+  '<h3 id="buyT">გადახდა ვერ დადასტურდა</h3><p class="note">თუ თანხა ჩამოგეჭრა, რამდენიმე წუთში ანალიზი თავად გაიხსნება. თუ არ გაიხსნა, მოგვწერე: <a href="mailto:info.tsiali@gmail.com">info.tsiali@gmail.com</a>.</p><button type="button" class="btn primary" data-bclose>დახურვა</button>';$("buyBox").hidden=false;};
+PW.checkRet=async function(){const id=PW.ret;PW.ret=null;if(!id||!ACCT.sb||!ACCT.user)return;
+  for(let i=0;i<8;i++){const {data}=await ACCT.sb.from("purchases").select("status").eq("id",id).maybeSingle();
+    if(data&&data.status==="paid"){await PW.loadOwned();PW.retShow(true);return}if(!data)break;await new Promise(r=>setTimeout(r,2000));}
+  PW.retShow(false);};
+try{const q=new URLSearchParams(location.search);if(q.get("paid")){PW.ret=q.get("paid");q.delete("paid");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash);}}catch(e){}
 PW.wire=function(){document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(!b)return;e.preventDefault();
   const w=b.closest(".pwall"),ks=b.dataset.keys||(w&&w.dataset.keys);PW.buyOpen(b.dataset.buy,ks?ks.split(","):null);});
 $("buyX").addEventListener("click",()=>{$("buyBox").hidden=true;});
 $("buyBox").addEventListener("click",e=>{if(e.target.id==="buyBox"||e.target.closest("[data-bclose]")){$("buyBox").hidden=true;return}
   if(e.target.closest("[data-bacct]")){$("buyBox").hidden=true;window.ACCT_OPEN&&window.ACCT_OPEN();return}
-  if(e.target.id==="buyGo"){$("buyMsg").textContent="ბარათით გადახდა რამდენიმე დღეში ჩაირთვება. გთხოვ, ცოტა ხანში შემოგვიარე.";}});
+  if(e.target.id==="buyGo")PW.pay();});
 $("buyBox").addEventListener("change",e=>{if(e.target.id==="buyOk")$("buyGo").disabled=!e.target.checked;});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("buyBox").hidden)$("buyBox").hidden=true;});};
 const S=[

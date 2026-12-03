@@ -1415,7 +1415,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
       <h3 data-tx="pricing.10" style="margin-bottom:8px">ხშირი კითხვები</h3>
       <details><summary data-tx="pricing.11">ეს ერთჯერადი გადახდაა?</summary><p data-tx="pricing.12">კი. ანალიზს ერთხელ ყიდულობ და ის სამუდამოდ შენს ანგარიშზე რჩება. გამოწერა და ყოველთვიური ჩამოჭრა არ არის.</p></details>
       <details><summary data-tx="pricing.13">რატომ მჭირდება ანგარიში?</summary><p data-tx="pricing.14">შენაძენი ანგარიშზე ინახება, ამიტომ მას ნებისმიერი მოწყობილობიდან გახსნი: ტელეფონიდანაც და კომპიუტერიდანაც.</p></details>
-      <details><summary data-tx="pricing.15">როგორ გადავიხადო?</summary><p data-tx="pricing.16">ნებისმიერი ქართული თუ უცხოური საბანკო ბარათით (Visa / Mastercard), ბანკის დაცულ გვერდზე. გადახდისთანავე ანალიზი ავტომატურად იხსნება. ბარათის მონაცემები „ციალს“ არ ხვდება.</p></details>
+      <details><summary data-tx="pricing.15">როგორ გადავიხადო?</summary><p data-tx="pricing.16">ნებისმიერი ქართული თუ უცხოური საბანკო ბარათით (Visa / Mastercard), ბანკის დაცულ გვერდზე. გადახდისთანავე ანალიზი ავტომატურად იხსნება. ბარათის მონაცემები „ციალში“ არ ინახება.</p></details>
       <details><summary>შეიძლება თანხის დაბრუნება?</summary><p>თუ ტექნიკური ხარვეზის გამო ანალიზი არ გაიხსნა ან თანხა შეცდომით ორჯერ ჩამოგეჭრა, თანხას სრულად დაგიბრუნებთ. დეტალები: <a href="refund.html" target="_blank" rel="noopener">თანხის დაბრუნების პოლიტიკა</a>.</p></details>
       <details><summary data-tx="pricing.19">რა განსხვავებაა უფასო და ფასიან ვერსიას შორის?</summary><p data-tx="pricing.20">უფასო ვერსიაში ხედავ შენს ასტროლოგიურ პოზიციებსა და მოკლე შეჯამებას. სრული ანალიზის შეძენისას კი იხსნება დეტალური, ინდივიდუალური განმარტებები ყველა პლანეტაზე, ასპექტზე, კონკრეტულ წლებსა და რეკომენდაციებზე.</p></details>
       <details><summary data-tx="pricing.17">სხვისი ანალიზის ყიდვაც შემიძლია?</summary><p data-tx="pricing.18">კი. თითოეული ანალიზი კონკრეტული ადამიანის ან წყვილის მონაცემებზე იხსნება. ახალი ადამიანისთვის ან ახალი წყვილისთვის ცალკე შეძენაა საჭირო. პაკეტი „სრული ციალი“ მოიცავს ყველა სერვისს ერთი ადამიანისა და მისი ერთი წყვილისთვის.</p></details>
@@ -1468,7 +1468,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     asc_natal:{t:"ასცენდენტის დადგენა",k:"single",p:19.90,inc:["asc","natal"],gift:"natal",pop:true,d:"დაბადების დრო არ იცი? ციალი გამოთვლის, დაახლოებით რომელ საათზე დაიბადე და რომელია შენი ასცენდენტი."},
     natal:{t:"სრული ნატალური რუკა",k:"single",p:14.90,inc:["natal"],d:"შენი რუკის ყველა ნაწილი: ხასიათი, სიყვარული, ფული, კარიერა და ცხოვრების გზა."},
     karmic:{t:"კარმული კავშირები",k:"pair",p:14.90,inc:["karmic"],d:"ყველა კარმული კავშირი შენსა და შენს ადამიანს შორის და რას ნიშნავს ისინი ერთად."},
-    compat:{t:"წყვილის ანალიზი",k:"pair",p:22.90,inc:["compat","karmic"],gift:"karmic",d:"რამდენად ერგებით ერთმანეთს ემოციურად, როგორია თქვენი ქორწინების პერსპექტივა და რომელი წლებია ამისთვის ყველაზე ხელსაყრელი."},
+    compat:{t:"წყვილის ანალიზი",k:"pair",p:22.90,inc:["compat","karmic"],gift:"karmic",d:"გაიგე, რამდენად ერგებით ერთმანეთს ემოციურად, როგორია თქვენი ქორწინების პერსპექტივა და რომელი წლებია ამისთვის ყველაზე ხელსაყრელი."},
     pair_pack:{t:"წყვილის პაკეტი",k:"pair",p:22.90,inc:["karmic","compat"],d:"კარმული კავშირები და წყვილის ანალიზი ერთად, ერთ წყვილზე."},
     career:{t:"პროფესია",k:"single",p:6.90,inc:["career"],d:"რომელი სფეროები შეგეფერება, როგორ მუშაობ საუკეთესოდ და სად გაქვს ფინანსური წარმატების ყველაზე დიდი შანსი."},
     marriage:{t:"დაოჯახება",k:"single",p:9.90,inc:["marriage"],d:"რომელ წლებშია ქორწინებისა და სერიოზული ურთიერთობის ყველაზე ხელსაყრელი დრო და როგორი პარტნიორი გჭირდება."},
@@ -1499,7 +1499,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       if(pr.k==="pair")return keys.length===2&&o.chart_key===PW.pkey(keys);
       return keys.length===1&&o.chart_key===keys[0];});},
   GIFT:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 9h19v3.5h-19zM12 9v11.5M12 9c-1.6-3.4-5.6-4.2-5.6-1.6C6.4 9 12 9 12 9zm0 0c1.6-3.4 5.6-4.2 5.6-1.6C17.6 9 12 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
-  giftHtml(id){const g=PW.P[id]&&PW.P[id].gift;if(!g)return"";return '<p class="pwgift">'+PW.GIFT+'<span>საჩუქრად: <b>'+PW.P[g].t+'</b> <span class="muted">('+PW.fmt(PW.P[g].p)+'-ის ღირებულების)</span></span></p>';},
+  giftHtml(id){const g=PW.P[id]&&PW.P[id].gift;if(!g)return"";return '<p class="pwgift">'+PW.GIFT+'<span>საჩუქრად: <b>'+PW.P[g].t+'</b> <span class="muted">(ღირებულება: '+PW.fmt(PW.P[g].p)+')</span></span></p>';},
   priceHtml(id){const p=PW.P[id].p,np=PW.price(id);return '<div class="pwprice">'+(PW.promo?'<s>'+PW.fmt(p)+'</s> ':'')+'<b>'+PW.fmt(np)+'</b>'+(PW.promo?'<span class="pwtag">−'+PW.promo.pct+'% · გახსნის ფასი</span>':'')+'</div>';},
   upHtml(feat){const up="full",sum=PW.sumOf("full");
     return '<button type="button" class="linkbtn pwup" data-buy="'+up+'">'+(up==="pair_pack"?'ან ორივე ერთად, წყვილის პაკეტით':'ან ყველაფერი ერთად, სრული ციალით')+': <b>'+PW.fmt(PW.price(up))+'</b> <span class="muted">('+PW.fmt(sum)+'-ის ნაცვლად)</span></button>';},
@@ -1577,10 +1577,10 @@ PW.buyOpen=function(id,keys){const P=PW.P[id];if(!P)return;PW.ctx={id,keys};cons
   el.innerHTML='<h3 id="buyT">'+TX("prod."+id+".t",P.t)+'</h3><p class="note">'+TX("prod."+id+".d",P.d)+'</p>'+
     (P.gift?PW.giftHtml(id):P.inc.length>1?'<ul class="princ">'+P.inc.map(f=>'<li>'+PW.FN[f]+'</li>').join("")+'</ul>':'')+PW.priceHtml(id)+
     (!keys?'<p class="note">ანალიზი იმ ადამიანის მონაცემებზე გაიხსნება, რომლებსაც შესაბამის გვერდზე შეიყვან.</p><a class="btn primary" href="#'+PW.PG[P.inc[0]]+'" data-bclose>მონაცემების შეყვანა</a>':
-     !u?'<p class="note">შენაძენი შენს ანგარიშზე შეინახება, ამიტომ მას ნებისმიერი მოწყობილობიდან გახსნი. ჯერ შედი ან დარეგისტრირდი.</p><button type="button" class="btn primary" data-bacct>შესვლა / რეგისტრაცია</button>':
+     !u?'<p class="note">შენაძენი სამუდამოდ შეინახება შენს ანგარიშზე და მას ნებისმიერი მოწყობილობიდან გახსნი. გასაგრძელებლად გაიარე ავტორიზაცია.</p><button type="button" class="btn primary" data-bacct>შესვლა / რეგისტრაცია</button>':
      PW.mode!=="live"?'<button type="button" class="btn primary" disabled>გადახდა მალე ჩაირთვება</button><p class="note">ბარათით გადახდის ჩართვაზე ახლა ვმუშაობთ.</p>':
      '<label class="amk"><input type="checkbox" id="buyOk"> ვეთანხმები, რომ ანალიზი გადახდისთანავე გაიხსნება და გახსნის შემდეგ შენაძენზე უარის თქმის უფლება აღარ მექნება. ასევე ვეთანხმები <a href="terms.html" target="_blank" rel="noopener">წესებს</a> და <a href="refund.html" target="_blank" rel="noopener">თანხის დაბრუნების პოლიტიკას</a>.</label><button type="button" class="btn primary" id="buyGo" disabled>გადახდა · '+PW.fmt(PW.price(id))+'</button><p class="note" id="buyMsg" aria-live="polite"></p>')+
-    '<p class="pwtrust">ერთჯერადი გადახდა ბარათით, ბანკის დაცულ გვერდზე. ბარათის მონაცემები ციალს არ ხვდება.</p>';
+    '<p class="pwtrust">ერთჯერადი გადახდა ბარათით, ბანკის დაცულ გვერდზე. ბარათის მონაცემები „ციალში“ არ ინახება.</p>';
   $("buyBox").hidden=false;const f=el.querySelector("button:not([disabled]),a");if(f)f.focus();};
 PW.pay=async function(){const c=PW.ctx,P=c&&PW.P[c.id],m=$("buyMsg"),b=$("buyGo");if(!P||!c.keys||!ACCT.sb)return;
   const ck=P.k==="pair"?PW.pkey(c.keys):c.keys[0];b.disabled=true;m.textContent="გადახდის გვერდზე გადაგიყვან…";

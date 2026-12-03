@@ -7792,9 +7792,9 @@ const YRT={Jupiter:{g:"ზრდა, მხარდაჭერა და ი�
 const YRD={Sun:"მიზნები და თავდაჯერება",Moon:"ემოციები, სახლი და ოჯახი",Mercury:"საუბრები, დოკუმენტები და სწავლა",Venus:"სიყვარული, სილამაზე და ფული",Mars:"ენერგია და ინიციატივა",
   Jupiter:"ზრდა და შესაძლებლობები",Saturn:"პასუხისმგებლობა და გრძელვადიანი გეგმები",ASC:"იმიჯი და ურთიერთობა გარშემომყოფებთან",MC:"კარიერა და საზოგადოებრივი სტატუსი"};
 const YRNK={Sun:"მზე",Moon:"მთვარე",Mercury:"მერკური",Venus:"ვენერა",Mars:"მარსი",Jupiter:"იუპიტერი",Saturn:"სატურნი",ASC:"ასცენდენტი",MC:"ცის შუაგული"};
-const YRRET={Mercury:"მერკური უკუსვლაშია: გადაამოწმე დოკუმენტები და შეთანხმებები. ტექნიკის ყიდვა და ახალი ხელშეკრულება სჯობს გადადო. კარგი დროა ძველ საქმეებს დაუბრუნდე.",
-  Venus:"ვენერა უკუსვლაშია: შეიძლება ძველი ურთიერთობები დაბრუნდეს. დიდ შენაძენებსა და იმიჯის მკვეთრ ცვლილებას ჯობს მოიცადო.",
-  Mars:"მარსი უკუსვლაშია: ენერგია შინაგანია. ახალი დიდი საქმის დაწყებას ჯობს მოიცადო, დაწყებულს კი ბოლომდე მიიყვანე."};
+const YRRET={Mercury:"მერკური უკუსვლაშია: გადაამოწმე დოკუმენტები და შეთანხმებები. ტექნიკის შეძენა და ახალი ხელშეკრულებების გაფორმება სჯობს გადადო. კარგი დროა ძველ საქმეებთან დასაბრუნებლად.",
+  Venus:"ვენერა უკუსვლაშია: შეიძლება ძველი ურთიერთობები დაბრუნდეს. დიდი შენაძენებისა და იმიჯის მკვეთრი ცვლილებისგან ჯობს თავი შეიკავო.",
+  Mars:"მარსი უკუსვლაშია: ენერგია შინაგანადაა მიმართული. ახალი, დიდი საქმის დაწყებისგან ჯობს თავი შეიკავო, დაწყებული კი ბოლომდე მიიყვანო."};
 const YRSPH=[["love","სიყვარული"],["career","კარიერა"],["money","ფული"],["energy","ენერგია"]];
 function yrDefault(){const n=new Date();return n.getMonth()>=9?n.getFullYear()+1:n.getFullYear();}
 function yrCompute(b,Y){
@@ -7852,8 +7852,8 @@ function buildYear(){const el=$("yrRes");if(!el)return;const b=lifeBase();if(b.e
   const nowM=new Date().getFullYear()===Y?new Date().getMonth():-1;
   const sum='<div class="panel yrsum"><h3 class="ph3">'+Y+' წლის მთავარი თემები</h3>'+
     (b.an?'<div class="yrthemes"><div><small>წლის იღბლის სფერო (იუპიტერი)</small><p>ყველაზე მეტი ზრდა და შესაძლებლობა იქნება '+R.jupH.map(HLs).join(", შემდეგ კი ")+'.</p></div>'+
-      '<div><small>სად გჭირდება მეტი შრომა (სატურნი)</small><p>მეტი პასუხისმგებლობა და შრომა მოგიწევს '+R.satH.map(HLs).join(", შემდეგ კი ")+'.</p></div></div>':
-      '<p class="note">დაბადების დრო უცნობია, ამიტომ სახლები და სფეროები ნაკლებად ზუსტია. <a href="#ascendant">დაადგინე ასცენდენტი</a> უფრო სრული პროგნოზისთვის.</p>')+
+      '<div><small>სად გჭირდება მეტი შრომა (სატურნი)</small><p>მეტი პასუხისმგებლობა და ძალისხმევა მოგიწევს '+R.satH.map(HLs).join(", შემდეგ კი ")+'.</p></div></div>':
+      '<p class="note">დაბადების დრო უცნობია, ამიტომ სახლები და სფეროები ნაკლებად ზუსტია. უფრო სრული პროგნოზისთვის ჯერ <a href="#ascendant">ასცენდენტი დაადგინე</a>.</p>')+
     '<div class="yrbest">'+YRSPH.map(([k,n])=>'<div><small>'+n+'</small><b>'+best(k)+'</b></div>').join("")+'</div>'+
     '<h4 class="lh4">თვეების მიმოხილვა</h4><div class="yrtblw"><table class="yrtbl"><thead><tr><th>თვე</th>'+YRSPH.map(([,n])=>'<th>'+n+'</th>').join("")+'</tr></thead><tbody>'+
     R.months.map(m=>'<tr'+(m.m===nowM?' class="cur"':'')+'><td>'+MONTHS[m.m]+'</td>'+YRSPH.map(([k])=>'<td>'+dot(m.sc[k])+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'+
@@ -7866,7 +7866,7 @@ function buildYear(){const el=$("yrRes");if(!el)return;const b=lifeBase();if(b.e
     return '<div class="panel yrmon'+(m.m===nowM?' cur':'')+'"><h3 class="ph3">'+MONTHS[m.m]+' '+Y+'</h3><div class="yrrate">'+YRSPH.map(([k,n])=>'<span>'+dot(m.sc[k])+n+'</span>').join("")+'</div>'+foc+ret+ec+
       (pos.length?'<h4 class="lh4">ხელსაყრელი გავლენები</h4><div class="yrevs">'+pos.map(e=>yrEvCard(e,Y)).join("")+'</div>':'')+
       (neg.length?'<h4 class="lh4">რას მიაქციო ყურადღება</h4><div class="yrevs">'+neg.map(e=>yrEvCard(e,Y)).join("")+'</div>':'')+
-      (!pos.length&&!neg.length?'<p class="muted">ამ თვეში გამორჩეული გავლენა არ ჩანს: მშვიდი თვეა, კარგია მიმდინარე საქმეებისთვის.</p>':'')+'</div>';}).join("");
+      (!pos.length&&!neg.length?'<p class="muted">ამ თვეში გამორჩეული გავლენა არ ჩანს — მშვიდი პერიოდია, კარგია მიმდინარე საქმეების მოსაწესრიგებლად.</p>':'')+'</div>';}).join("");
   el.innerHTML=sum+mon;}
 function buildLife(){const pg=document.querySelector(".page:not([hidden])");const id=pg&&pg.dataset.page;
   try{if(id==="career")buildCareer();else if(id==="trials")buildTrials();else if(id==="marriage")buildMarriage();else if(id==="numerology")buildNumer();else if(id==="matrix")buildMatrix();else if(id==="year")buildYear();

@@ -944,6 +944,16 @@ label.pill>input,label.opt>input{width:auto;flex:none;margin:0}
 .yrev p{margin:4px 0 0}
 @media (max-width:560px){.yrthemes{grid-template-columns:1fr}.yrbest{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){#natal .side{position:static!important}}
+
+/* press feedback on every button */
+button,.btn,.chip,.tool,.mxdot,[data-buy]{-webkit-tap-highlight-color:transparent}
+button:not(:disabled),.btn,.chip,.tool{transition:transform .12s ease,filter .12s ease,background-color .15s,border-color .15s,box-shadow .15s}
+button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:scale(.96)!important;filter:brightness(.88)}
+.btn.primary:active,button.primary:active{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 30%,transparent)}
+.pressed{animation:pressPulse .35s ease}
+@keyframes pressPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.toc .chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.pressed{animation:none}}
 /* ---------- phone layout ---------- */
 @media (max-width:560px){
   .wrap{gap:32px;padding-block:6px 40px}
@@ -985,7 +995,7 @@ label.pill>input,label.opt>input{width:auto;flex:none;margin:0}
   <div id="txBar" class="txbar" hidden role="region" aria-label="რედაქტირების რეჟიმი">
     <span class="txdot" aria-hidden="true"></span><b>რედაქტირების რეჟიმი</b>
     <span class="txhint">დააჭირე მონიშნულ ტექსტს და ჩაასწორე.</span><span id="txNote" class="txnote" aria-live="polite"></span>
-    <label class="txpg">გვერდი <select id="txPg"><option value="home">მთავარი</option><option value="ascendant">ასცენდენტის დადგენა</option><option value="natal">ნატალური რუკა</option><option value="compat">წყვილის ანალიზი</option><option value="career">პროფესია</option><option value="trials">სირთულეები</option><option value="marriage">დაოჯახება</option><option value="pricing">ფასები</option></select></label>
+    <label class="txpg">გვერდი <select id="txPg"><option value="home">მთავარი</option><option value="ascendant">ასცენდენტის დადგენა</option><option value="natal">ნატალური რუკა</option><option value="compat">წყვილის ანალიზი</option><option value="career">პროფესია</option><option value="trials">შესაძლებლობები და გამოწვევები</option><option value="marriage">დაოჯახება</option><option value="year">წლის პროგნოზი</option><option value="pricing">ფასები</option></select></label>
     <button type="button" class="btn ghost" id="txOff">დასრულება</button>
   </div>
   <div id="txPop" class="panel txpop" hidden role="dialog" aria-label="ტექსტის რედაქტირება">
@@ -1204,13 +1214,13 @@ label.pill>input,label.opt>input{width:auto;flex:none;margin:0}
 
       <section class="step" id="st3">
         <h4><span class="sn">3</span> ამომავალი პლანეტები</h4>
-        <p data-tx="ascendant.10" class="note">პლანეტა, რომელიც შენი დაბადებისას ჰორიზონტზე ამოდიოდა, გარეგნობასა და ხასიათზე ძლიერ მოქმედებს, ზოგჯერ ასცენდენტის ნიშანზე მეტადაც. ვაჩვენებთ მხოლოდ იმ პლანეტებს, რომლებიც შენს მიერ მითითებულ დროს შეიძლება ამოდიოდა. მონიშნე ის აღწერა, რომელიც ყველაზე მეტად გგავს.</p>
+        <p data-tx="ascendant.10" class="note">პლანეტა, რომელიც შენი დაბადებისას ჰორიზონტზე ამოდიოდა, გარეგნობასა და ხასიათზე ძლიერ მოქმედებს, ზოგჯერ ასცენდენტის ნიშანზე მეტადაც. ვაჩვენებთ მხოლოდ იმ პლანეტებს, რომლებიც შენ მიერ მითითებულ დროს შეიძლება ამოდიოდა. მონიშნე ის აღწერა, რომელიც ყველაზე მეტად გგავს.</p>
         <div class="rlist" id="rList"></div>
       </section>
 
       <section class="step" id="st4">
         <h4><span class="sn">4</span> ცხოვრების მნიშვნელოვანი მოვლენები</h4>
-        <p data-tx="ascendant.11" class="note">ჩაწერე შენი ცხოვრების 3–6 მნიშვნელოვანი მოვლენა (მაგ.: ქორწინება, შვილის შეძენა, სწავლის დაწყება, საცხოვრებლის შეცვლა ან კარიერული წინსვლა), რომლის წელი და თვე მაინც ზუსტად გახსოვს. ამ თარიღებზე პლანეტების მდებარეობით ვამოწმებთ, დაბადების რომელი დრო ერგება შენს ცხოვრებას. თუ ზუსტ დღესაც მიუთითებ, შედეგი უფრო ზუსტი იქნება.</p>
+        <p data-tx="ascendant.11" class="note">ჩაწერე შენი ცხოვრების 3–6 მნიშვნელოვანი მოვლენა (მაგ.: ქორწინება, შვილის შეძენა, სწავლის დაწყება, საცხოვრებლის შეცვლა ან კარიერული წინსვლა), რომელთა წელი და თვე მაინც ზუსტად გახსოვს. ამ თარიღებზე პლანეტების მდებარეობით ვამოწმებთ, დაბადების რომელი დრო ერგება შენს ცხოვრებას. თუ ზუსტ დღესაც მიუთითებ, შედეგი უფრო ზუსტი იქნება.</p>
         <div class="evlist" id="evList"></div>
         <button type="button" id="evAdd" class="addbtn">+ მოვლენის დამატება</button>
       </section>
@@ -1400,7 +1410,7 @@ label.pill>input,label.opt>input{width:auto;flex:none;margin:0}
     <div class="prtop" id="prTop"></div>
     <h3 data-tx="pricing.9">ცალკეული ანალიზები</h3>
     <div class="prgrid" id="prGrid"></div>
-    <p data-tx="pricing.21" class="prtrust">უსაფრთხო გადახდა · მყისიერი წვდომა · ერთჯერადი გადასახადი</p>
+    <p data-tx="pricing.21" class="prtrust">უსაფრთხო გადახდა · მყისიერი წვდომა · ერთჯერადი გადახდა</p>
     <div class="panel prfaq">
       <h3 data-tx="pricing.10" style="margin-bottom:8px">ხშირი კითხვები</h3>
       <details><summary data-tx="pricing.11">ეს ერთჯერადი გადახდაა?</summary><p data-tx="pricing.12">კი. ანალიზს ერთხელ ყიდულობ და ის სამუდამოდ შენს ანგარიშზე რჩება. გამოწერა და ყოველთვიური ჩამოჭრა არ არის.</p></details>
@@ -1473,10 +1483,10 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   FT:{year:["წლის სრული პროგნოზი","12 თვის დეტალური ახსნა: თვის ფოკუსი, ხელსაყრელი და დატვირთული პერიოდები ზუსტი თარიღებით, უკუსვლები და დაბნელებები."],matrix:["შენი მატრიცის სრული ახსნა","ხასიათი, ტალანტები, ფული, სიყვარული, კარმული კუდი, დანიშნულება, ასაკობრივი რუკა და წყვილის მატრიცა."],natal:["შენი რუკის სრული ანალიზი","ხასიათი, სიყვარული, ფული და ცხოვრების გზა: ყველაფერი შენი დაბადების მონაცემებით დაწერილი."],
     asc:["გაიგე, რომელ საათზე დაიბადე","ციალი გამოთვლის შენი დაბადების სავარაუდო დროს და ამ დროით სრულ ნატალურ რუკას აგებს."],
     karmic:["ყველა კარმული კავშირი","რა გაკავშირებთ, რისი სწავლა შეგიძლიათ ერთმანეთისგან და რას ნიშნავს ეს კავშირები ერთად."],
-    compat:["როგორ მოქმედებთ ერთმანეთზე","დეტალური ანალიზი: სად ეხმარებით ერთმანეთს, სად ეჯახებით და რა გაძლიერებთ წყვილად."],
-    career:["შენი კარიერული პორტრეტი","სფეროები, რომლებიც შეგეფერება, შენი სამუშაო სტილი და ის, რით გამოიმუშავებ ფულს."],
-    marriage:["სიყვარული და დაოჯახება","როგორი პარტნიორი გჭირდება და რა გეხმარება ურთიერთობაში."],
-    trials:["შესაძლებლობები და გამოწვევები","როდის ჯობს ახლის დაწყება და რა რთული პერიოდები გელის."],
+    compat:["როგორ მოქმედებთ ერთმანეთზე","დაოჯახების ალბათობა და ყველაზე ხელსაყრელი წლები, კარმული კავშირები და დეტალური ანალიზი: სად ეხმარებით ერთმანეთს, სად ეჯახებით და რა გაძლიერებთ წყვილად."],
+    career:["შენი კარიერული პორტრეტი","სფეროები, რომლებიც შეგეფერება, შენი სამუშაო სტილი და სად გაქვს ფინანსური წარმატების ყველაზე დიდი შანსი."],
+    marriage:["დაოჯახება და სერიოზული ურთიერთობა","რომელ წლებშია ქორწინებისა და სერიოზული ურთიერთობის ყველაზე ხელსაყრელი დრო და როგორი პარტნიორი გჭირდება."],
+    trials:["შესაძლებლობები და გამოწვევები","როდის ჯობს ახალი საქმის წამოწყება და როდის გმართებს მეტი სიფრთხილე."],
     numerology:["შენი რიცხვების სრული განმარტება","ყველა რიცხვი შენი თარიღიდან და სახელიდან და რას ნიშნავს ისინი."]},
   fmt:n=>(+n).toFixed(2)+" ₾",
   price(id){const p=PW.P[id].p;if(!PW.promo)return p;return Math.max(.9,Math.round(p*(1-PW.promo.pct/100))-.1);},
@@ -1524,6 +1534,10 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   refresh(){const pg=document.querySelector(".page:not([hidden])"),id=pg&&pg.dataset.page;
     try{if(id==="natal")buildNatal(false);else if(id==="compat"&&$("sRes").innerHTML)runSyn();else if(id==="ascendant"&&$("qRes").innerHTML)runRect();else if(["career","trials","marriage","numerology","matrix","year"].includes(id))buildLife();showMyAsc();}catch(e){console.error(e);}},
   async init(){PW.wire();
+    document.addEventListener("touchstart",()=>{},{passive:true});
+    document.addEventListener("click",e=>{const b=e.target.closest("button,.btn,.chip");if(!b||b.disabled)return;
+      b.classList.remove("pressed");void b.offsetWidth;b.classList.add("pressed");setTimeout(()=>b.classList.remove("pressed"),400);
+      if(b.classList.contains("chip")&&b.closest(".toc")){b.closest(".toc").querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));}},true);
     (()=>{const ys=document.getElementById("yrYear");if(!ys)return;const cy=new Date().getFullYear(),def=yrDefault();for(let y=cy-1;y<=cy+2;y++)ys.add(new Option(String(y),y,false,y===def));ys.value=def;ys.addEventListener("change",()=>buildLife());})();
     (()=>{const b=document.getElementById("navBtn"),n=document.getElementById("mainNav");if(!b||!n)return;
       const set=o=>{n.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");};
@@ -6493,7 +6507,7 @@ function updWin(){
   $("rList").innerHTML=cand.length?cand.map(bd=>{const nm="r_"+bd.k,ru=pts.filter(p=>p.rise[bd.k]>.3),pv=prev[nm]||"u";
     return '<fieldset class="q rq"><legend><span class="glyph">'+bd.g+VS+'</span> '+bd.ka+' ასცენდენტთან</legend><p class="qh">ეს მაშინაა, თუ '+hm(ru[0].m)+'-დან '+hm(ru[ru.length-1].m+3)+'-მდე დაიბადე. ასეთ ადამიანებს ხშირად ახასიათებთ:</p><ul class="rtraits">'+RISE[bd.k].map(t=>'<li>'+t+'</li>').join("")+'</ul><p class="rqq">რამდენად შეგეფერება ეს აღწერა?</p>'+
       '<div class="opts" style="--c:3;--ct:3;--cm:3">'+[["y","კი, ასეა"],["p","ნაწილობრივ"],["n","არა"]].map(([v,t])=>'<label class="opt"><input type="radio" name="'+nm+'" value="'+v+'"'+(pv===v?" checked":"")+'><span class="ot">'+t+'</span></label>').join("")+'</div>'+
-      '<div class="qfoot"><label class="opt qnone"><input type="radio" name="'+nm+'" value="u"'+(pv==="u"?" checked":"")+'><span class="ot">არ ვიცი</span></label></div></fieldset>';}).join(""):'<p class="muted">შენს მიერ მითითებულ დროს არცერთი პლანეტა არ ამოდიოდა, ამიტომ ეს ნაბიჯი გამოვტოვეთ.</p>';
+      '<div class="qfoot"><label class="opt qnone"><input type="radio" name="'+nm+'" value="u"'+(pv==="u"?" checked":"")+'><span class="ot">არ ვიცი</span></label></div></fieldset>';}).join(""):'<p class="muted">შენ მიერ მითითებულ დროს არცერთი პლანეტა არ ამოდიოდა, ამიტომ ეს ნაბიჯი გამოვტოვეთ.</p>';
   updCount();
   drawAscPreview();
 }
@@ -6510,7 +6524,7 @@ function drawAscPreview(best){
     $("ascCap").textContent=PW.has("asc",[PW.key(f)])?"ყველაზე სავარაუდო: ასცენდენტი "+S[sIdx(an.asc)].ka+", "+hm(best.m)+". რუკა ამ დროისთვისაა აგებული.":"ყველაზე სავარაუდო: ასცენდენტი "+S[sIdx(an.asc)].ka+". დაბადების სავარაუდო დრო სრულ ანალიზშია.";return}
   const mid=RW.pts[Math.floor(RW.pts.length/2)].m,d=toUTC(f.Y,f.M,f.D,mid,f.pl).d;
   liveChart($("ascChart"),positions(d),{cand:RW.signs,center:[String(RW.signs.length),RW.signs.length===1?"ასცენდენტი ცნობილია":"შესაძლო ასცენდენტი"],label:"შესაძლო ასცენდენტები"});
-  $("ascCap").textContent=RW.signs.length===1?"შენს მიერ მითითებულ დროს მხოლოდ ერთი ასცენდენტი გამოდის: "+S[RW.signs[0]].ka+".":"რუკაზე ფერადად მონიშნულია შენი სავარაუდო ასცენდენტები ("+RW.signs.length+"). ყოველი კითხვის შემდეგ წრე ვიწროვდება, სანამ ზუსტ პასუხამდე არ მივალთ.";
+  $("ascCap").textContent=RW.signs.length===1?"შენ მიერ მითითებულ დროს მხოლოდ ერთი ასცენდენტი გამოდის: "+S[RW.signs[0]].ka+".":"რუკაზე ფერადად მონიშნულია შენი სავარაუდო ასცენდენტები ("+RW.signs.length+"). ყოველი კითხვის შემდეგ წრე ვიწროვდება, სანამ ზუსტ პასუხამდე არ მივალთ.";
 }
 function answeredVisible(){return QS.filter((_,i)=>$("qList").children[i]&&!$("qList").children[i].hidden&&picks(i).length).length;}
 function updCount2(){if(!$("qList").children.length)return;const vis=QS.filter((_,i)=>$("qList").children[i]&&!$("qList").children[i].hidden).length;$("qCount").textContent="პასუხი: "+answeredVisible()+" / "+vis+" კითხვა";}
@@ -6592,7 +6606,7 @@ function runRect(){
   if(!HAS)return;updWin();if(!RW){$("qRes").innerHTML='<p class="err">ჯერ შეავსე თარიღი, ქალაქი და შუალედი.</p>';return}
   const f=RW.f,evs=readEvents(),nQ=answeredVisible();
   const rAns=[...document.querySelectorAll('#rList input:checked')].filter(i=>i.value!=="u").map(i=>({k:i.name.slice(2),v:i.value,y:i.value==="y"}));
-  if(RW.signs.length===1&&!evs.length){$("qRes").innerHTML='<p>შენს მიერ მითითებულ დროს ასცენდენტი არ იცვლება: ის ნამდვილად <b>'+S[RW.signs[0]].ka+'</b>ა. ზუსტი წუთის გასაგებად დაამატე ცხოვრების მოვლენები (მე-⁠4 ნაბიჯი).</p>';return}
+  if(RW.signs.length===1&&!evs.length){$("qRes").innerHTML='<p>შენ მიერ მითითებულ დროს ასცენდენტი არ იცვლება: ის ნამდვილად <b>'+S[RW.signs[0]].ka+'</b>ა. ზუსტი წუთის გასაგებად დაამატე ცხოვრების მოვლენები (მე-⁠4 ნაბიჯი).</p>';return}
   if(nQ<3&&!rAns.length&&evs.length<2){$("qRes").innerHTML='<p class="err">შედეგის სანახავად უპასუხე მინიმუმ 3 კითხვას (მე-⁠2 ან მე-⁠3 ნაბიჯი) ან ჩაწერე მინიმუმ 2 მოვლენა. „არ ვიცი“ პასუხად არ ითვლება.</p>';return}
   /* components per minute */
   const sc=Array(12).fill(0);
@@ -6648,7 +6662,7 @@ function runRect(){
       v2:1,trueMin:am,bestMin:runs[0].best.m,wSel:$("qWin").value,lt:document.querySelector('input[name="lt"]:checked').value,ascTrue:as,ascBest:runs[0].s,
       ans:Object.fromEntries(QS.map((x,i)=>$("qList").children[i].hidden?null:["q"+i,picks(i)]).filter(x=>x&&x[1].length)),
       rise:rAns.map(r=>r.k+":"+r.v),nV:vAns.length,v3:1,prTrue:tpr==null?null:Math.round(tpr*100)/100,ev:evs.map(e=>({t:EVT.indexOf(e.e),age:Math.round((e.y-f.Y+(e.m-f.M)/12)*10)/10,exact:e.exact}))};
-    test='<div class="panel testres '+(rank===1?"ok":"no")+'"><b>ტესტის შედეგი.</b> ნამდვილი ასცენდენტი: '+S[as].ka+' ('+hm(am)+'). '+(!inWin?'ნამდვილი დრო შენს მიერ არჩეულ შუალედში არ ხვდება, ამიტომ 1-⁠ლი ნაბიჯი უნდა გადაამოწმო.':rank===1?'მეთოდმა <b>სწორად</b> ამოიცნო ასცენდენტი, პირველ ადგილზე. ცდომილება: '+err+' წუთი.':'მეთოდმა ნამდვილი ასცენდენტი <b>მე-⁠'+rank+'</b> ადგილზე დააყენა. ცდომილება: '+err+' წუთი.')+
+    test='<div class="panel testres '+(rank===1?"ok":"no")+'"><b>ტესტის შედეგი.</b> ნამდვილი ასცენდენტი: '+S[as].ka+' ('+hm(am)+'). '+(!inWin?'ნამდვილი დრო შენ მიერ არჩეულ შუალედში არ ხვდება, ამიტომ 1-⁠ლი ნაბიჯი უნდა გადაამოწმო.':rank===1?'მეთოდმა <b>სწორად</b> ამოიცნო ასცენდენტი, პირველ ადგილზე. ცდომილება: '+err+' წუთი.':'მეთოდმა ნამდვილი ასცენდენტი <b>მე-⁠'+rank+'</b> ადგილზე დააყენა. ცდომილება: '+err+' წუთი.')+
       '<label class="pill" style="align-self:flex-start;margin-top:10px"><input type="checkbox" id="tKey"> შეინახე დაბადების დღე და თვე ('+f.D+' '+MONTHS[f.M-1]+'), რომ ეს ტესტი მოგვიანებით ამოიცნო</label><div class="row" style="margin-top:10px"><button type="button" id="tSave">ანონიმურად შენახვა სტატისტიკისთვის</button><span class="note" id="tSaveNote">ინახება შედეგი, ნამდვილი და გამოთვლილი დრო, კითხვარის პასუხები და მოვლენების ტიპი ასაკთან ერთად. დაბადების წელი, ადგილი და მოვლენების თარიღები არ ინახება.</span></div></div>';}
   const b0=runs[0];const born='<div class="panel bornres"><small class="muted">ასცენდენტის დადგენის შედეგი</small><div class="bornrow"><span class="glyph el-'+S[b0.s].el+'">'+gl(S[b0.s])+'</span><div><div class="borntime num">'+hm(b0.best.m)+'</div><div>შენი სავარაუდო დაბადების დრო · ასცენდენტი <b>'+S[b0.s].ka+'</b></div><small class="muted num">შესაძლო შუალედი: '+hm(b0.from)+'–'+hm(b0.to)+'</small></div><button type="button" class="primary" data-m="'+b0.best.m+'" data-r="'+Math.max(15,Math.round((b0.to-b0.from)/2))+'">ამ დროით ნატალური რუკა</button></div></div>';
   $("qRes").innerHTML=born+test+tbHtml()+vqHtml()+'<div class="panel"><div class="row" style="justify-content:space-between"><h3>ქულა დროის მიხედვით</h3><span class="conf '+conf[1]+'">სანდოობა: '+conf[0]+'</span></div>'+svg+'<p class="note">ფერადი ზოლები ასცენდენტის ნიშნებია, ხაზი კი აჩვენებს, რომელი დრო ერგება შენს პასუხებს ყველაზე კარგად. ერთი მკაფიო მწვერვალი სანდო შედეგს ნიშნავს. თუ რამდენიმე მწვერვალი თითქმის ერთნაირია, დაამატე მოვლენები ან უპასუხე მეტ კითხვას.</p></div>'+
@@ -6905,7 +6919,7 @@ function runSyn(){
   $("sRes").insertAdjacentHTML("beforeend",X.html);X.draw();
   const first=$("sRes").firstElementChild;if(first)first.id="s-sum";
   first.insertAdjacentHTML("afterend",'<div id="s-mar">'+marriageChance(A,B,asp)+'</div>');
-  $("sRes").insertAdjacentHTML("afterbegin",'<nav class="toc" aria-label="შედეგის ნაწილები">'+[["s-sum","საერთო ქულა"],["s-mar","დაოჯახება"],["s-pos","პლანეტები"],["s-asp","კავშირები"]].concat(X.toc.slice(1)).map(([id,t])=>'<button type="button" class="chip" data-t="'+id+'">'+t+'</button>').join("")+'</nav>');PW.gate($("sRes"),"compat",[PW.key(a),PW.key(b)],{keep:2});
+  $("sRes").insertAdjacentHTML("afterbegin",'<nav class="toc" aria-label="შედეგის ნაწილები">'+[["s-sum","საერთო ქულა"],["s-mar","დაოჯახება"],["s-pos","პლანეტები"],["s-asp","კავშირები"]].concat(X.toc.slice(1)).map(([id,t])=>'<button type="button" class="chip" data-t="'+id+'">'+t+'</button>').join("")+'</nav>');PW.gate($("sRes"),"compat",[PW.key(a),PW.key(b)],{keep:1});
 }
 $("sGo").addEventListener("click",runSyn);
 $("sRes").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b&&$(b.dataset.t))$(b.dataset.t).scrollIntoView({behavior:"smooth",block:"start"});});
@@ -7414,7 +7428,7 @@ function buildTrials(){const el=$("trRes");if(!el)return;const b=lifeBase();if(b
   const hard='<div class="panel hpanel"><h3 class="ph3">გამოწვევები</h3><p class="note">რთული პერიოდები მომდევნო 12 წელში. ამ დროს მეტი მოთმინება და ძალა დაგჭირდება.</p>'+
     (topF.length?'<h4 class="lh4">ყველაზე დატვირთული წლები</h4><div class="gyears hy">'+topF.map(([a])=>'<span><b>'+(Y0+a)+'</b><small>'+a+' წლის</small></span>').join("")+'</div>':'')+
     (fut12.length?'<div class="levl">'+fut12.slice(0,6).map(card).join("")+'</div>'+(fut12.length>6?'<details class="gmore"><summary>ყველა პერიოდის ნახვა ('+fut12.length+')</summary><div class="levl">'+fut12.slice(6).map(card).join("")+'</div></details>':''):'<p class="muted">მომდევნო 12 წელში გამორჩეული რთული პერიოდი ვერ მოიძებნა.</p>')+'</div>';
-  el.innerHTML='<div class="gcols">'+goodHTML(b)+hard+'</div><div class="panel"><h3 class="ph3">სირთულეები ასაკის ხაზზე</h3><p class="note">თითოეული ზოლი ერთ რთულ პერიოდს აჩვენებს: როცა ნელი პლანეტა (სატურნი, ურანი, ნეპტუნი, პლუტონი ან ქირონი) შენი რუკის მნიშვნელოვან წერტილს ეხება. მკრთალი ზოლები უკვე გავლილია. დეტალების სანახავად მიიტანე მაუსი ზოლთან.</p><div class="tlwrap">'+svg+'</div>'+
+  el.innerHTML='<div class="gcols">'+goodHTML(b)+hard+'</div><div class="panel"><h3 class="ph3">რთული პერიოდები ასაკის ხაზზე</h3><p class="note">თითოეული ზოლი ერთ რთულ პერიოდს აჩვენებს: როცა ნელი პლანეტა (სატურნი, ურანი, ნეპტუნი, პლუტონი ან ქირონი) შენი რუკის მნიშვნელოვან წერტილს ეხება. მკრთალი ზოლები უკვე გავლილია. დეტალების სანახავად მიიტანე მაუსი ზოლთან.</p><div class="tlwrap">'+svg+'</div>'+
    '<div class="tlleg">'+PL.map(k=>'<span><i style="background:'+TCOL[k]+'"></i>'+BODIES.find(z=>z.k===k).ka+'</span>').join("")+'</div></div>'+
    (topP.length?'<div class="panel"><h3 class="ph3">ყველაზე დატვირთული წლები, რომლებიც უკვე გაიარე</h3><div class="b3grid">'+topP.map(ycard).join("")+'</div>':'<div class="panel">')+
    '<p class="note">როცა ერთ წელს რამდენიმე ასეთი პერიოდი ემთხვევა, ის ცხოვრების გარდამტეხ წლად ითვლება. ეს უბედურებას არ ნიშნავს: უბრალოდ, დიდი ცვლილებებისა და დატვირთვის წელია.</p></div>'+(past.length?'<div class="panel"><h3 class="ph3">გავლილი რთული პერიოდები</h3><p class="note">ეს ის რთული პერიოდებია, რომლებიც უკვე გაიარე, ბოლოდან დაწყებული. თითოეულს მოყვება კითხვა: გაიხსენე, მართლა ასე იყო თუ არა. თუ უმეტესობა დაემთხვა, შენი დაბადების დრო და ასცენდენტი, სავარაუდოდ, სწორია. თუ ბევრი არ დაემთხვა, დრო <a href="#ascendant">ასცენდენტის გვერდზე</a> დააზუსტე: მე-⁠4 ნაბიჯში შეიყვანე შენი ცხოვრების მნიშვნელოვანი მოვლენები, რომლებიც გახსოვს.</p><div class="levl">'+past.map(card).join("")+'</div>':'')+(b.unknown?'<p class="note">დაბადების დრო არ ვიცით, ამიტომ მთვარე და ასცენდენტი არ ითვლება. <a href="#ascendant">დაადგინე ასცენდენტი</a> უფრო სრული სურათისთვის.</p>':'')+'</div>';}

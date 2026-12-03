@@ -1103,7 +1103,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
           <div class="frow">
             <label class="flabel" for="bCity">დაბადების ადგილი</label>
             <div class="combo">
-              <input id="bCity" type="text" autocomplete="off" placeholder="დაიწყე აკრეფა და აირჩიე სიიდან…" role="combobox" aria-expanded="false" aria-controls="cityList" aria-autocomplete="list">
+              <input id="bCity" type="text" autocomplete="off" placeholder="დაიწყე აკრეფა და აირჩიე ქალაქი სიიდან…" role="combobox" aria-expanded="false" aria-controls="cityList" aria-autocomplete="list">
               <ul id="cityList" role="listbox" hidden></ul>
             </div>
             <button type="button" class="linkbtn" id="manualT">კოორდინატების ხელით შეყვანა</button>
@@ -6727,7 +6727,7 @@ function birthForm(root,pre,title,def){
    '<div class="prow"><div class="frow"><span class="flabel">დაბადების თარიღი</span><div class="fctl"><select id="'+id("D")+'" aria-label="დღე"></select><select id="'+id("M")+'" aria-label="თვე"></select><select id="'+id("Y")+'" aria-label="წელი"></select></div></div>'+
    '<div class="frow"><span class="flabel">დრო <span class="muted" style="font-weight:400">(ადგილობრივი)</span></span><div class="fctl"><select id="'+id("H")+'" aria-label="საათი"></select><span class="unit">სთ</span><select id="'+id("Mi")+'" aria-label="წუთი"></select><span class="unit">წთ</span>'+
    '<label class="pill"><input type="checkbox" id="'+id("U")+'"> დრო არ ვიცი</label></div></div></div>'+
-   '<div class="frow"><label class="flabel" for="'+id("City")+'">დაბადების ადგილი</label><div class="combo"><input id="'+id("City")+'" type="text" autocomplete="off" placeholder="დაიწყე აკრეფა და აირჩიე სიიდან…" role="combobox" aria-expanded="false" aria-controls="'+id("List")+'" aria-autocomplete="list"><ul class="clist" id="'+id("List")+'" role="listbox" hidden></ul></div>'+
+   '<div class="frow"><label class="flabel" for="'+id("City")+'">დაბადების ადგილი</label><div class="combo"><input id="'+id("City")+'" type="text" autocomplete="off" placeholder="დაიწყე აკრეფა და აირჩიე ქალაქი სიიდან…" role="combobox" aria-expanded="false" aria-controls="'+id("List")+'" aria-autocomplete="list"><ul class="clist" id="'+id("List")+'" role="listbox" hidden></ul></div>'+
    '<button type="button" class="linkbtn" id="'+id("Man")+'">კოორდინატების ხელით შეყვანა</button></div>'+
    '<div class="frow" id="'+id("ManRow")+'" hidden><div class="fctl"><label class="mini" for="'+id("Lat")+'">განედი °<input type="number" step="0.01" id="'+id("Lat")+'" value="41.72"></label><label class="mini" for="'+id("Lon")+'">გრძედი °<input type="number" step="0.01" id="'+id("Lon")+'" value="44.83"></label><label class="mini" for="'+id("Tz")+'">UTC<select id="'+id("Tz")+'"></select></label></div></div>';
   const q=x=>$(id(x));
@@ -6743,7 +6743,7 @@ function birthForm(root,pre,title,def){
   /* combobox */
   const inp=q("City"),lst=q("List");let act=-1,shown=[];
   const open=()=>{const s=inp.value.trim().toLowerCase();shown=citySearch(s,10);act=-1;
-    lst.innerHTML=shown.length?shown.map((i,k)=>cityLi(i,id("o"+k))).join(""):'<li class="none">ადგილი ვერ მოიძებნა. შეიყვანე კოორდინატები ხელით.</li>';lst.hidden=false;inp.setAttribute("aria-expanded","true");};
+    lst.innerHTML=shown.length?shown.map((i,k)=>cityLi(i,id("o"+k))).join(""):'<li class="none">ადგილი ვერ მოიძებნა. სცადე სხვა ჩანაწერი ან შეიყვანე კოორდინატები ხელით.</li>';lst.hidden=false;inp.setAttribute("aria-expanded","true");};
   const close=()=>{lst.hidden=true;inp.setAttribute("aria-expanded","false");};
   const pick=i=>{st.city=i;st.manual=false;q("ManRow").hidden=true;inp.value=CITIES[i][0];close();inp.dispatchEvent(new Event("change",{bubbles:true}));};
   inp.addEventListener("input",()=>{st.city=-1;open();});inp.addEventListener("focus",open);inp.addEventListener("blur",()=>setTimeout(close,150));
@@ -6831,7 +6831,7 @@ function synExtra(A,B){
   const tbl='<div class="tbl"><table><thead><tr><th></th><th>პლანეტა</th><th class="ca">'+NM.A+'</th><th class="cb">'+NM.B+'</th></tr></thead><tbody>'+keys.map(k=>{const a=A.ps.find(x=>x.k===k),b=B.ps.find(x=>x.k===k);
     return '<tr><td class="pg glyph">'+(k==="ASC"?"AC":BODIES.find(x=>x.k===k).g+VS)+'</td><td>'+KA(k)+'</td>'+row(k==="Moon"&&A.b.unknown?null:a)+row(k==="Moon"&&B.b.unknown?null:b)+'</tr>';}).join("")+'</tbody></table></div>';
   const ph=C=>norm(C.ps[1].lon-C.ps[0].lon),pa=ph(A),pb=ph(B),dd=sep(pa,pb);
-  const txt=dd<=45?"ერთნაირი ან მეზობელი ფაზა: ცხოვრების რიტმი და ჩვევები მსგავსი გაქვთ. ერთმანეთს მარტივად უგებთ, მაგრამ ერთნაირ შეცდომებსაც უშვებთ.":dd>=135?"საპირისპირო ფაზები: ერთი „იწყებს“, მეორე „ასრულებს“. ერთმანეთს ავსებთ და ერთად უფრო მთლიანი ხართ, თუმცა განსხვავებულ ტემპზე უნდა შეთანხმდეთ.":"განსხვავებული, მაგრამ თავსებადი ფაზები: ცხოვრებას სხვადასხვა კუთხით უყურებთ, რაც ურთიერთობას საინტერესოს ხდის.";
+  const txt=dd<=45?"ერთნაირი ან მეზობელი ფაზა: ცხოვრების რიტმი და ჩვევები მსგავსი გაქვთ. ერთმანეთს მარტივად უგებთ, მაგრამ ერთნაირ შეცდომებსაც უშვებთ.":dd>=135?"საპირისპირო ფაზები: ერთი „იწყებს“, მეორე „ასრულებს“. ერთმანეთს ავსებთ და ერთად უფრო მთლიანი ხართ, თუმცა განსხვავებულ ტემპზე შეთანხმება მოგიწევთ.":"განსხვავებული, მაგრამ თავსებადი ფაზები: ცხოვრებას სხვადასხვა კუთხით უყურებთ, რაც ურთიერთობას საინტერესოს ხდის.";
   const unk=A.b.unknown||B.b.unknown;
   return '<div class="panel" id="s-pos"><div><h3 style="margin-bottom:12px">მთვარის ფაზების თავსებადობა</h3><div class="phases"><div><span class="ca">'+NM.A+'</span>'+moonSvg(pa)+'<b>'+phName(pa)+'</b></div><div><span class="cb">'+NM.B+'</span>'+moonSvg(pb)+'<b>'+phName(pb)+'</b></div></div>'+
    '<p style="margin-top:12px">'+txt+'</p><p class="note" style="margin-top:8px">მთვარის ფაზა, რომელშიც დაიბადე, შენს ბუნებრივ რიტმს აჩვენებს: როგორ იწყებ და ასრულებ საქმეებს. '+(unk?'დრო უცნობია, ამიტომ ფაზა მიახლოებითია.':'')+'</p></div><details class="techmore" style="margin-top:18px"><summary><b>პლანეტების ზუსტი პოზიციები</b><span class="muted">ნიშნები და გრადუსები ორივესთვის, ასტროლოგიის მცოდნეთათვის</span></summary>'+tbl+'</details></div>';
@@ -6859,9 +6859,9 @@ function marriageChance(A,B,asp){
   F.sort((a,b)=>b.w-a.w);
   const lvl=pct>=70?"მაღალი":pct>=50?"საშუალო":"დაბალი";
   let yrs="";try{yrs=coupleYears(A.b,B.b);}catch(e){console.error(e);}
-  return '<div class="panel smar"><div class="smh"><div><h3 class="ph3">დაოჯახების ალბათობა</h3><p class="muted">ასტროლოგიაში ქორწინებას ზოგიერთი კავშირი უკავშირდება. რაც მეტია ასეთი კავშირი, მით მაღალია ქულა.</p></div><div class="smpct"><b>'+pct+'%</b><span>'+lvl+'</span></div></div>'+
+  return '<div class="panel smar"><div class="smh"><div><h3 class="ph3">დაოჯახების ალბათობა</h3><p class="muted">ასტროლოგიაში ქორწინებას კონკრეტული ასტროლოგიური კავშირები უკავშირდება. რაც მეტია ასეთი კავშირი, მით უფრო მაღალია ქულა.</p></div><div class="smpct"><b>'+pct+'%</b><span>'+lvl+'</span></div></div>'+
     '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-    (F.length?'<ul class="smlist">'+(()=>{const G=[];F.forEach(f=>{const g=G.find(x=>x.t===f.t);if(g){if(g.l.length<2)g.l.push(f.l);}else G.push({t:f.t,l:[f.l]});});return G.slice(0,6).map(g=>'<li><b>'+g.l.join(" · ")+'</b><span>'+g.t+'</span></li>').join("");})()+'</ul>':'<p>ქორწინების ტრადიციული ნიშნები თქვენს რუკებს შორის თითქმის არ ჩანს. ეს არ ნიშნავს, რომ ერთად ვერ იქნებით: ურთიერთობას ადამიანები ქმნიან.</p>')+
+    (F.length?'<ul class="smlist">'+(()=>{const G=[];F.forEach(f=>{const g=G.find(x=>x.t===f.t);if(g){if(g.l.length<2)g.l.push(f.l);}else G.push({t:f.t,l:[f.l]});});return G.slice(0,6).map(g=>'<li><b>'+g.l.join(" · ")+'</b><span>'+g.t+'</span></li>').join("");})()+'</ul>':'<p>ქორწინების ტრადიციული ნიშნები თქვენს რუკებს შორის თითქმის არ ჩანს. თუმცა ეს არ ნიშნავს, რომ ერთად ვერ იქნებით — ურთიერთობას თავად ადამიანები ქმნიან.</p>')+
     yrs+(!A.an||!B.an?'<p class="note">დაბადების ზუსტი დრო ორივესთვის რომ ვიცოდეთ, მე-7 სახლსაც შევამოწმებდით და შედეგი უფრო ზუსტი იქნებოდა.</p>':'')+'</div>';
 }
 
@@ -6873,7 +6873,7 @@ function coupleYears(fa,fb){
   const va=y=>{const r=ma.ys.find(x=>x.a===y-Y0a);return r?r.v/mxa:0},vb=y=>{const r=mb.ys.find(x=>x.a===y-Y0b);return r?r.v/mxb:0};
   const rows=[];for(let y=now;y<now+N;y++){const a=va(y),b=vb(y);rows.push({y,a,b,v:Math.sqrt(a*b)*.7+Math.max(a,b)*.3});}
   const mx=Math.max(...rows.map(r=>r.v),.01),top=[];[...rows].sort((p,q)=>q.v-p.v).forEach(r=>{if(top.length<3&&r.v>.15&&top.every(t=>Math.abs(t.y-r.y)>1))top.push(r);});
-  if(!top.length)return '<p class="note">მომდევნო '+N+' წელში ორივესთვის ერთდროულად ძლიერი „ქორწინების წელი“ არ ჩანს.</p>';
+  if(!top.length)return '<p class="note">მომდევნო '+N+' წელში ორივესთვის ერთდროულად ძლიერი „ქორწინების ასპექტი“ არ ჩანს.</p>';
   const hot=new Set(top.map(t=>t.y));
   /* month inside each top year: factor hits on the 10-day grid, both partners together */
   const mS=(m,bs,t0,t1)=>{const i0=Math.max(0,Math.floor((t0-bs.d.getTime())/(STEP*864e5))),i1=Math.ceil((t1-bs.d.getTime())/(STEP*864e5));let v=0;
@@ -6881,7 +6881,7 @@ function coupleYears(fa,fb){
   top.forEach(t=>{const ms=[];for(let k=0;k<12;k++){const t0=Date.UTC(t.y,k,1),t1=Date.UTC(t.y,k+1,1),a=mS(ma,ba,t0,t1),b=mS(mb,bb,t0,t1);ms.push(Math.sqrt(a*b)*.7+Math.max(a,b)*.3);}
     const mm=Math.max(...ms);if(mm<=0)return;let k0=ms.indexOf(mm),s0=k0,e0=k0;while(s0>0&&ms[s0-1]>=mm*.8)s0--;while(e0<11&&ms[e0+1]>=mm*.8)e0++;
     t.mon=s0===e0?MONTHS[s0]:MONTHS[s0]+" – "+MONTHS[e0];});
-  return '<div class="smy"><h4>დაოჯახებისთვის ყველაზე სავარაუდო წლები</h4><p class="muted">წლები და თვეები, როცა ორივეს რუკაზე ერთდროულად აქტიურდება ქორწინების ტრადიციული ნიშნები.</p>'+
+  return '<div class="smy"><h4>დაოჯახებისთვის ყველაზე სავარაუდო წლები</h4><p class="muted">პერიოდები, როცა ორივეს რუკაზე ერთდროულად აქტიურდება ქორწინების ტრადიციული ნიშნები.</p>'+
     '<p class="note tipnote"><b>რატომ განსხვავდება ეს წლები შენი პირადი დაოჯახების წლებისგან?</b><br><a href="#marriage">პირადი დაოჯახების გვერდი</a> მხოლოდ შენს რუკას აანალიზებს და მთელი ცხოვრების პერიოდს მოიცავს. აქ კი ალგორითმი მომდევნო 12 წლიდან არჩევს მხოლოდ იმ თარიღებს, რომლებიც ორივესთვის ერთდროულად არის ხელსაყრელი.<br>თუ რომელიმე წელი შენთვის ძლიერია, მაგრამ პარტნიორის რუკაში სუსტად ჩანს, ის სიაში ქვემოთ გადაინაცვლებს. ზუსტი შედეგის მისაღებად დარწმუნდი, რომ ორივე გვერდზე ერთი და იგივე დაბადების მონაცემები გაქვს მითითებული.</p>'+
     '<div class="smyears">'+top.sort((p,q)=>p.y-q.y).map(t=>'<span class="smyr"><b>'+t.y+'</b>'+(t.mon?'<small>'+t.mon+'</small>':'')+'</span>').join("")+'</div>'+
     '<div class="smbars" role="img" aria-label="ქორწინების ნიშნები წლების მიხედვით">'+rows.map(r=>'<div class="smb'+(hot.has(r.y)?' hot':'')+'" title="'+r.y+'"><i style="height:'+Math.max(4,Math.round(r.v/mx*100))+'%"></i><span>'+r.y+'</span></div>').join("")+'</div></div>';
@@ -6903,7 +6903,7 @@ function runSyn(){
    '<div class="cats">'+cats.map(c=>'<div class="cat"><div class="catl"><span>'+c.ka+'</span><b>'+c.score+'%</b></div><div class="bar"><i style="width:'+c.score+'%"></i></div>'+(c.n?'':'<span class="note">ამ სფეროში კავშირი არ ჩანს</span>')+'</div>').join("")+'</div></div>'+
    '<div class="panel syn-mid"><div><h3 style="margin-bottom:10px">დიდი სამეული</h3><div class="tbl"><table><thead><tr><th></th><th class="ca">'+NM.A+'</th><th class="cb">'+NM.B+'</th></tr></thead><tbody>'+
      ["მზე","მთვარე","ასცენდენტი"].map((n,i)=>'<tr><td>'+n+'</td><td>'+ra[i]+'</td><td>'+rb[i]+'</td></tr>').join("")+'</tbody></table></div>'+
-     '<p class="note" style="margin-top:10px">შიდა რგოლში '+GEN(NM.B)+' პლანეტებია, გარე რგოლში '+GEN(NM.A)+'. ხაზები პლანეტებს შორის კავშირებია: მწვანე ნიშნავს, რომ ერთმანეთს ეხმარებით, წითელი, რომ ერთმანეთს ეჯახებით.</p>'+
+     '<p class="note" style="margin-top:10px">შიდა რგოლში '+GEN(NM.B)+' პლანეტებია, გარე რგოლში '+GEN(NM.A)+'. ხაზები პლანეტებს შორის კავშირებს აჩვენებს: მწვანე ნიშნავს, რომ ერთმანეთს ეხმარებით, წითელი კი — რომ ერთმანეთს ეჯახებით.</p>'+
      (a.unknown||b.unknown?'<p class="note">ერთ-ერთის დაბადების დრო უცნობია, ამიტომ ასცენდენტს არ ვითვალისწინებთ, მთვარეს კი ნაკლებ მნიშვნელობას ვანიჭებთ.</p>':'')+'</div>'+
    '<div class="chart" id="sChart"></div></div>'+
    synExtra(A,B)+

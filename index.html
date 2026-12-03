@@ -8127,14 +8127,14 @@ function renderAcctBox(msg){const el=$("acctBody");
   if(!ACCT.user){const reg=ACCT.mode==="reg",fg=ACCT.mode==="forgot";
     el.innerHTML='<h3 id="acctT">'+(fg?'პაროლის აღდგენა':reg?'რეგისტრაცია':'შესვლა')+'</h3>'+
     (fg?'':'<div class="atabs" role="tablist"><button type="button" role="tab" aria-selected="'+!reg+'" data-m="in">შესვლა</button><button type="button" role="tab" aria-selected="'+reg+'" data-m="reg">რეგისტრაცია</button></div>'+
-      '<p class="note">'+(reg?'ანგარიშით შენი და ახლობლების მონაცემები და ასცენდენტის შედეგი შეინახება და ნებისმიერი მოწყობილობიდან გექნება.':'შედი ანგარიშზე, რომ შენი მონაცემები ყველა მოწყობილობაზე გქონდეს.')+'</p>'+
-      (reg?'<label class="amk"><input type="checkbox" id="acctMk"> მსურს ციალის სიახლეებისა და შეთავაზებების მიღება ელფოსტით</label>':'')+'<button type="button" class="gbtn" id="acctG">'+GSVG+(reg?'Google-ით რეგისტრაცია':'Google-ით შესვლა')+'</button><div class="orline">ან ელფოსტით</div>')+
+      '<p class="note">'+(reg?'ანგარიშის შექმნით შენი და ახლობლების მონაცემები და ასცენდენტის შედეგი შეინახება და ნებისმიერი მოწყობილობიდან გექნება წვდომა.':'შედი ანგარიშზე, რომ შენი მონაცემები ყველა მოწყობილობაზე გქონდეს.')+'</p>'+
+      (reg?'<label class="amk"><input type="checkbox" id="acctMk"> მსურს „ციალის“ სიახლეებისა და შეთავაზებების მიღება ელფოსტით</label>':'')+'<button type="button" class="gbtn" id="acctG">'+GSVG+(reg?'Google-ით რეგისტრაცია':'Google-ით შესვლა')+'</button><div class="orline">ან ელფოსტით</div>')+
     '<form id="acctF" style="display:flex;flex-direction:column;gap:10px"><label class="flabel" for="acctE">ელფოსტა</label><input type="email" id="acctE" required autocomplete="email" placeholder="name@example.com">'+
-    (fg?'<p class="note">მიუთითე ელფოსტა და გამოგიგზავნით ბმულს, რომლითაც ახალ პაროლს დააყენებ.</p><button type="submit" class="primary">ბმულის გაგზავნა</button><button type="button" class="linkbtn" data-m="in">უკან, შესვლაზე</button>':
+    (fg?'<p class="note">მიუთითე ელფოსტა და გამოგიგზავნით ბმულს, რომლითაც ახალ პაროლს დააყენებ.</p><button type="submit" class="primary">ბმულის გაგზავნა</button><button type="button" class="linkbtn" data-m="in">შესვლის გვერდზე დაბრუნება</button>':
      '<label class="flabel" for="acctP">პაროლი</label><input type="password" id="acctP" required minlength="8" autocomplete="'+(reg?'new-password':'current-password')+'"'+(reg?' aria-describedby="acctPh"':'')+'>'+
      (reg?'<small class="muted" id="acctPh">მინიმუმ 8 სიმბოლო</small><label class="flabel" for="acctP2">გაიმეორე პაროლი</label><input type="password" id="acctP2" required minlength="8" autocomplete="new-password">':'')+
      '<button type="submit" class="primary">'+(reg?'რეგისტრაცია':'შესვლა')+'</button>'+(reg?'':'<button type="button" class="linkbtn" data-m="forgot">პაროლი დაგავიწყდა?</button>'))+'</form>'+
-    '<p class="note" id="acctMsg" aria-live="polite">'+(msg||'')+'</p>'+(reg?'<p class="note">რეგისტრაციით ეთანხმები <a href="terms.html" target="_blank" rel="noopener">წესებსა და პირობებს</a> და <a href="privacy.html" target="_blank" rel="noopener">კონფიდენციალურობის პოლიტიკას</a>.</p>':'');
+    '<p class="note" id="acctMsg" aria-live="polite">'+(msg||'')+'</p>'+(reg?'<p class="note">რეგისტრაციით ეთანხმები <a href="terms.html" target="_blank" rel="noopener">წესებსა და პირობებს</a>, ასევე <a href="privacy.html" target="_blank" rel="noopener">კონფიდენციალურობის პოლიტიკას</a>.</p>':'');
     if(!fg)$("acctG").addEventListener("click",acctGoogle);
     el.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{const em=$("acctE").value;ACCT.mode=b.dataset.m;renderAcctBox();$("acctE").value=em;$("acctE").focus();}));
     $("acctF").addEventListener("submit",fg?acctForgot:reg?acctSignUp:acctSignIn);return}
@@ -8142,11 +8142,11 @@ function renderAcctBox(msg){const el=$("acctBody");
   const selfHtml=sd?'<p class="aval">'+PFX({D:+sd.D,M:+sd.M,Y:+sd.Y,H:sd.h,Mi:sd.mi,unknown:sd.p==="unknown",cn:sd.cn,man:sd.man})+'</p>'+(ACCT.self.asc_result?'<span class="apill"><span class="glyph">'+gl(S[ACCT.self.asc_result.s])+'</span> ასცენდენტი: '+S[ACCT.self.asc_result.s].ka+'</span>':'')
     :'<p class="aempty">ჯერ არ არის შენახული.</p><a class="btn ghost asm" href="#natal" data-close>შეავსე მონაცემები</a>';
   const ppl=ACCT.people.length?'<ul class="plist2">'+ACCT.people.map(p=>'<li><span class="pinit" aria-hidden="true"></span><span class="pmeta"><span class="pn"></span><small>'+PFX(p.data)+'</small></span><button type="button" class="pdel" data-del="'+p.id+'" aria-label="წაშლა">წაშლა</button></li>').join("")+'</ul>'
-    :'<p class="aempty">ჯერ არავინ. პარტნიორს წყვილის ანალიზის გვერდზე შეინახავ.</p>';
+    :'<p class="aempty">ჯერ არავინ არის დამატებული. პარტნიორს წყვილის ანალიზის გვერდზე შეინახავ.</p>';
   el.innerHTML='<div class="ahead"><span class="aava" aria-hidden="true"></span><div><h3 id="acctT">ჩემი ანგარიში</h3><p class="amail"></p></div></div>'+
     '<section class="acard"><h4 class="ah">ჩემი მონაცემები</h4>'+selfHtml+'</section>'+
     '<section class="acard"><h4 class="ah">შენახული ადამიანები'+(ACCT.people.length?' <span class="acount">'+ACCT.people.length+'</span>':'')+'</h4>'+ppl+'</section>'+
-    '<section class="acard"><h4 class="ah">სიახლეები</h4><label class="amk"><input type="checkbox" id="acctMk2"'+(ACCT.mk?' checked':'')+'> მსურს ციალის სიახლეებისა და შეთავაზებების მიღება ელფოსტით</label><small class="muted" id="acctMkN" aria-live="polite">თანხმობის გაუქმება ნებისმიერ დროს შეგიძლია.</small></section>'+
+    '<section class="acard"><h4 class="ah">სიახლეები</h4><label class="amk"><input type="checkbox" id="acctMk2"'+(ACCT.mk?' checked':'')+'> მსურს „ციალის“ სიახლეებისა და შეთავაზებების მიღება ელფოსტით</label><small class="muted" id="acctMkN" aria-live="polite">თანხმობის გაუქმება ნებისმიერ დროს შეგიძლია.</small></section>'+
     '<p class="note" id="acctMsg" aria-live="polite">'+(msg||'')+'</p>'+
     (ADM.ok?'<a class="btn primary" href="#admin" data-close style="align-self:flex-start">ადმინ პანელი</a>':'')+'<div class="afoot"><button type="button" class="btn ghost" id="acctOut">გასვლა</button><span class="alinks"><a href="privacy.html" target="_blank" rel="noopener">კონფიდენციალურობა</a><button type="button" id="acctDel" class="linkbtn adanger">ანგარიშის წაშლა</button></span></div>';
   el.querySelector(".amail").textContent=em;el.querySelector(".aava").textContent=(em[0]||"?").toUpperCase();
@@ -8158,20 +8158,20 @@ function renderAcctBox(msg){const el=$("acctBody");
     if(error){e.target.checked=!v;$("acctMkN").textContent="ვერ შეინახა. სცადე თავიდან.";return}ACCT.mk=v;$("acctMkN").textContent=v?"შენახულია: სიახლეებს მიიღებ.":"შენახულია: სიახლეებს აღარ მიიღებ.";});
   $("acctOut").addEventListener("click",async()=>{await ACCT.sb.auth.signOut();acctClose();});
   $("acctDel").addEventListener("click",async e=>{const b=e.currentTarget;
-    if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="დიახ, სამუდამოდ წაშალე ანგარიში და ყველა მონაცემი";$("acctMsg").textContent="წაშლილს ვეღარ აღვადგენთ. დასადასტურებლად კიდევ ერთხელ დააჭირე.";return}
+    if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="დიახ, სამუდამოდ წაშალე ანგარიში და ყველა მონაცემი";$("acctMsg").textContent="წაშლილ მონაცემებს ვეღარ აღვადგენთ. დასადასტურებლად კიდევ ერთხელ დააჭირე.";return}
     b.disabled=true;const {error}=await ACCT.sb.rpc("delete_my_account");
     if(error){b.disabled=false;$("acctMsg").textContent="ანგარიში ვერ წაიშალა. სცადე თავიდან.";return}
     try{localStorage.removeItem(ME_KEY);localStorage.removeItem("zw_asc");}catch(e){}
     await ACCT.sb.auth.signOut();renderAcctBox("ანგარიში და მისი მონაცემები წაიშალა.");});
   el.querySelectorAll("button[data-del]").forEach(b=>b.addEventListener("click",async()=>{
-    if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="დავადასტურო?";return}
+    if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="ნამდვილად გსურს წაშლა?";return}
     b.disabled=true;const {error}=await ACCT.sb.from("people").delete().eq("id",b.dataset.del);
     if(error){renderAcctBox("ვერ წაიშალა. სცადე თავიდან.");return}ACCT.people=ACCT.people.filter(p=>p.id!==b.dataset.del);renderAcctBox();renderPick();}));
 }
 const acctBack=()=>{try{sessionStorage.setItem("zw_back",location.hash||"");}catch(e){}return location.origin+location.pathname;};
 async function acctGoogle(){try{const m=$("acctMk");if(m&&m.checked)localStorage.setItem("tsiali_mk","1");}catch(e){}const {error}=await ACCT.sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:acctBack()}});
   if(error)renderAcctBox("Google-ით შესვლა ჯერ არ არის ჩართული. სცადე ელფოსტით.");}
-const AERR=e=>!e?"":e.status===429?"ძალიან ბევრი მცდელობაა. სცადე რამდენიმე წუთში.":/invalid login|invalid_credentials/i.test(e.message||e.code||"")?"ელფოსტა ან პაროლი არასწორია.":/not confirmed/i.test(e.message||"")?"ელფოსტა ჯერ დადასტურებული არ არის. გახსენი წერილი და დააჭირე ბმულს.":/already registered|already exists/i.test(e.message||"")?"ამ ელფოსტით ანგარიში უკვე არსებობს. შედი ან აღადგინე პაროლი.":/password/i.test(e.message||"")?"პაროლი ძალიან სუსტია. გამოიყენე მინიმუმ 8 სიმბოლო, ასოები და ციფრები.":"ვერ მოხერხდა. სცადე თავიდან.";
+const AERR=e=>!e?"":e.status===429?"ძალიან ბევრი მცდელობა დაფიქსირდა. სცადე რამდენიმე წუთში.":/invalid login|invalid_credentials/i.test(e.message||e.code||"")?"ელფოსტა ან პაროლი არასწორია.":/not confirmed/i.test(e.message||"")?"ელფოსტა ჯერ არ არის დადასტურებული. გახსენი წერილი და დააჭირე ბმულს.":/already registered|already exists/i.test(e.message||"")?"ამ ელფოსტით ანგარიში უკვე არსებობს. შედი ან აღადგინე პაროლი.":/password/i.test(e.message||"")?"პაროლი ძალიან სუსტია. გამოიყენე მინიმუმ 8 სიმბოლო, ასოები და ციფრები.":"ვერ მოხერხდა. სცადე თავიდან.";
 async function acctSignIn(e){e.preventDefault();const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;
   const {error}=await ACCT.sb.auth.signInWithPassword({email:$("acctE").value.trim(),password:$("acctP").value});btn.disabled=false;
   if(error){$("acctMsg").textContent=AERR(error);return}ACCT.mode="in";acctClose();}
@@ -8183,7 +8183,7 @@ async function acctSignUp(e){e.preventDefault();const em=$("acctE").value.trim()
   if(error){$("acctMsg").textContent=AERR(error);return}
   if(data&&data.user&&data.user.identities&&!data.user.identities.length){$("acctMsg").textContent=AERR({message:"already registered"});return}
   if(data&&data.session){ACCT.mode="in";acctClose();return}
-  ACCT.mode="in";renderAcctBox("თითქმის მზადაა: "+em+"-ზე დადასტურების წერილი გამოგიგზავნეთ. გახსენი და დააჭირე ბმულს. თუ არ ჩანს, შეამოწმე სპამის საქაღალდე.");$("acctE").value=em;}
+  ACCT.mode="in";renderAcctBox("თითქმის მზადაა: "+em+"-ზე დადასტურების წერილი გამოგიგზავნეთ. გახსენი და დააჭირე ბმულს. თუ წერილი არ ჩანს, შეამოწმე სპამის საქაღალდე.");$("acctE").value=em;}
 async function acctForgot(e){e.preventDefault();const em=$("acctE").value.trim(),btn=e.target.querySelector("button[type=submit]");btn.disabled=true;
   const {error}=await ACCT.sb.auth.resetPasswordForEmail(em,{redirectTo:acctBack()});btn.disabled=false;
   $("acctMsg").textContent=error?AERR(error):"ბმული გაიგზავნა "+em+"-ზე. გახსენი წერილი ამავე ბრაუზერში.";}

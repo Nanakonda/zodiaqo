@@ -120,6 +120,8 @@ header.top .acctbtn{white-space:nowrap}
 .tool{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-items:center;padding:18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--fg);transition:border-color .15s, transform .15s}
 .tools.hot .tool{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface))}
 .tools.hot{margin-bottom:34px}
+.awall{max-width:620px;margin:40px auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:36px 28px}
+.awall .cta-row{justify-content:center}
 .tool:hover{border-color:var(--accent);transform:translateY(-2px)}
 .tool{position:relative;padding-right:40px}
 .tool::after{content:"→";position:absolute;right:16px;bottom:14px;color:var(--accent);font-size:1.05rem;transition:transform .15s}
@@ -1406,6 +1408,16 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
   </section>
 
   
+  <section class="sec page" id="authwall" data-page="authwall" hidden>
+    <div class="panel awall">
+      <span class="pwico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
+      <h2 id="awT">ნატალური რუკა</h2>
+      <p id="awNat" class="lead" data-tx="aw.nat">სრული ნატალური რუკა რეგისტრაციის შემდეგ უფასოდ გაიხსნება.</p>
+      <p class="note" data-tx="aw.s">ამ გვერდის გამოსაყენებლად ანგარიში გჭირდება. რეგისტრაცია უფასოა და ერთ წუთს გრძელდება: შენი და ახლობლების მონაცემები შეინახება და ნებისმიერი მოწყობილობიდან გექნება წვდომა.</p>
+      <div class="cta-row"><button type="button" class="btn primary big" data-reg><span data-tx="aw.reg">უფასო რეგისტრაცია</span></button><button type="button" class="btn ghost big" data-login><span data-tx="aw.in">უკვე მაქვს ანგარიში</span></button></div>
+    </div>
+  </section>
+
   <section class="sec page" id="pricing" data-page="pricing" hidden>
     <div class="phead">
       <h2 data-tx="pricing.1">აირჩიე შენი ანალიზი</h2>
@@ -1604,7 +1616,7 @@ PW.checkRet=async function(){const id=PW.ret;PW.ret=null;if(!id||!ACCT.sb||!ACCT
   PW.retShow(false);};
 try{const q=new URLSearchParams(location.search);if(q.has("asuser")){if(q.get("asuser")==="1")sessionStorage.setItem("tsiali_asuser","1");else sessionStorage.removeItem("tsiali_asuser");q.delete("asuser");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash);}PW.asUser=sessionStorage.getItem("tsiali_asuser")==="1";}catch(e){}
 try{const q=new URLSearchParams(location.search);if(q.get("paid")){PW.ret=q.get("paid");q.delete("paid");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash);}}catch(e){}
-PW.wire=function(){document.addEventListener("click",e=>{if(e.target.closest("[data-reg]")){e.preventDefault();ACCT.mode="reg";window.ACCT_OPEN&&window.ACCT_OPEN();}});document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(!b)return;e.preventDefault();
+PW.wire=function(){document.addEventListener("click",e=>{if(e.target.closest("[data-reg],[data-login]")){e.preventDefault();ACCT.mode=e.target.closest("[data-reg]")?"reg":"in";window.ACCT_OPEN&&window.ACCT_OPEN();}});document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(!b)return;e.preventDefault();
   const w=b.closest(".pwall"),ks=b.dataset.keys||(w&&w.dataset.keys);PW.buyOpen(b.dataset.buy,ks?ks.split(","):null);});
 $("buyX").addEventListener("click",()=>{$("buyBox").hidden=true;});
 $("buyBox").addEventListener("click",e=>{if(e.target.id==="buyBox"||e.target.closest("[data-bclose]")){$("buyBox").hidden=true;return}
@@ -8098,11 +8110,12 @@ $("nMore").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(
     try{navigator.clipboard.writeText(t.value).then(ok,()=>{t.select();});}catch(_){t.select();}}});
 buildNatal(true);
 /* ---------- pages ---------- */
-const PAGES=["home","ascendant","natal","compat","career","trials","marriage","year","pricing","admin"],ALIAS={matrix:"home",numerology:"home",karmic:"compat",report:"natal",rect:"ascendant",horoscope:"home",sky:"home",moon:"home",signs:"home",retro:"home",profession:"career"};
+const PAGES=["home","ascendant","natal","compat","career","trials","marriage","year","pricing","admin","authwall"],LOCKED={ascendant:"ასცენდენტის დადგენა",natal:"ნატალური რუკა",compat:"წყვილის ანალიზი",career:"პროფესია და კარიერა",trials:"შესაძლებლობები და გამოწვევები",marriage:"დაოჯახება",year:"წლის პროგნოზი"},LOGGED=()=>window.ACCT_READY?!!(window.ACCT_USER&&window.ACCT_USER()):(()=>{try{return !!localStorage.getItem("sb-xxkthwsuqdgdqdivshha-auth-token")}catch(e){return false}})(),ALIAS={matrix:"home",numerology:"home",karmic:"compat",report:"natal",rect:"ascendant",horoscope:"home",sky:"home",moon:"home",signs:"home",retro:"home",profession:"career"};
 let precTouched=false;document.querySelectorAll('input[name="prec"]').forEach(r=>r.addEventListener("change",()=>{precTouched=true;}));
 function route(){
   const h=location.hash.slice(1),sign=S.findIndex(x=>x.id===h);
-  const page=PAGES.includes(h)?h:(ALIAS[h]||"home");
+  let page=PAGES.includes(h)&&h!=="authwall"?h:(ALIAS[h]||"home");
+  if(LOCKED[page]&&!LOGGED()){$("awT").textContent=LOCKED[page];$("awNat").hidden=page!=="natal";page="authwall";}
   document.querySelectorAll(".page").forEach(el=>{el.hidden=el.dataset.page!==page;});
   document.querySelectorAll(".mainnav a").forEach(a=>{if(a.dataset.p===page)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   const slot=document.querySelector('.page[data-page="'+page+'"] .bslot'),box=$("bformBox");
@@ -8361,7 +8374,7 @@ window.addEventListener("hashchange",()=>{if(TXT.edit){txClose();const pg=locati
   s.onerror=()=>{$("acctBtn").hidden=true;};
   s.onload=async()=>{try{
     const sb=window.supabase.createClient(SB.url,SB.key,{auth:{flowType:"pkce",detectSessionInUrl:true,persistSession:true}});ACCT.sb=sb;
-    sb.auth.onAuthStateChange((ev,session)=>{const u=session?session.user:null,was=ACCT.user&&ACCT.user.id;ACCT.user=u;renderAcctBtn();
+    sb.auth.onAuthStateChange((ev,session)=>{const u=session?session.user:null,was=ACCT.user&&ACCT.user.id,first=!window.ACCT_READY;ACCT.user=u;window.ACCT_READY=true;renderAcctBtn();if(first||(!!u)!==(!!was))setTimeout(route,0);
       if(ev==="PASSWORD_RECOVERY"){ACCT.recovery=true;setTimeout(acctOpen,200);}
       if(u&&was!==u.id)setTimeout(acctLoad,0);if(!u){ACCT.self=null;ACCT.people=[];PW.owned=[];PW.admin=false;ADM.ok=false;if(TXT.edit)txEdit(false);if(location.hash==="#admin")admOpen();renderPick();if(was&&PW.mode!=="off")PW.refresh();}});
     const qs=new URLSearchParams(location.search);await sb.auth.getSession();

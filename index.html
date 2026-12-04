@@ -120,6 +120,7 @@ header.top .acctbtn{white-space:nowrap}
 .tool{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-items:center;padding:18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--fg);transition:border-color .15s, transform .15s}
 .tools.hot .tool{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface))}
 .tools.hot{margin-bottom:34px}
+#natal.nempty :is(#nBig3,#nInterp,.rpwrap,.techmore,.side,#nWarn){display:none!important}
 .awall{max-width:620px;margin:40px auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:36px 28px}
 .awall .cta-row{justify-content:center}
 .tool:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -6161,7 +6162,7 @@ const cityIn=$("bCity"),cityList=$("cityList");let act=-1,shown=[];
 /* remember the visitor's own birth data in this browser only */
 const ME_KEY="zw_me";
 function meSave(){try{window.__syncA&&window.__syncA(true);}catch(e){}try{const pr=document.querySelector('input[name="prec"]:checked');localStorage.setItem(ME_KEY,JSON.stringify({D:$("bDay").value,M:$("bMonth").value,Y:$("bYear").value,h:$("bHour").value,mi:$("bMin").value,p:pr?pr.value:"exact",r:$("bRange").value,cn:!manual&&city>=0?CITIES[city][0]:"",man:manual?[$("nLat").value,$("nLon").value]:null}));}catch(e){}try{window.__acctSelf&&window.__acctSelf();}catch(e){}}
-function meApply(m){try{if(!m)return;
+function meApply(m){try{if(!m)return;window.FORM_OK=true;
   $("bDay").value=m.D;$("bMonth").value=m.M;$("bYear").value=m.Y;$("bHour").value=m.h;$("bMin").value=m.mi;
   const r=document.querySelector('input[name="prec"][value="'+m.p+'"]');if(r)r.checked=true;if(m.r)$("bRange").value=m.r;
   if(m.man){manual=true;$("manualRow").hidden=false;$("nLat").value=m.man[0];$("nLon").value=m.man[1];}
@@ -6248,6 +6249,9 @@ function ascSpans(f,from,to){
 
 function buildNatal(sample){
   if(!HAS){$("nBig3").innerHTML='<p class="err">ასტრონომიული ბიბლიოთეკა ვერ ჩაიტვირთა. განაახლე გვერდი.</p>';return}
+  $("natal").classList.toggle("nempty",!window.FORM_OK);
+  if(!window.FORM_OK){$("nWarn").hidden=true;$("nNote").textContent="შეავსე დაბადების თარიღი, დრო და ადგილი: რუკა და მისი ანალიზი მაშინვე გამოჩნდება.";return}
+  sample=false;
   const f=readForm();$("nWarn").hidden=true;
   if(f.err){$("nNote").textContent=f.err;return}
   const unknown=f.p==="unknown",mins=unknown?720:f.mins;
@@ -7336,6 +7340,7 @@ $("kGo").addEventListener("click",runKarma);
 document.querySelectorAll(".sidebig").forEach(b=>b.addEventListener("click",()=>{const sd=b.closest(".side"),on=sd.classList.toggle("big");b.setAttribute("aria-pressed",String(on));b.textContent=on?"რუკის დაპატარავება":"რუკის გადიდება";}));
 /* ---------- live updates while typing ---------- */
 const debounce=(fn,ms)=>{let t=0;return()=>{clearTimeout(t);t=setTimeout(fn,ms);};};
+const FT_={};$("bformBox").addEventListener("change",e=>{const id=e.target.id||"";if(/^b(Day|Month|Year)$/.test(id))FT_.d=1;else if(/^b(Hour|Min)$/.test(id)||e.target.name==="prec"||id==="bRange")FT_.t=1;else if(id==="bCity"||id==="nLat"||id==="nLon")FT_.c=1;if(FT_.d&&FT_.t&&FT_.c)window.FORM_OK=true;},true);
 const liveNatal=debounce(()=>{buildNatal(false);if(!$("ascendant").hidden)updWin();},160);
 ["input","change"].forEach(ev=>$("bformBox").addEventListener(ev,e=>{if(e.target.id==="bCity"&&ev==="input")return;liveNatal();}));
 const liveSyn=debounce(()=>{if(!FA.read().err&&!FB.read().err)runSyn();},280);

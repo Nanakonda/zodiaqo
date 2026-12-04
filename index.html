@@ -6363,6 +6363,7 @@ $("qList").innerHTML=QS.map((x,i)=>{const vis=x.o.some(o=>o[2]),ml=Math.max(...x
 const picks=i=>[...document.querySelectorAll('input[name="q'+i+'"]:checked')].map(x=>x.value).filter(v=>v!=="n").map(Number);
 const answered=()=>QS.filter((_,i)=>picks(i).length).length;
 const updCount=()=>updCount2();
+$("rList").addEventListener("change",e=>{const t=e.target;if(t.checked){const ex=t.value==="n"||t.value==="u";document.querySelectorAll('#rList input[name="'+t.name+'"]').forEach(x=>{if(x!==t&&(ex||x.value==="n"||x.value==="u"))x.checked=false;});}});
 $("qList").addEventListener("change",e=>{const t=e.target;if(t.checked){const g=document.querySelectorAll('input[name="'+t.name+'"]');
   g.forEach(x=>{if(t.value==="n"?x!==t:x.value==="n")x.checked=false;});}updCount();});updCount();
 $("qReset").addEventListener("click",()=>{$("qList").querySelectorAll("input").forEach(i=>i.checked=false);$("evList").innerHTML="";addEvent();addEvent();addEvent();updCount();$("qRes").innerHTML="";});
@@ -6503,12 +6504,12 @@ function updWin(){
   QS.forEach((x,i)=>{const fs=$("qList").children[i];const sets=x.o.map(o=>o[1].filter(s=>RW.signs.includes(s)).sort().join(","));
     const useful=RW.signs.length>1&&new Set(sets).size>1;fs.hidden=!useful;});
   /* rising planet questions */
-  const prev={};document.querySelectorAll('#rList input:checked').forEach(i=>prev[i.name]=i.value);
+  const prev={};document.querySelectorAll('#rList input:checked').forEach(i=>(prev[i.name]=prev[i.name]||[]).push(i.value));
   const cand=RB.filter(bd=>Math.max(...pts.map(p=>p.rise[bd.k]))>.3);
-  $("rList").innerHTML=cand.length?cand.map(bd=>{const nm="r_"+bd.k,ru=pts.filter(p=>p.rise[bd.k]>.3),pv=prev[nm]||"u";
-    return '<fieldset class="q rq"><legend><span class="glyph">'+bd.g+VS+'</span> '+bd.ka+' ასცენდენტთან</legend><p class="qh">ეს იმ შემთხვევაშია, თუ '+hm(ru[0].m)+'-დან '+hm(ru[ru.length-1].m+3)+'-მდე დაიბადე. ასეთ ადამიანებს ხშირად ახასიათებთ:</p><ul class="rtraits">'+RISE[bd.k].map(t=>'<li>'+t+'</li>').join("")+'</ul><p class="rqq">რამდენად შეგეფერება ეს აღწერა?</p>'+
-      '<div class="opts" style="--c:3;--ct:3;--cm:3">'+[["y","კი, ასეა"],["p","ნაწილობრივ"],["n","არა"]].map(([v,t])=>'<label class="opt"><input type="radio" name="'+nm+'" value="'+v+'"'+(pv===v?" checked":"")+'><span class="ot">'+t+'</span></label>').join("")+'</div>'+
-      '<div class="qfoot"><label class="opt qnone"><input type="radio" name="'+nm+'" value="u"'+(pv==="u"?" checked":"")+'><span class="ot">არ ვიცი</span></label></div></fieldset>';}).join(""):'<p class="muted">შენ მიერ მითითებულ დროს არცერთი პლანეტა არ ამოდიოდა, ამიტომ ეს ნაბიჯი გამოვტოვეთ.</p>';
+  $("rList").innerHTML=cand.length?cand.map(bd=>{const nm="r_"+bd.k,ru=pts.filter(p=>p.rise[bd.k]>.3),pv=prev[nm]||[],ck=v=>pv.includes(v)?" checked":"";
+    return '<fieldset class="q rq"><legend><span class="glyph">'+bd.g+VS+'</span> '+bd.ka+' ასცენდენტთან</legend><p class="qh">ეს იმ შემთხვევაშია, თუ '+hm(ru[0].m)+'-დან '+hm(ru[ru.length-1].m+3)+'-მდე დაიბადე. ასეთ ადამიანებს ხშირად ახასიათებთ:</p><p class="rqq">მონიშნე ყველა, რაც შენზეა:</p>'+
+      '<div class="opts" style="'+colsFor(RISE[bd.k].length,false,99)+'">'+RISE[bd.k].map((t,j)=>'<label class="opt"><input type="checkbox" name="'+nm+'" value="t'+j+'"'+ck("t"+j)+'><span class="ot">'+t+'</span></label>').join("")+'</div>'+
+      '<div class="qfoot"><label class="opt qnone"><input type="checkbox" name="'+nm+'" value="n"'+ck("n")+'><span class="ot">არცერთი არ შემეფერება</span></label><label class="opt qnone"><input type="checkbox" name="'+nm+'" value="u"'+ck("u")+'><span class="ot">არ ვიცი</span></label></div></fieldset>';}).join(""):'<p class="muted">შენ მიერ მითითებულ დროს არცერთი პლანეტა არ ამოდიოდა, ამიტომ ეს ნაბიჯი გამოვტოვეთ.</p>';
   updCount();
   drawAscPreview();
 }
@@ -6606,7 +6607,8 @@ function vqHtml(){
 function runRect(){
   if(!HAS)return;updWin();if(!RW){$("qRes").innerHTML='<p class="err">ჯერ შეავსე თარიღი, ქალაქი და შუალედი.</p>';return}
   const f=RW.f,evs=readEvents(),nQ=answeredVisible();
-  const rAns=[...document.querySelectorAll('#rList input:checked')].filter(i=>i.value!=="u").map(i=>({k:i.name.slice(2),v:i.value,y:i.value==="y"}));
+  const rAns=[...new Set([...document.querySelectorAll('#rList input:checked')].map(i=>i.name))].map(nm=>{const v=[...document.querySelectorAll('#rList input[name="'+nm+'"]:checked')].map(i=>i.value),k=nm.slice(2),T=(RISE[k]||[]).length||1,c=v.filter(x=>x[0]==="t").length;
+    if(v.includes("u")||(!c&&!v.includes("n")))return null;const w=v.includes("n")?RW_.n:c>=T?RW_.y:c/T*.75;return {k,w,c,T,y:c>=T,v:v.includes("n")?"0/"+T:c+"/"+T};}).filter(Boolean);
   if(RW.signs.length===1&&!evs.length){$("qRes").innerHTML='<p>შენ მიერ მითითებულ დროს ასცენდენტი არ იცვლება: ის ნამდვილად <b>'+S[RW.signs[0]].ka+'</b>ა. ზუსტი წუთის გასაგებად დაამატე ცხოვრების მოვლენები (მე-⁠4 ნაბიჯი).</p>';return}
   if(nQ<3&&!rAns.length&&evs.length<2){$("qRes").innerHTML='<p class="err">შედეგის სანახავად უპასუხე მინიმუმ 3 კითხვას (მე-⁠2 ან მე-⁠3 ნაბიჯი) ან ჩაწერე მინიმუმ 2 მოვლენა. „არ ვიცი“ პასუხად არ ითვლება.</p>';return}
   /* components per minute */
@@ -6623,7 +6625,7 @@ function runRect(){
   const vAns=VQ.list.filter(q=>q.a&&q.a!=="u");
   RW.pts.forEach(p=>{p.t=nQ>=3?(tRaw(p)+.5)/maxT:null;
     p.v=vAns.length?vAns.reduce((a,q)=>{const L=q.ang==="ASC"?p.asc:q.ang==="DSC"?norm(p.asc+180):q.ang==="MC"?p.mc:norm(p.mc+180),r=Math.max(0,1-sep(L,q.L)/(6));return a+(q.a==="y"?r:-(.8)*r);},0):null;
-    p.rr=rAns.length?rAns.reduce((a,r)=>a+RW_[r.v]*p.rise[r.k],0):null;
+    p.rr=rAns.length?rAns.reduce((a,r)=>a+r.w*p.rise[r.k],0):null;
     if(E&&E.valid.length){const r=E.score(p.m);p.e=r.tot;p.hits=r.hits;}else{p.e=null;}});
   const rng=(k)=>{const v=RW.pts.map(p=>p[k]).filter(x=>x!=null);return v.length?[Math.min(...v),Math.max(...v)]:null;};
   const rR=rng("rr"),rE=rng("e"),rV=rng("v");
@@ -6651,7 +6653,7 @@ function runRect(){
   [0,Math.floor(n/2),n-1].forEach(i=>{svg+='<text x="'+xs(i)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="var(--muted)">'+hm(RW.pts[i].m)+'</text>';});
   svg+='</svg>';
   const comp=p=>{const d=[];if(p.t!=null)d.push("კითხვარი "+Math.round(p.t*100)+"%");
-    const rp=rAns.filter(r=>p.rise[r.k]>.3).map(r=>BODIES.find(b=>b.k===r.k).ka+({y:" ✓",p:" ≈",n:" ✗"})[r.v]);if(rp.length)d.push("ამომავალი: "+rp.join(", "));
+    const rp=rAns.filter(r=>p.rise[r.k]>.3).map(r=>BODIES.find(b=>b.k===r.k).ka+(r.y?" ✓":r.c?" "+r.c+"/"+r.T:" ✗"));if(rp.length)d.push("ამომავალი: "+rp.join(", "));
     if(p.e!=null&&E)d.push("მოვლენები "+p.hits+"/"+E.valid.length);
     if(p.v!=null){const ok=vAns.filter(q=>{const L=q.ang==="ASC"?p.asc:q.ang==="DSC"?norm(p.asc+180):q.ang==="MC"?p.mc:norm(p.mc+180);return (sep(L,q.L)<(6))===(q.a==="y");}).length;d.push("დაზუსტება "+ok+"/"+vAns.length);}
     return d.join(" · ");};

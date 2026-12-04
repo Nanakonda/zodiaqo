@@ -1406,7 +1406,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
       <p data-tx="pricing.2" class="lead">საბაზისო მონაცემების ნახვა უფასოა. სრული ანალიზის შეძენისას კი ერთჯერადი გადახდით იღებ მყისიერ და სამუდამო წვდომას — ყოველგვარი ყოველთვიური გამოწერის გარეშე.</p>
     </div>
     <div id="prPromo"></div>
-    <div class="panel prfree"><b data-tx="pricing.3">უფასოდ</b><span data-tx="pricing.4">შენი ასცენდენტის ნიშანი</span><span data-tx="pricing.5">მზის, მთვარისა და პლანეტების განლაგება</span><span data-tx="pricing.6">წყვილის საერთო თავსებადობის ქულა</span><span data-tx="pricing.7">კარმული კავშირის ზოგადი შეფასება</span><span data-tx="pricing.8">მოკლე შეჯამება ყველა სერვისის გვერდზე</span></div>
+    <div class="panel prfree"><b data-tx="pricing.3">უფასოდ</b><span data-tx="pricing.4">შენი ასცენდენტის ნიშანი</span><span data-tx="pricing.5">სრული ნატალური რუკა და მისი ანალიზი</span><span data-tx="pricing.6">წყვილის საერთო თავსებადობის ქულა</span><span data-tx="pricing.7">კარმული კავშირის ზოგადი შეფასება</span><span data-tx="pricing.8">მოკლე შეჯამება ყველა სერვისის გვერდზე</span></div>
     <div class="prtop" id="prTop"></div>
     <h3 data-tx="pricing.9">ცალკეული ანალიზები</h3>
     <div class="prgrid" id="prGrid"></div>
@@ -1417,7 +1417,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
       <details><summary data-tx="pricing.13">რატომ მჭირდება ანგარიში?</summary><p data-tx="pricing.14">შენაძენი ანგარიშზე ინახება, ამიტომ მას ნებისმიერი მოწყობილობიდან გახსნი: ტელეფონიდანაც და კომპიუტერიდანაც.</p></details>
       <details><summary data-tx="pricing.15">როგორ გადავიხადო?</summary><p data-tx="pricing.16">ნებისმიერი ქართული თუ უცხოური საბანკო ბარათით (Visa / Mastercard), ბანკის დაცულ გვერდზე. გადახდისთანავე ანალიზი ავტომატურად იხსნება. ბარათის მონაცემები „ციალში“ არ ინახება.</p></details>
       <details><summary>შეიძლება თანხის დაბრუნება?</summary><p>თუ ტექნიკური ხარვეზის გამო ანალიზი არ გაიხსნა ან თანხა შეცდომით ორჯერ ჩამოგეჭრა, თანხას სრულად დაგიბრუნებთ. დეტალები: <a href="refund.html" target="_blank" rel="noopener">თანხის დაბრუნების პოლიტიკა</a>.</p></details>
-      <details><summary data-tx="pricing.19">რა განსხვავებაა უფასო და ფასიან ვერსიას შორის?</summary><p data-tx="pricing.20">უფასო ვერსიაში ხედავ შენს ასტროლოგიურ პოზიციებსა და მოკლე შეჯამებას. სრული ანალიზის შეძენისას კი იხსნება დეტალური, ინდივიდუალური განმარტებები ყველა პლანეტაზე, ასპექტზე, კონკრეტულ წლებსა და რეკომენდაციებზე.</p></details>
+      <details><summary data-tx="pricing.19">რა განსხვავებაა უფასო და ფასიან ვერსიას შორის?</summary><p data-tx="pricing.20">სრული ნატალური რუკა უფასოა. სხვა სერვისების უფასო ვერსიაში ხედავ მოკლე შეჯამებას, ხოლო სრული ანალიზის შეძენისას იხსნება დეტალური, ინდივიდუალური განმარტებები, კონკრეტული წლები და რეკომენდაციები.</p></details>
       <details><summary data-tx="pricing.17">სხვისი ანალიზის ყიდვაც შემიძლია?</summary><p data-tx="pricing.18">კი. თითოეული ანალიზი კონკრეტული ადამიანის ან წყვილის მონაცემებზე იხსნება. ახალი ადამიანისთვის ან ახალი წყვილისთვის ცალკე შეძენაა საჭირო. პაკეტი „სრული ციალი“ მოიცავს ყველა სერვისს ერთი ადამიანისა და მისი ერთი წყვილისთვის.</p></details>
     </div>
   </section>
@@ -1465,7 +1465,7 @@ function txInit(){
 const PW_LIVE=true;
 const PW={mode:"off",owned:[],promo:null,ctx:null,
   P:{
-    asc_natal:{t:"ასცენდენტის დადგენა",k:"single",p:19.90,inc:["asc","natal"],gift:"natal",pop:true,d:"დაბადების დრო არ იცი? ციალი გამოთვლის, დაახლოებით რომელ საათზე დაიბადე და რომელია შენი ასცენდენტი."},
+    asc_natal:{t:"ასცენდენტის დადგენა",k:"single",p:19.90,inc:["asc"],pop:true,d:"დაბადების დრო არ იცი? ციალი გამოთვლის, დაახლოებით რომელ საათზე დაიბადე და რომელია შენი ასცენდენტი."},
     natal:{t:"სრული ნატალური რუკა",k:"single",p:14.90,inc:["natal"],d:"შენი რუკის ყველა ნაწილი: ხასიათი, სიყვარული, ფული, კარიერა და ცხოვრების გზა."},
     karmic:{t:"კარმული კავშირები",k:"pair",p:14.90,inc:["karmic"],d:"ყველა კარმული კავშირი შენსა და შენს ადამიანს შორის და რას ნიშნავს ისინი ერთად."},
     compat:{t:"წყვილის ანალიზი",k:"pair",p:22.90,inc:["compat","karmic"],gift:"karmic",d:"გაიგე, რამდენად ერგებით ერთმანეთს ემოციურად, როგორია თქვენი ქორწინების პერსპექტივა და რომელი წლებია ამისთვის ყველაზე ხელსაყრელი."},
@@ -1476,7 +1476,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     year:{t:"წლის პროგნოზი",k:"single",p:14.90,inc:["year"],d:"დეტალური პროგნოზი თვეების მიხედვით: თვის ფოკუსი, ხელსაყრელი და დატვირთული პერიოდები, რეტროგრადული პლანეტები და დაბნელებები."},
     matrix:{t:"ბედის მატრიცა",k:"single",p:9.90,inc:["matrix"],d:"სრული ახსნა: ხასიათი, ტალანტები, ფული, სიყვარული, კარმული კუდი, დანიშნულება, ასაკობრივი რუკა, ენერგეტიკული ცენტრები და წყვილის მატრიცა."},
     numerology:{t:"ნუმეროლოგია",k:"single",p:7.90,inc:["numerology"],d:"ყველა რიცხვი შენი თარიღიდან და სახელიდან და რას ნიშნავს ისინი."},
-    full:{t:"სრული ციალი",sub:"სრული წვდომა ყველა ანალიზზე",k:"bundle",p:59.90,inc:["asc","natal","karmic","compat","career","marriage","trials","year"],d:"ყველა ანალიზი ერთი ადამიანისთვის, მისი ერთი წყვილის ჩათვლით."}},
+    full:{t:"სრული ციალი",sub:"სრული წვდომა ყველა ანალიზზე",k:"bundle",p:59.90,inc:["asc","karmic","compat","career","marriage","trials","year"],d:"ყველა ანალიზი ერთი ადამიანისთვის, მისი ერთი წყვილის ჩათვლით."}},
   F2P:{year:"year",matrix:"matrix",asc:"asc_natal",natal:"natal",karmic:"compat",compat:"compat",career:"career",marriage:"marriage",trials:"trials",numerology:"numerology"},
   FN:{year:"წლის პროგნოზი თვეების მიხედვით",matrix:"ბედის მატრიცის სრული ახსნა",asc:"ასცენდენტი და დაბადების სავარაუდო დრო",natal:"სრული ნატალური რუკა",karmic:"კარმული კავშირები",compat:"წყვილის ანალიზი",career:"პროფესია",marriage:"დაოჯახება",trials:"შესაძლებლობები და გამოწვევები",numerology:"ნუმეროლოგია"},
   PG:{year:"year",matrix:"matrix",asc:"ascendant",natal:"natal",karmic:"compat",compat:"compat",career:"career",marriage:"marriage",trials:"trials",numerology:"numerology"},
@@ -1491,10 +1491,10 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   TN:{"დიდი სამეული":"დიდი სამეული (მზე, მთვარე, ასცენდენტი)","ორი პარტნიორი":"როგორ ხედავთ ერთმანეთს","თქვენი ზოდიაქოს ნიშნები ერთად":"ნიშნების თავსებადობა"},
   fmt:n=>(+n).toFixed(2)+" ₾",
   price(id){const p=PW.P[id].p;if(!PW.promo)return p;return Math.max(.9,Math.round(p*(1-PW.promo.pct/100))-.1);},
-  sumOf(id){const inc=PW.P[id].inc,ids=[...new Set(inc.filter(f=>f!=="asc").map(f=>f==="natal"&&inc.includes("asc")?"asc_natal":PW.F2P[f]))];return ids.reduce((s,x)=>s+PW.P[x].p,0);},
+  sumOf(id){const inc=PW.P[id].inc,ids=[...new Set(inc.map(f=>PW.F2P[f]).filter(x=>PW.P[x]))];return ids.reduce((s,x)=>s+PW.P[x].p,0);},
   key(o){if(!o||o.err||!o.pl)return"";return [o.Y,o.M,o.D,(+o.pl.lat).toFixed(2),(+o.pl.lo).toFixed(2)].join("|");},
   pkey(ks){return [...ks].sort().join("~");},
-  has(feat,keys){if(PW.mode==="off"||(PW.admin&&!PW.asUser))return true;if(!keys||!keys.length||keys.some(k=>!k))return false;
+  has(feat,keys){if(feat==="natal"||PW.mode==="off"||(PW.admin&&!PW.asUser))return true;if(!keys||!keys.length||keys.some(k=>!k))return false;
     return PW.owned.some(o=>{const pr=PW.P[o.product_id];if(!pr||!pr.inc.includes(feat))return false;
       if(pr.k==="bundle")return keys.includes(o.chart_key);
       if(pr.k==="pair")return keys.length===2&&o.chart_key===PW.pkey(keys);
@@ -1571,7 +1571,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
         PW.priceHtml(id)+(sum?'<p class="prsave">ცალ-ცალკე '+PW.fmt(sum)+' · დაზოგავ '+PW.fmt(sum-PW.price(id))+' ('+Math.round((1-PW.price(id)/sum)*100)+'%)</p>':'')+
         '<a class="btn '+(cls?'primary':'ghost')+'" href="#'+pg+'">'+'ანალიზის დაწყება'+'</a></article>';};
     top.innerHTML=card("asc_natal","pop",TX("prod.badge.pop","ყველაზე პოპულარული"))+card("full","best",TX("prod.badge.best","პრემიუმი"))+card("compat","pop",TX("prod.badge.pair","წყვილებისთვის"));
-    grid.innerHTML=["natal","career","marriage","trials","year"].map(id=>card(id)).join("");}
+    grid.innerHTML=["career","marriage","trials","year"].map(id=>card(id)).join("");}
 };
 PW.buyOpen=function(id,keys){const P=PW.P[id];if(!P)return;PW.ctx={id,keys};const el=$("buyBody");
   const u=window.ACCT_USER&&window.ACCT_USER();

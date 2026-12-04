@@ -1514,7 +1514,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   sumOf(id){const inc=PW.P[id].inc,ids=[...new Set(inc.map(f=>PW.F2P[f]).filter(x=>PW.P[x]))];return ids.reduce((s,x)=>s+PW.P[x].p,0);},
   key(o){if(!o||o.err||!o.pl)return"";return [o.Y,o.M,o.D,(+o.pl.lat).toFixed(2),(+o.pl.lo).toFixed(2)].join("|");},
   pkey(ks){return [...ks].sort().join("~");},
-  has(feat,keys){if(feat==="natal")return PW.mode==="off"||!!ACCT.user||PW.admin;if(PW.mode==="off"||(PW.admin&&!PW.asUser))return true;if(!keys||!keys.length||keys.some(k=>!k))return false;
+  has(feat,keys){if(feat==="natal")return PW.mode==="off"||!!ACCT.user||PW.admin;if(PW.mode==="off"||PW.free||(PW.admin&&!PW.asUser))return true;if(!keys||!keys.length||keys.some(k=>!k))return false;
     return PW.owned.some(o=>{const pr=PW.P[o.product_id];if(!pr||!pr.inc.includes(feat))return false;
       if(pr.k==="bundle")return keys.includes(o.chart_key);
       if(pr.k==="pair")return keys.length===2&&o.chart_key===PW.pkey(keys);
@@ -1579,8 +1579,9 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       const p=po[0],now=Date.now();if(p&&p.active&&Date.parse(p.starts_at)<=now&&Date.parse(p.ends_at)>now)PW.promo={pct:p.pct,ends:Date.parse(p.ends_at)};
     }catch(e){}
     PW.renderPricing();if(PW.mode!=="off")PW.refresh();},
-  async loadOwned(){if(!ACCT.sb||!ACCT.user){PW.owned=[];PW.admin=false;return}
+  async loadOwned(){if(!ACCT.sb||!ACCT.user){PW.owned=[];PW.admin=false;PW.free=false;return}
     try{const r=await ACCT.sb.rpc("is_admin");PW.admin=r.data===true;}catch(e){PW.admin=false;}
+    try{const r=await ACCT.sb.rpc("has_free_access");PW.free=r.data===true;}catch(e){PW.free=false;}
     const {data,error}=await ACCT.sb.from("purchases").select("product_id,chart_key,status,created_at").eq("status","paid");
     PW.owned=error?[]:data;if(PW.mode!=="off")PW.refresh();if(PW.ret)PW.checkRet();},
   renderPricing(){const top=$("prTop"),grid=$("prGrid"),pro=$("prPromo");if(!top)return;

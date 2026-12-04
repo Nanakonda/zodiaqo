@@ -7060,14 +7060,14 @@ function buildReport(ps,an,f,moonAlt){
   const pts=ps.filter(p=>!(moonAlt&&p.k==="Moon")).map(p=>({...p}));
   if(an)pts.push({k:"ASC",ka:"ასცენდენტი",g:"AC",lon:an.asc});
   $("rpTitle").textContent="შენი რუკის გაშიფვრა";
-  $("rpSub").textContent=unk?"დაბადების დრო არ ვიცით, ამიტომ აქ არ არის ასცენდენტი, სახლები და რუკის „კაპიტანი“. თუ დროს ასცენდენტის გვერდზე დაადგენ, ანალიზი სრული გახდება.":(f.p==="approx"?"დაბადების დრო მიახლოებითია, ამიტომ ასცენდენტი და სახლების საზღვრები შეიძლება ოდნავ სხვაგან იყოს.":"ანალიზი დაბადების ზუსტი დროით არის აგებული.")+" "+f.pl.name+".";
+  $("rpSub").textContent=unk?"დაბადების დრო უცნობია, ამიტომ აქ არ ჩანს ასცენდენტი, სახლები და რუკის „კაპიტანი“. თუ დროს ასცენდენტის გვერდზე დაადგენ, ანალიზი სრული გახდება.":(f.p==="approx"?"დაბადების დრო მიახლოებითია, ამიტომ ასცენდენტი და სახლების საზღვრები შეიძლება ოდნავ სხვაგან იყოს.":"ანალიზი დაბადების ზუსტი დროით არის აგებული.")+" "+f.pl.name+".";
   /* 1. big three */
   const card=(t,k,l,txt)=>{const s=sg(l);return '<div class="b3"><div class="b3h"><span class="glyph el-'+s.el+'">'+gl(s)+'</span><div><small>'+t+'</small><b>'+s.ka+'</b></div></div><p>'+txt+'</p>'+
     '<p class="note">ძლიერი მხარეები: '+s.s.join(", ")+'. გასათვალისწინებელი: '+s.w.join(", ")+'.</p></div>';};
   let b3=card("მზე: შენი არსი","Sun",P("Sun").lon,RT.Sun[sIdx(P("Sun").lon)]);
   b3+=moonAlt?'<div class="b3"><div class="b3h"><span class="glyph">☽︎</span><div><small>მთვარე: ემოციები</small><b>'+S[moonAlt[0]].ka+' ან '+S[moonAlt[1]].ka+'</b></div></div><p>'+RT.Moon[moonAlt[0]]+'</p><p>ან: '+RT.Moon[moonAlt[1]]+'</p><p class="note">დაბადების დღეს მთვარემ ნიშანი შეიცვალა. რომელი უფრო გგავს?</p></div>':card("მთვარე: ემოციები","Moon",P("Moon").lon,RT.Moon[sIdx(P("Moon").lon)]);
   b3+=an?card("ასცენდენტი: როგორ გხედავენ","ASC",an.asc,RT.ASC[sIdx(an.asc)]):'<div class="b3"><div class="b3h"><span class="glyph">?</span><div><small>ასცენდენტი</small><b>უცნობია</b></div></div><p>ასცენდენტის დასადგენად საჭიროა დაბადების დრო. გაიარე <a href="#ascendant">დაზუსტების კითხვარი</a>.</p></div>';
-  add("big3","დიდი სამეული: მზე, მთვარე, ასცენდენტი",'<div class="b3grid">'+b3+'</div>',"რუკაში სამი რამ ყველაზე მეტს ამბობს შენზე. <b>მზე</b> გვიჩვენებს, ვინ ხარ სიღრმეში. <b>მთვარე</b> იმას, რას გრძნობ და რა გჭირდება სიმშვიდისთვის. <b>ასცენდენტი</b> კი იმას, როგორ გხედავენ სხვები პირველივე შეხვედრაზე.");
+  add("big3","დიდი სამეული: მზე, მთვარე, ასცენდენტი",'<div class="b3grid">'+b3+'</div>',"რუკაში სამი რამ ყველაზე მეტს ამბობს შენზე. <b>მზე</b> გვიჩვენებს, ვინ ხარ სიღრმეში. <b>მთვარე</b> იმას, რასაც გრძნობ და რა გჭირდება სიმშვიდისთვის. <b>ასცენდენტი</b> კი იმას, როგორ გხედავენ სხვები პირველივე შეხვედრაზე.");
   /* 2. elements & modalities */
   const ec={fire:0,earth:0,air:0,water:0},mc={};
   pts.forEach(p=>{const s=sg(p.lon),w=W[p.k]||1;ec[s.el]+=w;mc[s.mod]=(mc[s.mod]||0)+w;});
@@ -7116,7 +7116,7 @@ function buildReport(ps,an,f,moonAlt){
   add("karma","შენი ცხოვრების გზა",
    '<div class="b3grid two"><div class="b3"><div class="b3h"><span class="glyph" style="width:44px;height:44px">'+moonSvg(ph)+'</span><div><small>მთვარის ფაზა დაბადებისას</small><b>'+PH[pi]+'</b><small>'+(unk?'მიახლოებით':'')+'</small></div></div><p>'+PHT[pi]+'</p></div>'+
    '<div class="b3"><div class="b3h"><span class="glyph">☊︎</span><div><small>საით უნდა გაიზარდო (ჩრდილოეთი კვანძი)</small><b>'+sg(nn).ka+'</b></div></div><p>შენი ცხოვრების გაკვეთილია, '+NNT[sIdx(nn)]+(an?' ყველაზე მეტად '+HL[house(nn)-1]+' გაიზრდები.':'')+'</p>'+
-   '<p class="note">რაც უკვე ბუნებრივად გამოგდის (სამხრეთი კვანძი), '+LOC[sIdx(sn)]+'ა. მასზე ზედმეტად დაყრდნობა წინსვლას გიშლის.</p></div></div>',"მთვარის ფაზა, რომელშიც დაიბადე, შენს ბუნებრივ რიტმს აღწერს. მთვარის კვანძები კი გვიჩვენებს, საით უნდა გაიზარდო ამ ცხოვრებაში და რა უნდა დატოვო უკან.");
+   '<p class="note">რაც უკვე ბუნებრივად გამოგდის (სამხრეთი კვანძი), '+LOC[sIdx(sn)]+'ა. მასზე ზედმეტად დაყრდნობა წინსვლაში გიშლის ხელს.</p></div></div>',"მთვარის ფაზა, რომელშიც დაიბადე, შენს ბუნებრივ რიტმს აღწერს. მთვარის კვანძები კი გვიჩვენებს, საით უნდა გაიზარდო ამ ცხოვრებაში და რა უნდა დატოვო უკან.");
   $("rpToc").innerHTML=toc.map(([id,t])=>'<button type="button" class="chip" data-t="rp-'+id+'">'+t.split(":")[0]+'</button>').join("");
   body.innerHTML=sec.join("");
 }
@@ -8036,7 +8036,7 @@ function natalMore(ps,an,f,d,XP){const el=$("nMore");if(!el)return;
     const angAsp=(L,T)=>{const o={lon:L,v:0};return pts.map(p=>{const r=aspOf(p,o);return r?{...r,p}:null}).filter(Boolean).sort((a,b)=>a.orb-b.orb).map(x=>{const t=T[x.p.k]||[];const g=x.A.t==="good",h=x.A.t==="hard",txt=g?t[0]:h?t[1]:(t[0]+(NMAL.includes(x.p.k)?" "+t[1]:""));return '<li><b>'+x.A.n+' — '+x.p.ka+'</b> <span class="muted num">('+fo(x.orb)+', '+(x.app?'მზარდი':'კლებადი')+')</span><br>'+(txt||'')+'</li>';}).join("");};
     const aA=angAsp(an.asc,NASA),mA=angAsp(an.mc,NMCA);
     add("angles","ასცენდენტი და ცის შუაგული",
-     '<h4>1-⁠ლი სახლი: ასცენდენტი (AC) '+LOC[as]+', '+deg(an.asc)+'</h4><p class="note">ასცენდენტი აღწერს გარეგნობას, ტემპერამენტს, ქცევას და პირველ შთაბეჭდილებას.</p><p>'+RT.ASC[as]+'</p>'+
+     '<h4>1-⁠ლი სახლი: ასცენდენტი (AC) '+LOC[as]+', '+deg(an.asc)+'</h4><p class="note">ასცენდენტი აღწერს გარეგნობას, ტემპერამენტს, ქცევასა და პირველ შთაბეჭდილებას.</p><p>'+RT.ASC[as]+'</p>'+
      '<p><b>ასცენდენტის მმართველი: '+rp.ka+'.</b> '+(PD[rk]||'')+'</p><p><b>'+rp.ka+' '+LOC[sIdx(rp.lon)]+'.</b> '+ptxt(rk,sIdx(rp.lon))+'</p><p><b>'+rp.ka+' '+hLoc(H(rp.lon))+'.</b> '+(PHS[rk]?PHS[rk][H(rp.lon)-1]:'')+'</p>'+
      '<p><b>პლანეტები 1-⁠ელ სახლში:</b> '+(p1.length?p1.map(p=>p.ka).join(", "):"არცერთი")+'.</p>'+(aA?'<p><b>ასცენდენტის ასპექტები</b></p><ul class="alist big">'+aA+'</ul>':'')+
      '<h4>მე-⁠10 სახლი: ცის შუაგული (MC) '+LOC[ms]+', '+deg(an.mc)+'</h4><p class="note">ცის შუაგული აღწერს კარიერას, საზოგადოებრივ სტატუსს, რეპუტაციასა და ავტორიტეტს.</p><p>'+MCT[ms]+'</p>'+

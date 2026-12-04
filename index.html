@@ -118,6 +118,8 @@ header.top .acctbtn{white-space:nowrap}
 .trust span{font-size:.88rem;color:var(--muted)}
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .tool{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-items:center;padding:18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--fg);transition:border-color .15s, transform .15s}
+.tools.hot .tool{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface))}
+.tools.hot{margin-bottom:34px}
 .tool:hover{border-color:var(--accent);transform:translateY(-2px)}
 .tool{position:relative;padding-right:40px}
 .tool::after{content:"→";position:absolute;right:16px;bottom:14px;color:var(--accent);font-size:1.05rem;transition:transform .15s}
@@ -1011,17 +1013,24 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
   <section class="sec page home" data-page="home" id="home">
     <div class="hero">
       <div class="hero-text">
-        <h1 data-tx="home.1">იპოვე შენი <em>ასცენდენტი</em>, მაშინაც კი, როცა დაბადების დრო არ იცი</h1>
-        <p data-tx="home.2" class="lead">ციალი შენს ასცენდენტს მარტივი კითხვებითა და ცხოვრების მნიშვნელოვანი მოვლენებით ადგენს. შემდეგ კი გაჩვენებს, რამდენად ერგებით ერთმანეთს შენ და შენი პარტნიორი, რა გაკავშირებთ კარმულად და როგორია თქვენი ურთიერთობის პერსპექტივა.</p>
+        <h1 data-tx="home.1">გაიგე, რას გიმზადებს <em>სიყვარული</em> და მომავალი წელი</h1>
+        <p data-tx="home.2" class="lead">ციალი შენი დაბადების მონაცემებით გაჩვენებს, რამდენად ერგებით ერთმანეთს შენ და შენი პარტნიორი, რომელ წლებშია დაოჯახების ყველაზე დიდი შანსი და რა გელის მომავალ თვეებში.</p>
         <div class="cta-row">
-          <a data-tx="home.3" class="btn primary big" href="#ascendant">დაადგინე ასცენდენტი</a>
-          <a data-tx="home.4" class="btn ghost big" href="#compat">წყვილის ანალიზი</a>
+          <a data-tx="home.3" class="btn primary big" href="#compat">შეამოწმე თავსებადობა</a>
+          <a data-tx="home.4" class="btn ghost big" href="#year">წლის პროგნოზი</a>
         </div>
         <p class="sun-now" id="sunNow"></p>
       </div>
       <div class="sim">
         <div class="wheel" id="wheel"></div>
       </div>
+    </div>
+
+    <div class="sec-head"><h2 data-tx="home.50">ყველაზე მოთხოვნადი ანალიზები</h2></div>
+    <div class="tools hot">
+      <a class="tool" href="#compat"><span class="ti glyph">♀︎♂︎</span><b data-tx="home.32">წყვილის ანალიზი</b><span data-tx="home.33">ემოციური თავსებადობა, კარმული კავშირები და ქორწინების პერსპექტივა.</span></a>
+      <a class="tool" href="#marriage"><span class="ti"><svg viewBox="0 0 28 20" width="26" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="11" r="7"/><circle cx="18" cy="11" r="7"/></g><path d="M8 3.2l2-2.2 2 2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><b data-tx="home.40">დაოჯახება</b><span data-tx="home.41">რომელ წლებშია ქორწინებისა და სერიოზული ურთიერთობის ყველაზე ხელსაყრელი დრო.</span></a>
+      <a class="tool" href="#year"><span class="ti glyph">☉</span><b data-tx="home.46">წლის პროგნოზი</b><span data-tx="home.47">თვეების მიხედვით: სიყვარული, კარიერა, ფული და ენერგია, მნიშვნელოვანი თარიღები და დაბნელებები.</span></a>
     </div>
 
     <div class="usps">
@@ -1037,28 +1046,25 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
         <a data-tx="home.17" class="btn primary" href="#ascendant">დაიწყე უფასოდ</a>
       </article>
       <article class="usp">
-        <h2 data-tx="home.18">წყვილის ანალიზი</h2>
-        <p data-tx="home.19">გაიგე, რამდენად ერგებით ერთმანეთს, რა გაკავშირებთ კარმულად და როგორია თქვენი ურთიერთობის პერსპექტივა.</p>
+        <h2 data-tx="home.51">სრული ნატალური რუკა — უფასოდ</h2>
+        <p data-tx="home.52">დარეგისტრირდი და ნახე შენი რუკის სრული ანალიზი: ხასიათი, სიყვარული, ფული, კარიერა და ცხოვრების გზა.</p>
         <ul class="facts-mini">
-          <li><b data-tx="home.20">საერთო თავსებადობა</b><span data-tx="home.20b">ემოციური და ფსიქოლოგიური ბალანსი</span></li>
-          <li><b data-tx="home.21">კარმული კავშირები</b><span data-tx="home.21b">რას სწავლობთ ერთმანეთისგან</span></li>
-          <li><b data-tx="home.22">ქორწინების პერსპექტივა</b><span data-tx="home.22b">ოჯახის შექმნისა და სტაბილურობის შანსები</span></li>
-          <li><b data-tx="home.23">ძლიერი და რთული მხარეები</b><span data-tx="home.23b">რა გეხმარებათ და რა გიშლით ხელს</span></li>
+          <li><b data-tx="home.53">დიდი სამეული</b><span data-tx="home.53b">მზე, მთვარე და ასცენდენტი</span></li>
+          <li><b data-tx="home.54">სიყვარული და ფული</b><span data-tx="home.54b">რა გიზიდავს და როგორ შოულობ</span></li>
+          <li><b data-tx="home.55">ძლიერი მხარეები</b><span data-tx="home.55b">შენი ნიჭი და შინაგანი ძალა</span></li>
+          <li><b data-tx="home.56">ცხოვრების გზა</b><span data-tx="home.56b">საით უნდა გაიზარდო</span></li>
         </ul>
-        <a data-tx="home.24" class="btn ghost" href="#compat">შეამოწმე თავსებადობა</a>
+        <a data-tx="home.57" class="btn ghost" href="#natal">ნახე უფასოდ</a>
       </article>
     </div>
 
-    <div class="sec-head"><h2 data-tx="home.29">რას გაიგებ შენი რუკით</h2></div>
+    <div class="sec-head"><h2 data-tx="home.29">სხვა ანალიზები</h2></div>
     <div class="tools">
       <a class="tool" href="#natal"><span class="ti glyph">☉︎</span><b data-tx="home.30">ნატალური რუკა</b><span data-tx="home.31">შენი პიროვნული პორტრეტი: ძლიერი მხარეები, სიყვარული, ფინანსები და ცხოვრების მთავარი მისია.</span></a>
-      <a class="tool" href="#compat"><span class="ti glyph">♀︎♂︎</span><b data-tx="home.32">წყვილის ანალიზი</b><span data-tx="home.33">ემოციური თავსებადობა, კარმული კავშირები და ქორწინების პერსპექტივა.</span></a>
       <a class="tool" href="#career"><span class="ti glyph">♑︎</span><b data-tx="home.34">პროფესია</b><span data-tx="home.35">რომელი სფეროები შეგეფერება და სად გაქვს ფინანსური წარმატების ყველაზე დიდი შანსი.</span></a>
       <a class="tool" href="#trials"><span class="ti glyph">♄︎</span><b data-tx="home.36">შესაძლებლობები და გამოწვევები</b><span data-tx="home.37">როდის ჯობს ახალი საქმის წამოწყება და როდის გმართებს მეტი სიფრთხილე.</span></a>
-      <a class="tool" href="#year"><span class="ti glyph">☉</span><b data-tx="home.46">წლის პროგნოზი</b><span data-tx="home.47">თვეების მიხედვით: სიყვარული, კარიერა, ფული და ენერგია, მნიშვნელოვანი თარიღები და დაბნელებები.</span></a>
       <a class="tool" href="#matrix" hidden><span class="ti glyph">✦</span><b data-tx="home.44">ბედის მატრიცა</b><span data-tx="home.45">22 არკანი შენი დაბადების თარიღიდან: ხასიათი, ტალანტები, ფული, სიყვარული, კარმული კუდი და დანიშნულება.</span></a>
       <a class="tool" href="#numerology" hidden><span class="ti glyph">9</span><b data-tx="home.38">ნუმეროლოგია</b><span data-tx="home.39">ცხოვრების გზა, დაბადების დღე, პირადი წელი, სახელის რიცხვები და პითაგორას კვადრატი</span></a>
-      <a class="tool" href="#marriage"><span class="ti"><svg viewBox="0 0 28 20" width="26" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="11" r="7"/><circle cx="18" cy="11" r="7"/></g><path d="M8 3.2l2-2.2 2 2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><b data-tx="home.40">დაოჯახება</b><span data-tx="home.41">რომელ წლებშია ქორწინებისა და სერიოზული ურთიერთობის ყველაზე ხელსაყრელი დრო.</span></a>
     </div>
   </section>
 
@@ -1571,8 +1577,8 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
         (P.gift?PW.giftHtml(id):P.inc.length>1?'<ul class="princ">'+P.inc.map(f=>'<li>'+PW.FN[f]+'</li>').join("")+'</ul>':'')+
         PW.priceHtml(id)+(sum?'<p class="prsave">ცალ-ცალკე '+PW.fmt(sum)+' · დაზოგავ '+PW.fmt(sum-PW.price(id))+' ('+Math.round((1-PW.price(id)/sum)*100)+'%)</p>':'')+
         '<a class="btn '+(cls?'primary':'ghost')+'" href="#'+pg+'">'+'ანალიზის დაწყება'+'</a></article>';};
-    top.innerHTML=card("asc_natal","pop",TX("prod.badge.pop","ყველაზე პოპულარული"))+card("full","best",TX("prod.badge.best","პრემიუმი"))+card("compat","pop",TX("prod.badge.pair","წყვილებისთვის"));
-    grid.innerHTML=["career","marriage","trials","year"].map(id=>card(id)).join("");}
+    top.innerHTML=card("compat","pop",TX("prod.badge.pop","ყველაზე პოპულარული"))+card("full","best",TX("prod.badge.best","პრემიუმი"))+card("year","pop",TX("prod.badge.year","ახალი წლის წინ"));
+    grid.innerHTML=["marriage","asc_natal","career","trials"].map(id=>card(id)).join("");}
 };
 PW.buyOpen=function(id,keys){const P=PW.P[id];if(!P)return;PW.ctx={id,keys};const el=$("buyBody");
   const u=window.ACCT_USER&&window.ACCT_USER();

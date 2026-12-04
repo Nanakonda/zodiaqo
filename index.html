@@ -1569,8 +1569,8 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       return '<article class="prc '+(cls||"")+'">'+(badge?'<span class="prbadge">'+badge+'</span>':'')+(id==="full"?'<span class="prstar" aria-hidden="true">✦</span>':'')+'<h3 data-tx="prod.'+id+'.t">'+TX("prod."+id+".t",P.t)+'</h3>'+(P.sub?'<p class="prsub" data-tx="prod.'+id+'.s">'+TX("prod."+id+".s",P.sub)+'</p>':'')+'<p data-tx="prod.'+id+'.d">'+TX("prod."+id+".d",P.d)+'</p>'+
         (P.gift?PW.giftHtml(id):P.inc.length>1?'<ul class="princ">'+P.inc.map(f=>'<li>'+PW.FN[f]+'</li>').join("")+'</ul>':'')+
         PW.priceHtml(id)+(sum?'<p class="prsave">ცალ-ცალკე '+PW.fmt(sum)+' · დაზოგავ '+PW.fmt(sum-PW.price(id))+' ('+Math.round((1-PW.price(id)/sum)*100)+'%)</p>':'')+
-        '<a class="btn '+(cls?'primary':'ghost')+'" href="#'+pg+'">'+(id==="full"?'დაწყება':'შედეგის ნახვა')+'</a></article>';};
-    top.innerHTML=card("full","best",TX("prod.badge.best","პრემიუმი"))+card("asc_natal","pop",TX("prod.badge.pop","ყველაზე პოპულარული"))+card("compat","pop",TX("prod.badge.pair","წყვილებისთვის"));
+        '<a class="btn '+(cls?'primary':'ghost')+'" href="#'+pg+'">'+(id==="full"?'დაწყება':'ანალიზის დაწყება')+'</a></article>';};
+    top.innerHTML=card("asc_natal","pop",TX("prod.badge.pop","ყველაზე პოპულარული"))+card("full","best",TX("prod.badge.best","პრემიუმი"))+card("compat","pop",TX("prod.badge.pair","წყვილებისთვის"));
     grid.innerHTML=["natal","career","marriage","trials"].map(id=>card(id)).join("");}
 };
 PW.buyOpen=function(id,keys){const P=PW.P[id];if(!P)return;PW.ctx={id,keys};const el=$("buyBody");

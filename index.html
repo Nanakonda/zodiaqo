@@ -8110,7 +8110,7 @@ $("nMore").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(
     try{navigator.clipboard.writeText(t.value).then(ok,()=>{t.select();});}catch(_){t.select();}}});
 buildNatal(true);
 /* ---------- pages ---------- */
-const PAGES=["home","ascendant","natal","compat","career","trials","marriage","year","pricing","admin","authwall"],LOCKED={ascendant:"ასცენდენტის დადგენა",natal:"ნატალური რუკა",compat:"წყვილის ანალიზი",career:"პროფესია და კარიერა",trials:"შესაძლებლობები და გამოწვევები",marriage:"დაოჯახება",year:"წლის პროგნოზი"},LOGGED=()=>window.ACCT_READY?!!(window.ACCT_USER&&window.ACCT_USER()):(()=>{try{return !!localStorage.getItem("sb-xxkthwsuqdgdqdivshha-auth-token")}catch(e){return false}})(),ALIAS={matrix:"home",numerology:"home",karmic:"compat",report:"natal",rect:"ascendant",horoscope:"home",sky:"home",moon:"home",signs:"home",retro:"home",profession:"career"};
+const PAGES=["home","ascendant","natal","compat","career","trials","marriage","year","pricing","admin","authwall"],LOCKED={},LOGGED=()=>window.ACCT_READY?!!(window.ACCT_USER&&window.ACCT_USER()):(()=>{try{return !!localStorage.getItem("sb-xxkthwsuqdgdqdivshha-auth-token")}catch(e){return false}})(),ALIAS={matrix:"home",numerology:"home",karmic:"compat",report:"natal",rect:"ascendant",horoscope:"home",sky:"home",moon:"home",signs:"home",retro:"home",profession:"career"};
 let precTouched=false;document.querySelectorAll('input[name="prec"]').forEach(r=>r.addEventListener("change",()=>{precTouched=true;}));
 function route(){
   const h=location.hash.slice(1),sign=S.findIndex(x=>x.id===h);

@@ -1118,7 +1118,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
           <div class="frow" id="hsRow" hidden>
             <label class="flabel" for="nHs">სახლების სისტემა</label>
             <div class="fctl"><select id="nHs" aria-describedby="hsInfo"><option value="P" selected>პლაციდუსი (რეკომენდებული)</option><option value="E">თანაბარი სახლები</option><option value="W">მთელი ნიშნები</option></select></div>
-            <details class="hsmore"><summary data-tx="natal.4">რა არის სახლების სისტემა?</summary><div class="hsbox"><p data-tx="natal.5" class="note">სახლები ცას 12 ცხოვრებისეულ სფეროდ ყოფს: პიროვნება, ფინანსები, ოჯახი, ურთიერთობები და ა.შ. სისტემა ცვლის მხოლოდ სახლების საზღვრებს. პლანეტების ნიშნები და ასცენდენტი იგივე რჩება. თუ არ იცი, რომელი აირჩიო, დატოვე პლაციდუსი.</p><p class="note" id="hsInfo"></p></div></details>
+            <details class="hsmore"><summary data-tx="natal.4">რა არის სახლების სისტემა?</summary><div class="hsbox"><p data-tx="natal.5" class="note">სახლები ცას 12 ცხოვრებისეულ სფეროდ ყოფს: პიროვნება, ფინანსები, ოჯახი, ურთიერთობები და ა.შ. სისტემა ცვლის მხოლოდ სახლების საზღვრებს — პლანეტების ნიშნები და ასცენდენტი უცვლელი რჩება. თუ არ იცი, რომელი აირჩიო, დატოვე პლაციდუსი.</p><p class="note" id="hsInfo"></p></div></details>
           </div>
           <div class="frow" id="tzRow" hidden>
             <label class="flabel" for="nTz">დროის სარტყელი</label>
@@ -6247,7 +6247,7 @@ function buildNatal(sample){
     if(f.p==="approx"){const sp=ascSpans(f,f.mins-f.range,f.mins+f.range);
       if(sp.length>1)warn.push("შესაძლო ასცენდენტი: "+sp.map(x=>"<b>"+S[x.s].ka+"</b> ("+hm(x.from)+"–"+hm(x.to)+")").join(", ")+". დასაზუსტებლად გაიარე <a href=\"#ascendant\">კითხვარი</a>.");
       else warn.push("მითითებულ დროს ასცენდენტი არ იცვლება: ის ნამდვილად <b>"+S[sp[0].s].ka+"</b>ა. სახლების საზღვრები შეიძლება ოდნავ სხვაგან იყოს.");}
-    if(unknown)warn.push("დაბადების დრო არ ვიცით, ამიტომ რუკა შუადღის 12:00-ზე ავაგეთ, ასცენდენტისა და სახლების გარეშე. გაიარე <a href=\"#ascendant\">დაზუსტების კითხვარი</a>.");
+    if(unknown)warn.push("დაბადების დრო უცნობია, ამიტომ რუკა შუადღის 12:00-ზე ავაგეთ, ასცენდენტისა და სახლების გარეშე. გაიარე <a href=\"#ascendant\">დაზუსტების კითხვარი</a>.");
   }
   if(warn.length){$("nWarn").innerHTML=warn.map(w=>"<p>"+w+"</p>").join("");$("nWarn").hidden=false;}
   const card=(t,g,l,sub)=>'<div><small>'+t+'</small><span class="glyph">'+g+'</span><b>'+S[sIdx(l)].ka+'</b><small>'+(sub||deg(l))+'</small></div>';
@@ -8059,7 +8059,7 @@ function natalMore(ps,an,f,d,XP){const el=$("nMore");if(!el)return;
    '<div class="b3"><div class="b3h"><span class="glyph">⚸︎</span><div><small>ლილიტი (შავი მთვარე, საშუალო)</small><b>'+S[sIdx(lil)].ka+' '+deg(lil)+(an?' · '+H(lil):'')+'</b></div></div><p>'+LIT[sIdx(lil)]+'</p>'+(an?'<p class="note">ყველაზე ხშირად ამას '+HL[H(lil)-1]+' იგრძნობ.</p>':'')+'</div>'+
    (P("Chiron")?'<div class="b3"><div class="b3h"><span class="glyph">⚷︎</span><div><small>ქირონი</small><b>'+S[sIdx(P("Chiron").lon)].ka+' '+deg(P("Chiron").lon)+(an?' · '+H(P("Chiron").lon):'')+'</b></div></div><p>'+CHT[sIdx(P("Chiron").lon)]+'</p>'+(an?'<p class="note">'+PHS.Chiron[H(P("Chiron").lon)-1]+'</p>':'')+'</div>':'')+
    (fort?'<div class="b3"><div class="b3h"><span class="glyph">⊗</span><div><small>ბედის წერტილი</small><b>'+S[sIdx(fort.lon)].ka+' '+deg(fort.lon)+' · '+H(fort.lon)+'</b></div></div><p>წარმატებასა და კმაყოფილებას ყველაზე ადვილად პოულობ '+HL[H(fort.lon)-1]+'. ამ ნიშნის მიხედვით, ამას ყველაზე ადვილად ასე აღწევ: '+SA[sIdx(fort.lon)]+'.</p></div>':'')+
-   (vx!=null?'<div class="b3"><div class="b3h"><span class="glyph">Vx</span><div><small>ვერტექსი</small><b>'+S[sIdx(vx)].ka+' '+deg(vx)+' · '+H(vx)+'</b></div></div><p>„ბედისწერის წერტილი“: მნიშვნელოვანი, თითქოს წინასწარ დაწერილი შეხვედრები ხშირად ხდება '+HL[H(vx)-1]+'. სინასტრიაში ვერტექსზე პარტნიორის პლანეტა კარმულ კავშირზე მიუთითებს.</p></div>':'')+'</div>'+
+   (vx!=null?'<div class="b3"><div class="b3h"><span class="glyph">Vx</span><div><small>ვერტექსი</small><b>'+S[sIdx(vx)].ka+' '+deg(vx)+' · '+H(vx)+'</b></div></div><p>„ბედისწერის წერტილი“: მნიშვნელოვანი, თითქოს წინასწარ განსაზღვრული შეხვედრები ხშირად ხდება '+HL[H(vx)-1]+'. სინასტრიაში ვერტექსზე პარტნიორის პლანეტა კარმულ კავშირზე მიუთითებს.</p></div>':'')+'</div>'+
    (an?'':'<p class="note">ბედის წერტილისა და ვერტექსისთვის დაბადების დროა საჭირო.</p>'));
   /* 5. aspects interpreted */
   const ord=BODIES.map(b=>b.k),main=[];for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j];const [x,y]=ord.indexOf(a.k)<ord.indexOf(b.k)?[a,b]:[b,a];const r=aspOf(x,y);if(r)main.push({...r,x,y});}

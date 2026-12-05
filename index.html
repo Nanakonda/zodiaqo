@@ -339,8 +339,8 @@ select:disabled{opacity:.45}
 .opt input{accent-color:var(--accent);margin:0;flex:none;width:16px;height:16px}
 .opts.tiles .opt{position:relative;flex-direction:column;justify-content:flex-start;text-align:center;gap:8px;padding:14px 10px 12px}
 .opts.tiles .opt input{position:absolute;top:10px;left:10px}
-.qfoot{display:flex;justify-content:center}
-.opt.qnone{flex:0 0 auto;min-height:0;padding:6px 18px;background:transparent;border-style:dashed;color:var(--muted);font-size:.86rem}
+.qfoot{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.opt.qnone{flex:0 1 auto;max-width:100%;min-height:0;padding:6px 18px;background:transparent;border-style:dashed;color:var(--muted);font-size:.86rem}
 .ill{display:block}
 .ill svg{display:block;width:100%;height:100%}
 .ill-body{width:46px;height:78px}
@@ -671,7 +671,9 @@ html{scroll-behavior:smooth}
 .syn-forms>.savedpick[hidden]+.partner.pb{grid-row:1}
 .toc{gap:6px}
 .toc .chip{font-size:.84rem;padding:6px 12px;min-height:0}
-.fctl:has(>select[aria-label="დღე"]+select[aria-label="თვე"]){display:grid;grid-template-columns:4.6em minmax(7em,9.5em) 5.8em;gap:8px;justify-content:start}
+.fctl:has(>select[aria-label="დღე"]+select[aria-label="თვე"]){display:grid;grid-template-columns:minmax(3.8em,4.6em) minmax(0,9.5em) minmax(4.8em,5.8em);gap:8px;justify-content:start}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:820px){input:not([type=radio]):not([type=checkbox]),select,textarea{font-size:16px!important}}
 .fctl:has(>select[aria-label="დღე"]+select[aria-label="თვე"])>select{width:100%;min-width:0}
 @media (max-width:560px){
   .toc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px 6px}

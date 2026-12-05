@@ -121,6 +121,7 @@ header.top .acctbtn{white-space:nowrap}
 .tools.hot .tool{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface))}
 .tools.hot{margin-bottom:34px}
 #natal.nempty :is(#nBig3,#nInterp,.rpwrap,.techmore,.side,#nWarn){display:none!important}
+.ngo{width:100%;margin-top:6px}
 .awall{max-width:620px;margin:40px auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:36px 28px}
 .awall .cta-row{justify-content:center}
 .tool:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -1138,7 +1139,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
         </div>
           <div class="merow"><span class="note" id="meNote">შენი მონაცემები ამ ბრაუზერში შეინახება, რომ შემდეგ ჯერზე თავიდან აღარ შეიყვანო.</span><button type="button" id="meClear" class="mebtn">წაშლა</button></div>
         </div></div>
-        <div class="livebar"><span class="livedot" aria-hidden="true"></span><span data-tx="natal.6"><b>რუკა მაშინვე იცვლება,</b> როცა მონაცემებს ცვლი.</span><button type="button" id="nGo" hidden>რუკის აგება</button></div><p class="note" id="nNote"></p>
+        <button type="button" class="btn primary big ngo" id="nGo"><span data-tx="natal.go">ნახე ჩემი რუკა</span></button><div class="livebar" id="nLive"><span class="livedot" aria-hidden="true"></span><span data-tx="natal.6"><b>რუკა მაშინვე იცვლება,</b> როცა მონაცემებს ცვლი.</span></div><p class="note" id="nNote"></p>
         <div class="warn" id="nWarn" hidden></div>
         <div class="big3" id="nBig3" hidden></div>
         <div class="interp" id="nInterp" hidden></div>
@@ -6252,8 +6253,8 @@ function ascSpans(f,from,to){
 
 function buildNatal(sample){
   if(!HAS){$("nBig3").innerHTML='<p class="err">ასტრონომიული ბიბლიოთეკა ვერ ჩაიტვირთა. განაახლე გვერდი.</p>';return}
-  $("natal").classList.toggle("nempty",!window.FORM_OK);
-  if(!window.FORM_OK){$("nWarn").hidden=true;$("nNote").textContent="შეავსე დაბადების თარიღი, დრო და ადგილი: რუკა და მისი ანალიზი მაშინვე გამოჩნდება.";return}
+  $("natal").classList.toggle("nempty",!window.FORM_OK);$("nGo").hidden=!!window.FORM_OK;$("nLive").hidden=!window.FORM_OK;
+  if(!window.FORM_OK){$("nWarn").hidden=true;$("nNote").textContent="შეავსე დაბადების თარიღი, დრო და ადგილი და დააჭირე ღილაკს „ნახე ჩემი რუკა“.";return}
   sample=false;
   const f=readForm();$("nWarn").hidden=true;
   if(f.err){$("nNote").textContent=f.err;return}
@@ -6296,7 +6297,7 @@ function buildNatal(sample){
     (asp.length?asp.map(x=>'<tr><td><span class="glyph">'+x.p.g+VS+'</span> '+x.p.ka+'</td><td class="'+(x.A.t?"asp-"+x.A.t:"")+'"><span class="glyph">'+x.A.g+VS+'</span> '+x.A.n+'</td><td><span class="glyph">'+x.q.g+VS+'</span> '+x.q.ka+'</td><td class="num">'+x.orb.toFixed(1)+'°</td></tr>').join(""):'<tr><td colspan="4" class="muted">ძირითადი ასპექტები ვერ მოიძებნა.</td></tr>')+'</tbody>'+
     (f.p==="exact"?'':'<tfoot><tr><td colspan="4" class="note">დრო ზუსტი არ არის, ამიტომ მთვარის ასპექტები გამოტოვებულია.</td></tr></tfoot>');
 }
-$("nGo").addEventListener("click",()=>buildNatal(false));
+$("nGo").addEventListener("click",()=>{const f=readForm();if(f.err){$("nNote").textContent=f.err;return}window.FORM_OK=true;buildNatal(false);try{meSave();}catch(e){}setTimeout(()=>{const t=$("rpTitle");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});},120);});
 const HSINFO={P:"<b>პლაციდუსი</b> ყველაზე გავრცელებული სისტემაა. საზღვრები იმის მიხედვით ითვლება, რამდენ დროს ანდომებს ეკლიპტიკის თითოეული წერტილი ჰორიზონტიდან ცის შუაგულამდე ასვლას, ამიტომ სახლები სხვადასხვა ზომისაა.",E:"<b>თანაბარ სახლებში</b> თითოეული სახლი ზუსტად 30°-ია და ასცენდენტიდან იწყება. მარტივი სისტემაა და ჩრდილოეთ განედებზეც კარგად მუშაობს.",W:"<b>მთელი ნიშნების</b> სისტემაში ასცენდენტის ნიშანი მთლიანად 1-⁠ლი სახლია, მომდევნო ნიშანი მე-⁠2 და ა.შ. ეს ყველაზე ძველი სისტემაა, დღეს ელინისტურ და ვედურ ასტროლოგიაში გამოიყენება."};
 $("hsInfo").innerHTML=HSINFO.P;
 $("nHs").addEventListener("change",()=>{HSYS=$("nHs").value;$("hsInfo").innerHTML=HSINFO[HSYS];document.querySelectorAll(".hsname").forEach(e=>e.textContent=HSNAME[HSYS]);buildNatal(false);});

@@ -173,6 +173,7 @@ svg.foc .seg.on path{fill-opacity:.9}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--water) 55%, transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .ascdata{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 .ascviz{display:flex;flex-direction:column;gap:12px;align-items:center;position:sticky;top:16px}
+@media (max-width:860px){.side,.ascviz,.natal>.chart,.lifeform{position:static!important}}
 .natal>.chart{position:sticky;top:16px}
 .chart svg,.wheel svg{overflow:visible}
 .pl{cursor:default}

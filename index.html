@@ -122,6 +122,26 @@ header.top .acctbtn{white-space:nowrap}
 .tools.hot{margin-bottom:34px}
 #natal.nempty :is(#nBig3,#nInterp,.rpwrap,.techmore,.side,#nWarn){display:none!important}
 .ngo{width:100%;margin-top:6px}
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.rev .st{color:var(--accent);letter-spacing:2px}
+.rev p{margin:0;line-height:1.6}
+.rev small{color:var(--muted)}
+.revcta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 34px}
+.revcta p{margin:0}
+.revform{display:flex;flex-direction:column;gap:12px;max-width:560px;margin:-14px 0 34px}
+.revform .fl{display:flex;flex-direction:column;gap:6px;font-size:.92rem;color:var(--muted)}
+.revform input[type=text],.revform textarea{font:inherit;color:var(--fg);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;box-sizing:border-box;width:100%}
+.revstars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.revstars input{position:absolute;opacity:0;pointer-events:none}
+.revstars span{font-size:1.9rem;color:var(--line);cursor:pointer;line-height:1}
+.revstars label:has(input:checked) span,.revstars label:has(input:checked)~label span{color:var(--accent)}
+.revstars input:focus-visible+span{outline:2px solid var(--accent);border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.arev{display:flex;flex-direction:column;gap:10px}
+.arev .ri{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.arev .ri.pend{border-color:var(--accent)}
+.arev .ri p{margin:0}
 .awall{max-width:620px;margin:40px auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:36px 28px}
 .awall .cta-row{justify-content:center}
 .tool:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -1074,6 +1094,18 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
         <a data-tx="home.57" class="btn ghost" href="#natal">ნახე უფასოდ</a>
       </article>
     </div>
+
+    <div class="sec-head"><h2 data-tx="home.60">რას ამბობენ „ციალზე“</h2></div>
+    <div class="revs" id="revList"></div>
+    <div class="revcta"><p class="muted" id="revEmpty" data-tx="home.61">იყავი პირველი, ვინც „ციალს“ შეაფასებს.</p><button type="button" class="btn ghost" id="revAdd"><span data-tx="home.62">დატოვე შეფასება</span></button></div>
+    <form class="panel revform" id="revForm" hidden>
+      <h3 class="ph3" data-tx="home.63">შენი შეფასება</h3>
+      <div class="revstars" role="radiogroup" aria-label="შეფასება 1-დან 5-მდე"><label><input type="radio" name="rating" value="5" checked><span aria-hidden="true">★</span><i class="sr">5</i></label><label><input type="radio" name="rating" value="4"><span aria-hidden="true">★</span><i class="sr">4</i></label><label><input type="radio" name="rating" value="3"><span aria-hidden="true">★</span><i class="sr">3</i></label><label><input type="radio" name="rating" value="2"><span aria-hidden="true">★</span><i class="sr">2</i></label><label><input type="radio" name="rating" value="1"><span aria-hidden="true">★</span><i class="sr">1</i></label></div>
+      <label class="fl">სახელი<input type="text" name="name" maxlength="40" required placeholder="მაგ. ნინო"></label>
+      <label class="fl">რომელი ანალიზი გამოიყენე<select name="service"><option value="">აირჩიე</option><option>ასცენდენტის დადგენა</option><option>ნატალური რუკა</option><option>წყვილის ანალიზი</option><option>პროფესია და კარიერა</option><option>დაოჯახება</option><option>შესაძლებლობები და გამოწვევები</option><option>წლის პროგნოზი</option></select></label>
+      <label class="fl">შეფასება<textarea name="body" rows="4" minlength="10" maxlength="600" required placeholder="რა მოგეწონა, რამდენად ზუსტი აღმოჩნდა…"></textarea></label>
+      <div class="row"><button type="submit" class="btn primary">გაგზავნა</button><p class="note" id="revMsg"></p></div>
+    </form>
 
     <div class="sec-head"><h2 data-tx="home.29">სხვა ანალიზები</h2></div>
     <div class="tools">
@@ -8328,7 +8360,7 @@ async function admOpen(){const el=$("admBody");if(!el)return;
     '<p class="note">ჩართვისას საიტზე ყველა ფასი გადახაზული გამოჩნდება, ფასდაკლებული ფასით და დარჩენილი დღეებით.</p>':'<p class="aempty">ფასდაკლების ჩანაწერი ვერ მოიძებნა.</p>';
   const prodHtml='<form id="admProd" class="aprod"><div class="tbl"><table><thead><tr><th>ანალიზი</th><th>ფასი, ₾</th><th>ჩანს საიტზე</th></tr></thead><tbody>'+pr.data.map(p=>'<tr><td>'+p.title+'</td><td><input type="number" step="0.10" min="0.5" name="p_'+p.id+'" value="'+(+p.price).toFixed(2)+'"></td><td><input type="checkbox" name="a_'+p.id+'"'+(p.active?' checked':'')+' aria-label="'+p.title+' ჩანს საიტზე"></td></tr>').join("")+'</tbody></table></div><div class="row"><button type="submit" class="btn primary">ფასების შენახვა</button><span class="note" aria-live="polite"></span></div></form>';
   const nTx=Object.keys(TXT.o).length;
-  el.innerHTML='<section class="panel atx"><h3 class="ph3" style="margin:0">საიტის ტექსტები</h3><p>'+(nTx?'ჩასწორებულია '+nTx+' ტექსტი. ':'')+'ჩართე რედაქტირების რეჟიმი, გადადი საჭირო გვერდზე და დააჭირე ტექსტს, რომლის შეცვლაც გინდა.</p><button type="button" class="btn primary" id="admTx">რედაქტირების რეჟიმის ჩართვა</button></section>'+
+  el.innerHTML='<section class="panel" id="admRev"><h3 class="ph3">შეფასებები</h3><p class="muted">იტვირთება…</p></section><section class="panel atx"><h3 class="ph3" style="margin:0">საიტის ტექსტები</h3><p>'+(nTx?'ჩასწორებულია '+nTx+' ტექსტი. ':'')+'ჩართე რედაქტირების რეჟიმი, გადადი საჭირო გვერდზე და დააჭირე ტექსტს, რომლის შეცვლაც გინდა.</p><button type="button" class="btn primary" id="admTx">რედაქტირების რეჟიმის ჩართვა</button></section>'+
     '<div class="akpis">'+kpi("შემოსავალი დღეს",PW.fmt(sum(todayP)),todayP.length+" გაყიდვა")+kpi("ბოლო 7 დღე",PW.fmt(sum(since(7))),since(7).length+" გაყიდვა")+kpi("ბოლო 30 დღე",PW.fmt(sum(since(30))),since(30).length+" გაყიდვა")+kpi("სულ",PW.fmt(sum(paid)),paid.length+" გაყიდვა")+'</div>'+
     '<div class="akpis">'+kpi("მომხმარებლები",O.users_total,"+"+O.users_7d+" ბოლო 7 დღეში")+kpi("მყიდველები",O.buyers,O.users_total?Math.round(O.buyers/O.users_total*100)+"% მომხმარებლებიდან":"")+kpi("საშუალო ჩეკი",paid.length?PW.fmt(sum(paid)/paid.length):"—")+kpi("შენახული ადამიანები",O.people_saved,"პარტნიორები და ახლობლები")+'</div>'+
     '<div class="agrid"><section class="panel"><h3 class="ph3">შემოსავალი ბოლო 30 დღეში</h3>'+chart+'</section><section class="panel"><h3 class="ph3">რა იყიდება ყველაზე მეტად</h3>'+topHtml+'</section></div>'+
@@ -8359,8 +8391,34 @@ async function admOpen(){const el=$("admBody");if(!el)return;
     if(error){msg.textContent="ვერ შეინახა. სცადე თავიდან.";return}
     PW.promo=f.active.checked&&Date.parse(endsAt)>Date.now()?{pct,ends:Date.parse(endsAt)}:null;PW.renderPricing();
     msg.textContent=f.active.checked?"ფასდაკლება ჩართულია.":"ფასდაკლება გამორთულია.";});
+  admReviews();
 }
 window.ADM_OPEN=admOpen;
+/* ---------- reviews ---------- */
+const REV={};
+async function revLoad(){if(!ACCT.sb){REV.t=(REV.t||0)+1;if(REV.t<20)setTimeout(revLoad,700);return}
+  const {data,error}=await ACCT.sb.from("reviews").select("name,service,rating,body,created_at").eq("approved",true).order("created_at",{ascending:false}).limit(9);
+  const L=$("revList");if(error||!L)return;
+  L.innerHTML=(data||[]).map(r=>'<article class="rev"><span class="st" aria-label="'+r.rating+' 5-დან">'+"★".repeat(r.rating)+"☆".repeat(5-r.rating)+'</span><p>'+escH(r.body)+'</p><small><b>'+escH(r.name)+'</b>'+(r.service?' · '+escH(r.service):'')+'</small></article>').join("");
+  $("revEmpty").hidden=!!(data&&data.length);}
+$("revAdd").addEventListener("click",()=>{if(!ACCT.user){ACCT.mode="reg";acctOpen();return}const f=$("revForm");f.hidden=!f.hidden;if(!f.hidden)f.name.focus();});
+$("revForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,msg=$("revMsg"),b=f.querySelector("button[type=submit]");
+  if(!ACCT.user){ACCT.mode="reg";acctOpen();return}
+  const body=f.body.value.trim(),name=f.name.value.trim();if(name.length<1||body.length<10){msg.textContent="შეავსე სახელი და დაწერე მინიმუმ 10 სიმბოლო.";return}
+  b.disabled=true;const {error}=await ACCT.sb.from("reviews").insert({name,service:f.service.value||null,rating:+f.rating.value,body});b.disabled=false;
+  if(error){msg.textContent="ვერ გაიგზავნა. სცადე თავიდან.";return}
+  f.reset();msg.textContent="";f.hidden=true;$("revEmpty").hidden=false;$("revEmpty").textContent="მადლობა! შენი შეფასება საიტზე დადასტურების შემდეგ გამოჩნდება.";});
+revLoad();
+async function admReviews(){const el=$("admRev");if(!el)return;
+  const {data,error}=await ACCT.sb.from("reviews").select("*").order("approved").order("created_at",{ascending:false}).limit(300);
+  if(error){el.innerHTML='<h3 class="ph3">შეფასებები</h3><p class="err">ვერ ჩაიტვირთა.</p>';return}
+  const pend=data.filter(r=>!r.approved).length;
+  el.innerHTML='<h3 class="ph3">შეფასებები <span class="acount">'+(pend?pend+' ახალი':data.length)+'</span></h3>'+(data.length?'<div class="arev">'+data.map(r=>'<div class="ri'+(r.approved?'':' pend')+'" data-id="'+r.id+'"><small>'+"★".repeat(r.rating)+' · <b>'+escH(r.name)+'</b>'+(r.service?' · '+escH(r.service):'')+' · '+new Date(r.created_at).toLocaleDateString("ka-GE")+(r.approved?' · <span class="ok">გამოქვეყნებულია</span>':' · <b>ელოდება დადასტურებას</b>')+'</small><p>'+escH(r.body)+'</p><div class="row"><button type="button" class="btn '+(r.approved?'ghost':'primary')+'" data-rv="'+(r.approved?'hide':'ok')+'">'+(r.approved?'დამალვა':'დადასტურება')+'</button><button type="button" class="btn ghost" data-rv="del">წაშლა</button></div></div>').join("")+'</div>':'<p class="aempty">შეფასებები ჯერ არ არის.</p>');
+  el.onclick=async e=>{const b=e.target.closest("[data-rv]");if(!b)return;const id=b.closest(".ri").dataset.id,a=b.dataset.rv;
+    if(a==="del"&&!b.dataset.sure){b.dataset.sure=1;b.textContent="დაადასტურე წაშლა";return}
+    b.disabled=true;const q=ACCT.sb.from("reviews");const {error}=a==="del"?await q.delete().eq("id",id):await q.update({approved:a==="ok"}).eq("id",id);
+    if(error){b.disabled=false;b.textContent="ვერ მოხერხდა";return}admReviews();revLoad();};}
+
 
 /* ---------- text edit mode (admins) ---------- */
 const TXL={hdr:"მენიუ",ftr:"ფუტერი",home:"მთავარი გვერდი",pricing:"ფასების გვერდი",pw:"დაკეტილი ბლოკი",prod:"ფასების ბარათი",ascendant:"ასცენდენტის დადგენა",natal:"ნატალური რუკა",karmic:"კარმული კავშირები",compat:"წყვილის ანალიზი",career:"პროფესია",trials:"სირთულეები",marriage:"დაოჯახება",sky:"ცა ახლა",moon:"მთვარე",signs:"ნიშნები",numerology:"ნუმეროლოგია"};

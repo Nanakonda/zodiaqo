@@ -808,6 +808,14 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .ascteaser .bornrow{align-items:center}
 .ascq{display:inline-grid;place-items:center;width:58px;height:58px;flex:none;border-radius:50%;border:1.5px dashed var(--accent);color:var(--accent);font-size:1.9rem;font-weight:700;background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .ascok{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.03em;font-size:1.15rem;color:var(--fg)}
+.resbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.resbar .btn{padding:8px 14px;font-size:.82rem;gap:6px}
+.resbar svg{width:16px;height:16px;flex:none}
+.resmsg{flex-basis:100%;margin:0}.resmsg:empty{display:none}
+.pdfwrap{position:absolute;left:-12000px;top:0;width:794px;box-sizing:border-box;padding:32px 34px;background:var(--bg);color:var(--fg)}
+.pdfhead{display:flex;justify-content:space-between;align-items:baseline;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.pdfhead b{font-family:var(--display);font-size:1.3rem}.pdfhead span{color:var(--muted);font-size:.85rem}
+.pdft{margin:0 0 18px}
 .pwmore{color:var(--muted);font-size:.86rem;margin:8px 0 0;font-style:italic}
 .pwteasenote{margin:10px 0 0;padding:10px 14px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}.pwteasenote b{color:var(--accent)}
 svg.pwblur{filter:blur(6px)}
@@ -1681,7 +1689,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       '<div class="pwbuy">'+PW.priceHtml(pid)+PW.giftHtml(pid)+'<button type="button" class="btn primary big" data-buy="'+pid+'">'+(feat==="asc"?'<span data-tx="pw.cta.asc">'+TX("pw.cta.asc","გაიგე ჩემი ასცენდენტი")+'</span>':'<span data-tx="pw.cta">'+TX("pw.cta","გახსენი სრული ანალიზი")+'</span>')+'</button></div>'+PW.upHtml(feat)+
       '<p class="pwtrust" data-tx="pw.trust">'+TX("pw.trust","ერთჯერადი გადახდა · ანალიზი სამუდამოდ შენს ანგარიშზე რჩება")+'</p></div></div>';},
   regCard(titles,peek){return '<div class="pwall">'+(peek?'<div class="pwpeek" aria-hidden="true">'+peek+'</div>':'')+'<div class="pwcard"><span class="pwico">'+PW.LOCK+'</span><h3 data-tx="pw.reg.t">'+TX("pw.reg.t","სრული ნატალური რუკა უფასოა")+'</h3><p class="pwsub" data-tx="pw.reg.s">'+TX("pw.reg.s","დარეგისტრირდი უფასოდ და მაშინვე ნახავ შენი რუკის სრულ ანალიზს: ხასიათს, სიყვარულს, ფინანსებს, კარიერასა და ცხოვრების გზას.")+'</p>'+(titles&&titles.length?'<ul class="pwlist">'+titles.map(x=>'<li>'+escH(PW.TN[x]||x)+'</li>').join("")+'</ul>':'')+'<button type="button" class="btn primary big" data-reg><span data-tx="pw.reg.cta">'+TX("pw.reg.cta","უფასო რეგისტრაცია")+'</span></button><p class="pwtrust" data-tx="pw.reg.trust">'+TX("pw.reg.trust","გადახდა საჭირო არ არის · შენი მონაცემები სამუდამოდ შეინახება ანგარიშზე")+'</p></div></div>';},
-  gate(el,feat,keys,o){if(!el||PW.has(feat,keys))return;o=o||{};PW.ctx=PW.ctx||{};
+  gate(el,feat,keys,o){if(!el)return;if(PW.has(feat,keys)){if(!(o&&o.mini))PW.bar(el,feat,true);return}o=o||{};PW.ctx=PW.ctx||{};
     el.querySelectorAll(":scope>.toc").forEach(n=>n.remove());
     const kids=[...el.children],keep=o.keep==null?1:o.keep,rest=kids.slice(keep);
     kids.slice(0,keep).forEach(k=>k.querySelectorAll("details.lpast").forEach(d=>d.remove()));
@@ -1690,7 +1698,25 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     let peek="";if(!o.mini){const h=rest[0].querySelector("h3,h4"),p=rest[0].querySelector("p");const tx=p?p.textContent.trim():"";
       peek=(h?'<h3>'+escH(h.textContent)+'</h3>':'')+(tx?'<p>'+escH(tx.slice(0,230))+'…</p>':'');}
     rest.forEach(n=>n.remove());if(!o.mini&&PW.TEASE[feat])kids.slice(0,keep).forEach(n=>{try{PW.TEASE[feat](n);}catch(e){}});
-    el.insertAdjacentHTML("beforeend",o.mini?'<div class="pwmini"><span class="pwico">'+PW.LOCK+'</span><span>'+(titles.length?titles.join(", ")+': ':'')+(feat==="natal"?'უფასო რეგისტრაციის შემდეგ გამოჩნდება.</span><button type="button" class="btn ghost" data-reg>რეგისტრაცია</button></div>':'სრულ ანალიზშია.</span><button type="button" class="btn ghost" data-buy="'+(o.pid||PW.F2P[feat])+'">გახსნა</button></div>'):PW.card(feat,keys,titles,peek,o.pid));},
+    el.insertAdjacentHTML("beforeend",o.mini?'<div class="pwmini"><span class="pwico">'+PW.LOCK+'</span><span>'+(titles.length?titles.join(", ")+': ':'')+(feat==="natal"?'უფასო რეგისტრაციის შემდეგ გამოჩნდება.</span><button type="button" class="btn ghost" data-reg>რეგისტრაცია</button></div>':'სრულ ანალიზშია.</span><button type="button" class="btn ghost" data-buy="'+(o.pid||PW.F2P[feat])+'">გახსნა</button></div>'):PW.card(feat,keys,titles,peek,o.pid));if(feat==="compat"||feat==="karmic")PW.bar(el,feat,false);},
+  FNS:{natal:"ნატალური-რუკა",asc:"ასცენდენტი",compat:"წყვილის-ანალიზი",karmic:"კარმული-კავშირები",career:"კარიერა",marriage:"დაოჯახება",trials:"შესაძლებლობები-და-გამოწვევები",year:"წლის-პროგნოზი"},
+  bar(el,feat,pdf){if(!el||el.querySelector(":scope>.resbar"))return;const pair=feat==="compat"||feat==="karmic";if(!pair&&!pdf)return;
+    const SH='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" stroke="currentColor" stroke-width="1.6"/></svg>',
+      DL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    el.insertAdjacentHTML("afterbegin",'<div class="resbar">'+(pair?'<button type="button" class="btn ghost" data-share="'+feat+'">'+SH+'გაუზიარე პარტნიორს</button>':'')+
+      (pdf?'<button type="button" class="btn ghost" data-pdf="'+feat+'">'+DL+'ჩამოტვირთე PDF</button>'+(pair?'<button type="button" class="btn ghost" data-pdf="'+feat+'" data-pdfshare>'+SH+'PDF პარტნიორს</button>':''):'')+
+      '<span class="note resmsg" aria-live="polite"></span></div>');},
+  shareText(feat){const url="https://tsiali.com/#compat";
+    if(feat==="compat"){const sc=document.querySelector("#sRes .syn-score b"),vd=sc&&sc.nextElementSibling;
+      return {url,text:"ჩვენი თავსებადობა „ციალზე“"+(sc?" "+sc.textContent+"-ია":"")+(vd?" ("+vd.textContent+")":"")+". ნახე დეტალები:"};}
+    return {url,text:"ნახე, რა გვაკავშირებს კარმულად. ჩვენი კარმული კავშირები „ციალზე“:"};},
+  async pdf(el,feat){if(!window.html2pdf)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+    const pg=document.querySelector(".page:not([hidden])"),h=pg&&pg.querySelector("h2"),w=document.createElement("div");w.className="pdfwrap";
+    w.innerHTML='<div class="pdfhead"><b>✦ ციალი</b><span>tsiali.com</span></div><h2 class="pdft">'+escH(h?h.textContent:"")+'</h2>';
+    const c=el.cloneNode(true);c.removeAttribute("id");c.querySelectorAll(".resbar,.pwall,.pwmini,button,.toc,nav").forEach(n=>n.remove());c.querySelectorAll("details").forEach(d=>{d.open=true;});w.appendChild(c);document.body.appendChild(w);
+    const sc=/iP(hone|ad|od)/.test(navigator.userAgent)?1:1.5,bg=getComputedStyle(document.body).backgroundColor||"#1e1029";
+    try{return await html2pdf().set({margin:0,image:{type:"jpeg",quality:.9},html2canvas:{scale:sc,backgroundColor:bg,useCORS:true,logging:false},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:[".fcard",".lev",".cmpc",".cat","tr","p","h3","h4",".b3"]}}).from(w).outputPdf("blob");}
+    finally{w.remove();}},
   TEASE:{
     career(k){k.querySelectorAll(".fcard").forEach((c,i)=>{if(i===0){c.querySelectorAll("p.note").forEach(n=>n.remove());return}
       c.querySelectorAll("p").forEach(p=>p.remove());const b=c.querySelector(".fch b");if(b){b.textContent="სფერო დამალულია";b.classList.add("pwblur");}});},
@@ -1706,7 +1732,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       sv.classList.add("pwblur");const w=sv.closest(".tlwrap")||sv;let n=w.nextElementSibling;while(n){const nx=n.nextElementSibling;if(!(n.tagName==="P"&&n.classList.contains("note")))n.remove();n=nx;}
       if(hot)w.insertAdjacentHTML("afterend",'<p class="pwteasenote">შენს რუკაზე <b>'+hot+'</b> გამორჩეულად ძლიერი წელი გამოჩნდა. რომელი წლებია ეს, სრულ ანალიზში ნახავ.</p>');},
     compat(k){k.querySelectorAll(".cat").forEach((c,i)=>{if(i===0)return;const b=c.querySelector(".catl b"),bar=c.querySelector(".bar i");if(b)b.textContent="••%";if(bar)bar.style.width="50%";c.classList.add("pwblur");});}},
-  asc(el,f){const k=[PW.key(f)];if(!el||PW.has("asc",k))return;
+  asc(el,f){const k=[PW.key(f)];if(!el)return;if(PW.has("asc",k)){PW.bar(el,"asc",true);return}
     const bs=el.querySelector(".cmpc.best small"),pct=bs?((bs.textContent.match(/(\d+)%/)||[])[1]||""):"";
     const cf=el.querySelector(".conf"),conf=cf?cf.textContent.replace("სანდოობა:","").trim():"";
     const test=el.querySelector(".testres"),th=test?test.outerHTML:"";
@@ -6457,6 +6483,19 @@ function buildNatal(sample){
     (f.p==="exact"?'':'<tfoot><tr><td colspan="4" class="note">დრო ზუსტი არ არის, ამიტომ მთვარის ასპექტები გამოტოვებულია.</td></tr></tfoot>');
 }
 $("chatBtn").addEventListener("click",e=>{e.stopPropagation();const p=$("chatPop");p.hidden=!p.hidden;$("chatBtn").setAttribute("aria-expanded",String(!p.hidden));});document.addEventListener("click",e=>{if(!e.target.closest("#chatFab")){$("chatPop").hidden=true;$("chatBtn").setAttribute("aria-expanded","false");}});
+document.addEventListener("click",async e=>{const s=e.target.closest("[data-share]"),p=e.target.closest("[data-pdf]");if(!s&&!p)return;
+  const bar=(s||p).closest(".resbar"),msg=bar.querySelector(".resmsg"),el=bar.parentElement;msg.textContent="";
+  if(s){const t=PW.shareText(s.dataset.share);try{if(navigator.share){await navigator.share({title:"ციალი",text:t.text,url:t.url});return}}catch(err){if(err&&err.name==="AbortError")return}
+    try{await navigator.clipboard.writeText(t.text+" "+t.url);msg.textContent="ტექსტი და ბმული დაკოპირდა. ჩასვი პარტნიორთან ჩატში.";}catch(_){msg.textContent=t.text+" "+t.url;}return}
+  const feat=p.dataset.pdf,share=p.hasAttribute("data-pdfshare"),name="ციალი-"+(PW.FNS[feat]||feat)+".pdf";
+  if(share&&p._file){const f=p._file;try{await navigator.share({files:[f],title:name});}catch(_){}return}
+  const lbl=p.innerHTML;p.disabled=true;msg.textContent="PDF მზადდება, ცოტა მოიცადე…";
+  try{const blob=await PW.pdf(el,feat),file=new File([blob],name,{type:"application/pdf"});
+    if(share&&navigator.canShare&&navigator.canShare({files:[file]})){p._file=file;p.innerHTML=lbl.replace("PDF პარტნიორს","PDF მზადაა: გაზიარება");msg.textContent="დააჭირე ღილაკს და აირჩიე, ვის გაუგზავნო.";}
+    else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},5000);
+      msg.textContent=share?"PDF ჩამოიტვირთა. გაუგზავნე პარტნიორს ჩატში.":"PDF ჩამოიტვირთა.";}}
+  catch(err){console.error(err);msg.textContent="PDF ვერ შეიქმნა. სცადე თავიდან.";}
+  p.disabled=false;});
 $("chatOpen").addEventListener("click",()=>{const f=$("chatForm");$("chatOpen").hidden=true;f.hidden=false;const em=f.elements.email;if(!em.value&&ACCT.user&&ACCT.user.email)em.value=ACCT.user.email;(em.value?f.elements.body:em).focus();});
 $("chatForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,m=$("chatMsg"),b=$("chatSend");if(f.elements._honey.value)return;
   const name=f.elements.name.value.trim(),email=f.elements.email.value.trim(),body=f.elements.body.value.trim();

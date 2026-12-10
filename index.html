@@ -816,6 +816,10 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .pwcard p{text-wrap:pretty;text-align:center}
 .pwcard .pwgift{text-align:left}
 .pwcard .pwgift+.btn{margin-top:6px}
+.panel.prfree{display:flex;flex-direction:row;align-items:center;gap:24px!important;padding:20px 28px}
+.panel.prfree>b{flex:none;padding:8px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.04em;font-size:.9rem}
+.prfreeg{flex:1;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;line-height:1.45}
+@media (max-width:640px){.panel.prfree{flex-direction:column;align-items:flex-start;gap:14px!important;padding:18px 20px}.prfreeg{grid-template-columns:1fr}}
 .prfaq details{border-top:1px solid var(--line);padding:12px 0}.prfaq details:first-of-type{border-top:0}
 .prfaq summary{cursor:pointer;font-weight:600}.prfaq details p{margin:8px 0 0;color:var(--muted);max-width:70ch}
 @media (max-width:600px){.pwcard{padding:24px 18px}.pwpeek{padding:18px 18px 0}.pwmini .btn{margin-left:0}}
@@ -1524,7 +1528,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
       <p data-tx="pricing.2" class="lead">საბაზისო მონაცემების ნახვა უფასოა. სრული ანალიზის შეძენისას კი ერთჯერადი გადახდით იღებ მყისიერ და სამუდამო წვდომას — ყოველგვარი ყოველთვიური გამოწერის გარეშე.</p>
     </div>
     <div id="prPromo"></div>
-    <div class="panel prfree"><b data-tx="pricing.3">უფასოდ</b><span data-tx="pricing.4">შენი ასცენდენტის ნიშანი</span><span data-tx="pricing.5">სრული ნატალური რუკა და მისი ანალიზი (უფასო რეგისტრაციით)</span><span data-tx="pricing.6">წყვილის საერთო თავსებადობის ქულა</span><span data-tx="pricing.8">მოკლე შეჯამება ყველა სერვისის გვერდზე</span></div>
+    <div class="panel prfree"><b data-tx="pricing.3">უფასოდ</b><div class="prfreeg"><span data-tx="pricing.4">შენი ასცენდენტის ნიშანი</span><span data-tx="pricing.5">სრული ნატალური რუკა და ანალიზი (რეგისტრაციით)</span><span data-tx="pricing.6">წყვილის საერთო თავსებადობის ქულა</span><span data-tx="pricing.8">საბაზისო მიმოხილვა ყველა ანალიზზე</span></div></div>
     <div class="prtop" id="prTop"></div>
     <h3 data-tx="pricing.9">ცალკეული ანალიზები</h3>
     <div class="prgrid" id="prGrid"></div>

@@ -781,7 +781,7 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .pwsub{color:var(--muted);max-width:52ch;margin:0}
 .pwlist{list-style:none;padding:0;margin:4px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:640px}
 .pwlist li{font-size:.84rem;padding:5px 12px 5px 28px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);position:relative}
-.pwlist li::before{content:"";position:absolute;left:11px;top:50%;width:9px;height:9px;margin-top:-5px;border:1.5px solid var(--accent);border-radius:2px}
+.pwlist li::before{content:"";position:absolute;left:13px;top:50%;width:4px;height:8px;margin-top:-6px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .pwprice{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
 .pwprice b{font-size:2rem;font-weight:700;color:var(--accent);line-height:1.1}
 .pwprice s{color:var(--muted);font-size:1.05rem}
@@ -809,7 +809,13 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .prc.best{border-color:var(--accent);background:radial-gradient(600px 300px at 50% 0%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 75%),linear-gradient(180deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent),0 14px 40px color-mix(in srgb,var(--accent) 22%,transparent)}
 .prbadge{position:absolute;top:-11px;left:20px;font-size:.75rem;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
 .prc.pop .prbadge{background:var(--surface2);color:var(--accent);border:1px solid var(--accent)}
-.prsave{font-size:.85rem!important;color:var(--earth)!important}
+.prsave{font-size:.85rem!important;color:var(--earth)!important;margin-top:auto!important}
+.prsave s{color:var(--muted);text-decoration-thickness:1.5px}
+.prc .prsave+.pwprice{margin-top:0}
+.prfree{gap:10px 22px!important;line-height:1.45}
+.pwcard p{text-wrap:pretty;text-align:center}
+.pwcard .pwgift{text-align:left}
+.pwcard .pwgift+.btn{margin-top:6px}
 .prfaq details{border-top:1px solid var(--line);padding:12px 0}.prfaq details:first-of-type{border-top:0}
 .prfaq summary{cursor:pointer;font-weight:600}.prfaq details p{margin:8px 0 0;color:var(--muted);max-width:70ch}
 @media (max-width:600px){.pwcard{padding:24px 18px}.pwpeek{padding:18px 18px 0}.pwmini .btn{margin-left:0}}
@@ -1705,8 +1711,8 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     const card=(id,cls,badge)=>{const P=PW.P[id],pg=PW.PG[P.inc[0]],sum=P.k==="bundle"?PW.sumOf(id):0;
       return '<article class="prc '+(cls||"")+'">'+(badge?'<span class="prbadge">'+badge+'</span>':'')+(id==="full"?'<span class="prstar" aria-hidden="true">✦</span>':'')+'<h3 data-tx="prod.'+id+'.t">'+TX("prod."+id+".t",P.t)+'</h3>'+(P.sub?'<p class="prsub" data-tx="prod.'+id+'.s">'+TX("prod."+id+".s",P.sub)+'</p>':'')+'<p data-tx="prod.'+id+'.d">'+TX("prod."+id+".d",P.d)+'</p>'+
         (P.gift?PW.giftHtml(id):P.inc.length>1?'<ul class="princ">'+P.inc.map(f=>'<li>'+PW.FN[f]+'</li>').join("")+'</ul>':'')+
-        PW.priceHtml(id)+(sum?'<p class="prsave">ცალ-ცალკე '+PW.fmt(sum)+' · დაზოგავ '+PW.fmt(sum-PW.price(id))+' ('+Math.round((1-PW.price(id)/sum)*100)+'%)</p>':'')+
-        '<a class="btn '+(cls?'primary':'ghost')+'" href="#'+pg+'">'+'ანალიზის დაწყება'+'</a></article>';};
+        (sum?'<p class="prsave">ცალ-ცალკე <s>'+PW.fmt(sum)+'</s> · დაზოგავ '+PW.fmt(sum-PW.price(id))+' ('+Math.round((1-PW.price(id)/sum)*100)+'%)</p>':'')+PW.priceHtml(id)+
+        '<a class="btn primary" href="#'+pg+'">'+'ანალიზის დაწყება'+'</a></article>';};
     top.innerHTML=card("compat","pop",TX("prod.badge.pop","ყველაზე პოპულარული"))+card("full","best",TX("prod.badge.best","პრემიუმი"))+card("year","pop",TX("prod.badge.year","ახალი წლის წინ"));
     grid.innerHTML=["marriage","asc_natal","career","trials"].map(id=>card(id)).join("");}
 };

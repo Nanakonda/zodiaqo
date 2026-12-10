@@ -821,7 +821,8 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .ast{font-size:.78rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}.ast.paid{color:var(--earth);border-color:var(--earth)}.ast.refunded{color:var(--fire);border-color:var(--fire)}
 .aprod input[type=number]{width:7em}.aprod .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .aform{display:flex;flex-direction:column;gap:12px;align-items:flex-start}.aform label{display:flex;flex-direction:column;gap:4px;font-size:.9rem}.aform label.pill{flex-direction:row}
-.amk{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--muted);cursor:pointer}.amk input{margin-top:4px}
+.amk{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--muted);cursor:pointer}.amk input{margin-top:4px;flex:none}
+.amk span{flex:1;min-width:0}
 .ahrow .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ahrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.ahrow h3{margin:0}.ahrow input{max-width:260px}.ausers{max-height:520px;overflow:auto}
 .ain{display:flex;align-items:center;gap:6px}.ain input{width:6em}
 
@@ -1661,7 +1662,7 @@ PW.buyOpen=function(id,keys){const P=PW.P[id];if(!P)return;PW.ctx={id,keys};cons
     (!keys?'<p class="note">ანალიზი იმ მონაცემებზე გაიხსნება, რომლებსაც შესაბამის გვერდზე შეიყვან.</p><a class="btn primary" href="#'+PW.PG[P.inc[0]]+'" data-bclose>მონაცემების შეყვანა</a>':
      !u?'<p class="note">შენაძენი სამუდამოდ შეინახება შენს ანგარიშზე და მას ნებისმიერი მოწყობილობიდან გახსნი. გასაგრძელებლად გაიარე ავტორიზაცია.</p><button type="button" class="btn primary" data-bacct>შესვლა / რეგისტრაცია</button>':
      PW.mode!=="live"?'<button type="button" class="btn primary" disabled>გადახდა მალე ჩაირთვება</button><p class="note">ბარათით გადახდის ჩართვაზე ახლა ვმუშაობთ.</p>':
-     '<label class="amk"><input type="checkbox" id="buyOk"> ვეთანხმები, რომ ანალიზი გადახდისთანავე გაიხსნება და გახსნის შემდეგ შენაძენზე უარის თქმის უფლება აღარ მექნება. ასევე ვეთანხმები <a href="terms.html" target="_blank" rel="noopener">წესებსა</a> და <a href="refund.html" target="_blank" rel="noopener">თანხის დაბრუნების პოლიტიკას</a>.</label><button type="button" class="btn primary" id="buyGo" disabled>გადახდა · '+PW.fmt(PW.price(id))+'</button><p class="note" id="buyMsg" aria-live="polite"></p>')+
+     '<label class="amk"><input type="checkbox" id="buyOk"><span>ვეთანხმები ანალიზის გადახდისთანავე გახსნას და მესმის, რომ გახსნის შემდეგ შენაძენზე უარის თქმის უფლება აღარ მექნება. ასევე ვეთანხმები <a href="terms.html" target="_blank" rel="noopener">წესებსა</a> და <a href="refund.html" target="_blank" rel="noopener">თანხის დაბრუნების პოლიტიკას</a>.</span></label><button type="button" class="btn primary" id="buyGo" disabled>გადახდა · '+PW.fmt(PW.price(id))+'</button><p class="note" id="buyMsg" aria-live="polite"></p>')+
     '<p class="pwtrust"><span class="paylogos" aria-label="მიიღება VISA და Mastercard ბარათები"><img src="img/visa.svg" alt="VISA" width="48" height="31"><img src="img/mastercard.svg" alt="Mastercard" width="48" height="31"></span></p><p class="pwtrust">ერთჯერადი გადახდა ბარათით, ბანკის დაცულ გვერდზე. ბარათის მონაცემები „ციალში“ არ ინახება.</p>';
   $("buyBox").hidden=false;const f=el.querySelector("button:not([disabled]),a");if(f)f.focus();};
 PW.pay=async function(){const c=PW.ctx,P=c&&PW.P[c.id],m=$("buyMsg"),b=$("buyGo");if(!P||!c.keys||!ACCT.sb)return;

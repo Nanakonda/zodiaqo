@@ -787,6 +787,19 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .pwprice s{color:var(--muted);font-size:1.05rem}
 .pwtag{font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--rose);color:var(--accent-ink);align-self:center}
 .pwup{font-size:.9rem;color:var(--fg);align-self:center;text-align:center}.pwup b{color:var(--accent)}
+.pwup{text-decoration:none!important;font-size:.92rem;line-height:1.5}
+.pwup u{text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--fg) 45%,transparent)}
+.pwup:hover u{text-decoration-color:var(--accent)}
+.pwup s{text-decoration-thickness:1.5px;font-size:.88em}
+.hlfree{color:var(--accent);font-weight:700;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent);text-decoration-thickness:2px;text-underline-offset:4px}
+.pwcard .pwsub{max-width:58ch;line-height:1.65;text-wrap:pretty}
+.pwcard .pwlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:620px;margin:6px 0 2px}
+.pwcard .pwlist li{text-align:left;border-radius:12px;padding:8px 12px 8px 32px;line-height:1.4}
+.pwcard .pwlist li::before{left:15px}
+.pwbuy{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:620px;margin-top:6px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--accent) 22%,var(--line))}
+.pwbuy .btn{min-width:min(300px,100%)}
+.pwcard .pwtrust{margin-top:-4px}
+@media (max-width:600px){.pwcard .pwlist{grid-template-columns:1fr}}
 .pwtrust{font-size:.8rem;color:var(--muted);margin:0}
 .pwmini{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border:1px dashed color-mix(in srgb,var(--accent) 50%,var(--line));border-radius:14px;color:var(--muted);font-size:.9rem}
 .pwmini .pwico{width:34px;height:34px}.pwmini .btn{margin-left:auto}
@@ -1525,11 +1538,10 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
   <section class="sec page" id="pricing" data-page="pricing" hidden>
     <div class="phead">
       <h2 data-tx="pricing.1">აირჩიე შენი ანალიზი</h2>
-      <p data-tx="pricing.2" class="lead">საბაზისო მონაცემების ნახვა უფასოა. სრული ანალიზის შეძენისას კი ერთჯერადი გადახდით იღებ მყისიერ და სამუდამო წვდომას — ყოველგვარი ყოველთვიური გამოწერის გარეშე.</p>
+      <p data-tx="pricing.2" class="lead">საბაზისო მონაცემების ნახვა <b class="hlfree">უფასოა</b>. სრული ანალიზის შეძენისას კი ერთჯერადი გადახდით იღებ მყისიერ და სამუდამო წვდომას — ყოველგვარი ყოველთვიური გამოწერის გარეშე.</p>
     </div>
     <div id="prPromo"></div>
-    <div class="panel prfree"><b data-tx="pricing.3">უფასოდ</b><div class="prfreeg"><span data-tx="pricing.4">შენი ასცენდენტის ნიშანი</span><span data-tx="pricing.5">სრული ნატალური რუკა და ანალიზი (რეგისტრაციით)</span><span data-tx="pricing.6">წყვილის საერთო თავსებადობის ქულა</span><span data-tx="pricing.8">საბაზისო მიმოხილვა ყველა ანალიზზე</span></div></div>
-    <div class="prtop" id="prTop"></div>
+        <div class="prtop" id="prTop"></div>
     <h3 data-tx="pricing.9">ცალკეული ანალიზები</h3>
     <div class="prgrid" id="prGrid"></div>
     <p data-tx="pricing.21" class="prtrust">უსაფრთხო გადახდა · მყისიერი წვდომა · ერთჯერადი გადახდა</p>
@@ -1648,13 +1660,13 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   giftHtml(id){const g=PW.P[id]&&PW.P[id].gift;if(!g)return"";return '<p class="pwgift">'+PW.GIFT+'<span>საჩუქრად: <b>'+PW.P[g].t+'</b> <span class="muted">(ღირებულება: '+PW.fmt(PW.P[g].p)+')</span></span></p>';},
   priceHtml(id){const p=PW.P[id].p,np=PW.price(id);return '<div class="pwprice">'+(PW.promo?'<s>'+PW.fmt(p)+'</s> ':'')+'<b>'+PW.fmt(np)+'</b>'+(PW.promo?'<span class="pwtag">−'+PW.promo.pct+'% · გახსნის ფასი</span>':'')+'</div>';},
   upHtml(feat){const up="full",sum=PW.sumOf("full");
-    return '<button type="button" class="linkbtn pwup" data-buy="'+up+'">'+(up==="pair_pack"?'ან ორივე ერთად, წყვილის პაკეტით':'ან გახსენი ყველაფერი ერთად პაკეტით „სრული ციალი“')+': <b>'+PW.fmt(PW.price(up))+'</b> <span class="muted">('+PW.fmt(sum)+'-ის ნაცვლად)</span></button>';},
+    return '<button type="button" class="linkbtn pwup" data-buy="'+up+'">'+(up==="pair_pack"?'ან ორივე ერთად, წყვილის პაკეტით':'ან ყველაფერი ერთად: <u>„სრული ციალი“</u>')+' <b>'+PW.fmt(PW.price(up))+'</b> <s class="muted">'+PW.fmt(sum)+'</s></button>';},
   LOCK:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
   card(feat,keys,titles,peek,pid){if(PW.FL[feat])titles=PW.FL[feat];if(feat==="natal")return PW.regCard(titles,peek);pid=pid||PW.F2P[feat];const [t,sub]=PW.FT[feat];
     return '<div class="pwall" data-keys="'+keys.join(",")+'">'+(peek?'<div class="pwpeek" aria-hidden="true">'+peek+'</div>':'')+
       '<div class="pwcard"><span class="pwico">'+PW.LOCK+'</span><h3 data-tx="pw.'+feat+'.t">'+TX("pw."+feat+".t",t)+'</h3><p class="pwsub" data-tx="pw.'+feat+'.s">'+TX("pw."+feat+".s",sub)+'</p>'+
       (titles&&titles.length?'<ul class="pwlist">'+titles.map(x=>'<li>'+escH(PW.TN[x]||x)+'</li>').join("")+'</ul>':'')+
-      PW.priceHtml(pid)+PW.giftHtml(pid)+'<button type="button" class="btn primary big" data-buy="'+pid+'">'+(feat==="asc"?'<span data-tx="pw.cta.asc">'+TX("pw.cta.asc","გაიგე დაბადების დრო")+'</span>':'<span data-tx="pw.cta">'+TX("pw.cta","გახსენი სრული ანალიზი")+'</span>')+'</button>'+PW.upHtml(feat)+
+      '<div class="pwbuy">'+PW.priceHtml(pid)+PW.giftHtml(pid)+'<button type="button" class="btn primary big" data-buy="'+pid+'">'+(feat==="asc"?'<span data-tx="pw.cta.asc">'+TX("pw.cta.asc","გაიგე დაბადების დრო")+'</span>':'<span data-tx="pw.cta">'+TX("pw.cta","გახსენი სრული ანალიზი")+'</span>')+'</button></div>'+PW.upHtml(feat)+
       '<p class="pwtrust" data-tx="pw.trust">'+TX("pw.trust","ერთჯერადი გადახდა · ანალიზი სამუდამოდ შენს ანგარიშზე რჩება")+'</p></div></div>';},
   regCard(titles,peek){return '<div class="pwall">'+(peek?'<div class="pwpeek" aria-hidden="true">'+peek+'</div>':'')+'<div class="pwcard"><span class="pwico">'+PW.LOCK+'</span><h3 data-tx="pw.reg.t">'+TX("pw.reg.t","სრული ნატალური რუკა უფასოა")+'</h3><p class="pwsub" data-tx="pw.reg.s">'+TX("pw.reg.s","დარეგისტრირდი უფასოდ და მაშინვე ნახავ შენი რუკის სრულ ანალიზს: ხასიათს, სიყვარულს, ფინანსებს, კარიერასა და ცხოვრების გზას.")+'</p>'+(titles&&titles.length?'<ul class="pwlist">'+titles.map(x=>'<li>'+escH(PW.TN[x]||x)+'</li>').join("")+'</ul>':'')+'<button type="button" class="btn primary big" data-reg><span data-tx="pw.reg.cta">'+TX("pw.reg.cta","უფასო რეგისტრაცია")+'</span></button><p class="pwtrust" data-tx="pw.reg.trust">'+TX("pw.reg.trust","გადახდა საჭირო არ არის · შენი მონაცემები სამუდამოდ შეინახება ანგარიშზე")+'</p></div></div>';},
   gate(el,feat,keys,o){if(!el||PW.has(feat,keys))return;o=o||{};PW.ctx=PW.ctx||{};

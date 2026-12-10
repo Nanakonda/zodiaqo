@@ -502,6 +502,14 @@ footer .socials a:hover{border-color:var(--accent);color:var(--accent)}
 .chatpop{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:200px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .chatpop p{margin:0 0 2px;color:var(--muted);font-size:.9rem}
 .chatpop .btn{justify-content:center;text-align:center}
+.chatpop{width:min(320px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100vh - 110px);overflow-y:auto}
+.chatform{display:flex;flex-direction:column;gap:8px}
+.chatform input,.chatform textarea{box-sizing:border-box;width:100%;font:inherit;color:var(--fg);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.chatform textarea{resize:vertical;min-height:96px;line-height:1.5}
+.chatform .bad{border-color:var(--fire)}
+.chatform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#chatMsg:empty{display:none}#chatMsg.ok{color:var(--earth)}#chatMsg.err{color:var(--fire)}
+.chator{margin:4px 0 0!important;text-align:center;font-size:.8rem!important}
 footer{padding-bottom:84px}
 .paylogos{display:inline-flex;gap:8px;align-items:center}.paylogos img{height:28px;width:auto;border-radius:4px}
 @media (max-width:560px){.chatbtn span{display:none}.chatbtn{padding:13px}}
@@ -1542,6 +1550,16 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
   <div class="chatfab" id="chatFab">
     <div class="chatpop" id="chatPop" hidden>
       <p data-tx="chat.t">მოგვწერე და გიპასუხებთ</p>
+      <button type="button" class="btn primary" id="chatOpen">აქვე მოგვწერე</button>
+      <form id="chatForm" class="chatform" hidden novalidate>
+        <input name="name" maxlength="80" autocomplete="name" placeholder="სახელი (არასავალდებულო)" aria-label="სახელი">
+        <input name="email" type="email" maxlength="200" autocomplete="email" placeholder="ელფოსტა, სადაც გიპასუხებთ" aria-label="ელფოსტა" required>
+        <textarea name="body" rows="4" maxlength="3000" placeholder="შენი შეტყობინება" aria-label="შეტყობინება" required></textarea>
+        <input name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn primary" id="chatSend">გაგზავნა</button>
+        <p class="note" id="chatMsg" aria-live="polite"></p>
+      </form>
+      <p class="chator">ან მოგვწერე სოციალურ ქსელში</p>
       <a class="btn ghost" href="https://m.me/61596650910733" target="_blank" rel="noopener">Messenger</a>
       <a class="btn ghost" href="https://ig.me/m/tsiali_astro" target="_blank" rel="noopener">Instagram</a>
     </div>
@@ -6392,6 +6410,17 @@ function buildNatal(sample){
     (f.p==="exact"?'':'<tfoot><tr><td colspan="4" class="note">დრო ზუსტი არ არის, ამიტომ მთვარის ასპექტები გამოტოვებულია.</td></tr></tfoot>');
 }
 $("chatBtn").addEventListener("click",e=>{e.stopPropagation();const p=$("chatPop");p.hidden=!p.hidden;$("chatBtn").setAttribute("aria-expanded",String(!p.hidden));});document.addEventListener("click",e=>{if(!e.target.closest("#chatFab")){$("chatPop").hidden=true;$("chatBtn").setAttribute("aria-expanded","false");}});
+$("chatOpen").addEventListener("click",()=>{const f=$("chatForm");$("chatOpen").hidden=true;f.hidden=false;const em=f.elements.email;if(!em.value&&ACCT.user&&ACCT.user.email)em.value=ACCT.user.email;(em.value?f.elements.body:em).focus();});
+$("chatForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,m=$("chatMsg"),b=$("chatSend");if(f.elements._honey.value)return;
+  const name=f.elements.name.value.trim(),email=f.elements.email.value.trim(),body=f.elements.body.value.trim();
+  f.elements.email.classList.toggle("bad",!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));f.elements.body.classList.toggle("bad",body.length<2);
+  if(f.querySelector(".bad")){m.className="note err";m.textContent="შეიყვანე სწორი ელფოსტა და შეტყობინება.";return}
+  b.disabled=true;m.className="note";m.textContent="იგზავნება…";const page=(location.hash||"#home").slice(1,40);let ok=false;
+  try{if(ACCT.sb){const r=await ACCT.sb.from("contact_messages").insert({name:name||null,email,body,page});if(!r.error)ok=true;}}catch(_){}
+  try{const r=await fetch("https://formsubmit.co/ajax/info.tsiali@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"ციალი: ახალი შეტყობინება საიტიდან",_template:"table",_captcha:"false",_replyto:email,"სახელი":name||"—","ელფოსტა":email,"შეტყობინება":body,"გვერდი":page})});if(r.ok)ok=true;}catch(_){}
+  b.disabled=false;
+  if(ok){f.elements.body.value="";m.className="note ok";m.textContent="მივიღეთ! პასუხს ელფოსტაზე მოგწერთ.";}
+  else{m.className="note err";m.textContent="ვერ გაიგზავნა. სცადე ცოტა ხანში ან მოგვწერე: info.tsiali@gmail.com";}});
 $("nGo").addEventListener("click",()=>{const f=readForm();if(f.err){$("nNote").textContent=f.err;return}window.FORM_OK=true;buildNatal(false);try{meSave();}catch(e){}setTimeout(()=>{const t=$("rpTitle");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});},120);});
 const HSINFO={P:"<b>პლაციდუსი</b> ყველაზე გავრცელებული სისტემაა. საზღვრები იმის მიხედვით ითვლება, რამდენ დროს ანდომებს ეკლიპტიკის თითოეული წერტილი ჰორიზონტიდან ცის შუაგულამდე ასვლას, ამიტომ სახლები სხვადასხვა ზომისაა.",E:"<b>თანაბარ სახლებში</b> თითოეული სახლი ზუსტად 30°-ია და ასცენდენტიდან იწყება. მარტივი სისტემაა და ჩრდილოეთ განედებზეც კარგად მუშაობს.",W:"<b>მთელი ნიშნების</b> სისტემაში ასცენდენტის ნიშანი მთლიანად 1-⁠ლი სახლია, მომდევნო ნიშანი მე-⁠2 და ა.შ. ეს ყველაზე ძველი სისტემაა, დღეს ელინისტურ და ვედურ ასტროლოგიაში გამოიყენება."};
 $("hsInfo").innerHTML=HSINFO.P;

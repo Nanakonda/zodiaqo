@@ -503,6 +503,7 @@ footer .socials a:hover{border-color:var(--accent);color:var(--accent)}
 .chatpop p{margin:0 0 2px;color:var(--muted);font-size:.9rem}
 .chatpop .btn{justify-content:center;text-align:center}
 footer{padding-bottom:84px}
+.paylogos{display:inline-flex;gap:8px;align-items:center}.paylogos img{height:28px;width:auto;border-radius:4px}
 @media (max-width:560px){.chatbtn span{display:none}.chatbtn{padding:13px}}
 footer{border-top:1px solid var(--line);padding-top:18px;font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
@@ -1476,6 +1477,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
     <h3 data-tx="pricing.9">ცალკეული ანალიზები</h3>
     <div class="prgrid" id="prGrid"></div>
     <p data-tx="pricing.21" class="prtrust">უსაფრთხო გადახდა · მყისიერი წვდომა · ერთჯერადი გადახდა</p>
+    <p class="prtrust"><span class="paylogos" aria-label="მიიღება VISA და Mastercard ბარათები"><img src="img/visa.svg" alt="VISA" width="48" height="31"><img src="img/mastercard.svg" alt="Mastercard" width="48" height="31"></span></p>
     <div class="panel prfaq">
       <h3 data-tx="pricing.10" style="margin-bottom:8px">ხშირი კითხვები</h3>
       <details><summary data-tx="pricing.11">ეს ერთჯერადი გადახდაა?</summary><p data-tx="pricing.12">კი. ანალიზს ერთხელ ყიდულობ და ის სამუდამოდ შენს ანგარიშზე რჩება. გამოწერა და ყოველთვიური ჩამოჭრა არ არის.</p></details>
@@ -1493,6 +1495,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
   </section>
   <footer>
     <span class="socials"><a href="https://www.facebook.com/profile.php?id=61596650910733" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/tsiali_astro/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@tsiali.com" target="_blank" rel="noopener">TikTok</a></span>
+    <span class="paylogos" aria-label="მიიღება VISA და Mastercard ბარათები"><img src="img/visa.svg" alt="VISA" width="48" height="31"><img src="img/mastercard.svg" alt="Mastercard" width="48" height="31"></span>
     <span data-tx="ftr.1">© 2026 ციალი</span>
     <span class="flinks">ი/მ ნანა ცხვიტავა · ს/კ 39001039245 · თბილისი · <a href="tel:+995500777077">+995 500 77 70 77</a> · <a href="mailto:info.tsiali@gmail.com">info.tsiali@gmail.com</a></span>
     <span data-tx="ftr.2">ინტერპრეტაციები ასტროლოგიურ ტრადიციას ეყრდნობა. ისინი არ არის მეცნიერულად დადასტურებული და მხოლოდ შემეცნებით-გასართობი ხასიათისაა.</span>
@@ -1659,7 +1662,7 @@ PW.buyOpen=function(id,keys){const P=PW.P[id];if(!P)return;PW.ctx={id,keys};cons
      !u?'<p class="note">შენაძენი სამუდამოდ შეინახება შენს ანგარიშზე და მას ნებისმიერი მოწყობილობიდან გახსნი. გასაგრძელებლად გაიარე ავტორიზაცია.</p><button type="button" class="btn primary" data-bacct>შესვლა / რეგისტრაცია</button>':
      PW.mode!=="live"?'<button type="button" class="btn primary" disabled>გადახდა მალე ჩაირთვება</button><p class="note">ბარათით გადახდის ჩართვაზე ახლა ვმუშაობთ.</p>':
      '<label class="amk"><input type="checkbox" id="buyOk"> ვეთანხმები, რომ ანალიზი გადახდისთანავე გაიხსნება და გახსნის შემდეგ შენაძენზე უარის თქმის უფლება აღარ მექნება. ასევე ვეთანხმები <a href="terms.html" target="_blank" rel="noopener">წესებსა</a> და <a href="refund.html" target="_blank" rel="noopener">თანხის დაბრუნების პოლიტიკას</a>.</label><button type="button" class="btn primary" id="buyGo" disabled>გადახდა · '+PW.fmt(PW.price(id))+'</button><p class="note" id="buyMsg" aria-live="polite"></p>')+
-    '<p class="pwtrust">ერთჯერადი გადახდა ბარათით, ბანკის დაცულ გვერდზე. ბარათის მონაცემები „ციალში“ არ ინახება.</p>';
+    '<p class="pwtrust"><span class="paylogos" aria-label="მიიღება VISA და Mastercard ბარათები"><img src="img/visa.svg" alt="VISA" width="48" height="31"><img src="img/mastercard.svg" alt="Mastercard" width="48" height="31"></span></p><p class="pwtrust">ერთჯერადი გადახდა ბარათით, ბანკის დაცულ გვერდზე. ბარათის მონაცემები „ციალში“ არ ინახება.</p>';
   $("buyBox").hidden=false;const f=el.querySelector("button:not([disabled]),a");if(f)f.focus();};
 PW.pay=async function(){const c=PW.ctx,P=c&&PW.P[c.id],m=$("buyMsg"),b=$("buyGo");if(!P||!c.keys||!ACCT.sb)return;
   const ck=P.k==="pair"?PW.pkey(c.keys):c.keys[0];b.disabled=true;m.textContent="გადახდის გვერდზე გადამისამართება…";

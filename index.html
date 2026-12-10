@@ -824,6 +824,19 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .amk{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--muted);cursor:pointer}.amk input{margin-top:4px;flex:none}
 .amk span{flex:1;min-width:0}
 .amk{width:100%;justify-content:flex-start;text-align:left}
+#buyBody .amk{flex-direction:row;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--muted);transition:border-color .2s,background-color .2s}
+#buyBody .amk input{-webkit-appearance:none;appearance:none;flex:none;width:22px;height:22px;min-width:22px;margin:1px 0 0;padding:0;border:2px solid var(--muted);border-radius:6px;background:transparent;cursor:pointer;display:grid;place-content:center;transition:background-color .15s,border-color .15s}
+#buyBody .amk input::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .15s}
+#buyBody .amk input:checked{background:var(--accent);border-color:var(--accent)}
+#buyBody .amk input:checked::after{transform:rotate(45deg) scale(1)}
+#buyBody .amk input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#buyBody .amk:has(input:checked){border-color:var(--accent)}
+#buyBody .amk.err{border-color:var(--fire);background:color-mix(in srgb,var(--fire) 12%,var(--surface2));animation:amkShake .35s}
+#buyBody .amk.err input{border-color:var(--fire)}
+#buyGo.off{opacity:.6}
+#buyMsg.err{color:var(--fire)}
+@keyframes amkShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){#buyBody .amk.err{animation:none}}
 .ahrow .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ahrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.ahrow h3{margin:0}.ahrow input{max-width:260px}.ausers{max-height:520px;overflow:auto}
 .ain{display:flex;align-items:center;gap:6px}.ain input{width:6em}
 
@@ -1663,7 +1676,7 @@ PW.buyOpen=function(id,keys){const P=PW.P[id];if(!P)return;PW.ctx={id,keys};cons
     (!keys?'<p class="note">ანალიზი იმ მონაცემებზე გაიხსნება, რომლებსაც შესაბამის გვერდზე შეიყვან.</p><a class="btn primary" href="#'+PW.PG[P.inc[0]]+'" data-bclose>მონაცემების შეყვანა</a>':
      !u?'<p class="note">შენაძენი სამუდამოდ შეინახება შენს ანგარიშზე და მას ნებისმიერი მოწყობილობიდან გახსნი. გასაგრძელებლად გაიარე ავტორიზაცია.</p><button type="button" class="btn primary" data-bacct>შესვლა / რეგისტრაცია</button>':
      PW.mode!=="live"?'<button type="button" class="btn primary" disabled>გადახდა მალე ჩაირთვება</button><p class="note">ბარათით გადახდის ჩართვაზე ახლა ვმუშაობთ.</p>':
-     '<label class="amk"><input type="checkbox" id="buyOk"><span>ვეთანხმები ანალიზის გადახდისთანავე გახსნას და მესმის, რომ გახსნის შემდეგ შენაძენზე უარის თქმის უფლება აღარ მექნება. ასევე ვეთანხმები <a href="terms.html" target="_blank" rel="noopener">წესებსა</a> და <a href="refund.html" target="_blank" rel="noopener">თანხის დაბრუნების პოლიტიკას</a>.</span></label><button type="button" class="btn primary" id="buyGo" disabled>გადახდა · '+PW.fmt(PW.price(id))+'</button><p class="note" id="buyMsg" aria-live="polite"></p>')+
+     '<label class="amk"><input type="checkbox" id="buyOk"><span>ვეთანხმები ანალიზის გადახდისთანავე გახსნას და მესმის, რომ გახსნის შემდეგ შენაძენზე უარის თქმის უფლება აღარ მექნება. ასევე ვეთანხმები <a href="terms.html" target="_blank" rel="noopener">წესებსა</a> და <a href="refund.html" target="_blank" rel="noopener">თანხის დაბრუნების პოლიტიკას</a>.</span></label><button type="button" class="btn primary off" id="buyGo">გადახდა · '+PW.fmt(PW.price(id))+'</button><p class="note" id="buyMsg" aria-live="polite"></p>')+
     '<p class="pwtrust"><span class="paylogos" aria-label="მიიღება VISA და Mastercard ბარათები"><img src="img/visa.svg" alt="VISA" width="48" height="31"><img src="img/mastercard.svg" alt="Mastercard" width="48" height="31"></span></p><p class="pwtrust">ერთჯერადი გადახდა ბარათით, ბანკის დაცულ გვერდზე. ბარათის მონაცემები „ციალში“ არ ინახება.</p>';
   $("buyBox").hidden=false;const f=el.querySelector("button:not([disabled]),a");if(f)f.focus();};
 PW.pay=async function(){const c=PW.ctx,P=c&&PW.P[c.id],m=$("buyMsg"),b=$("buyGo");if(!P||!c.keys||!ACCT.sb)return;
@@ -1685,8 +1698,8 @@ PW.wire=function(){document.addEventListener("click",e=>{if(e.target.closest("[d
 $("buyX").addEventListener("click",()=>{$("buyBox").hidden=true;});
 $("buyBox").addEventListener("click",e=>{if(e.target.id==="buyBox"||e.target.closest("[data-bclose]")){$("buyBox").hidden=true;return}
   if(e.target.closest("[data-bacct]")){$("buyBox").hidden=true;window.ACCT_OPEN&&window.ACCT_OPEN();return}
-  if(e.target.id==="buyGo")PW.pay();});
-$("buyBox").addEventListener("change",e=>{if(e.target.id==="buyOk")$("buyGo").disabled=!e.target.checked;});
+  if(e.target.closest("#buyGo")){const ok=$("buyOk");if(ok&&!ok.checked){const l=ok.closest(".amk"),m=$("buyMsg");l.classList.remove("err");void l.offsetWidth;l.classList.add("err");m.textContent="გადახდამდე მონიშნე, რომ ეთანხმები პირობებს.";m.classList.add("err");ok.focus();return;}$("buyMsg").classList.remove("err");PW.pay();}});
+$("buyBox").addEventListener("change",e=>{if(e.target.id==="buyOk"){$("buyGo").classList.toggle("off",!e.target.checked);if(e.target.checked){e.target.closest(".amk").classList.remove("err");const m=$("buyMsg");if(m.classList.contains("err")){m.textContent="";m.classList.remove("err");}}}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("buyBox").hidden)$("buyBox").hidden=true;});};
 const S=[
  {id:"aries",ka:"ვერძი",g:"♈",f:[3,21],t:[4,19],el:"fire",mod:"კარდინალური",pl:"მარსი",stone:"ალმასი",

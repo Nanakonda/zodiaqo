@@ -848,6 +848,9 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .amk input[type=checkbox]{margin-top:2px}
 .amk:has(input:checked){border-color:var(--accent)}
 .note,.pwtrust{font-size:.82rem;line-height:1.55}
+.pill input[type=checkbox],.pill input[type=radio]{width:16px;height:16px;min-width:16px;border-width:1.5px}
+.pill input[type=radio]::after{width:7px;height:7px}
+.pill input[type=checkbox]::after{width:4px;height:8px}
 
 #buyGo{background:linear-gradient(180deg,var(--mk1),var(--accent));border-color:var(--mk1);font-weight:700;transition:filter .15s,transform .15s,opacity .2s}
 #buyGo:not(.off):hover{filter:brightness(1.08);transform:translateY(-1px)}

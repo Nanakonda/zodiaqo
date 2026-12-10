@@ -808,6 +808,9 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .ascteaser .bornrow{align-items:center}
 .ascq{display:inline-grid;place-items:center;width:58px;height:58px;flex:none;border-radius:50%;border:1.5px dashed var(--accent);color:var(--accent);font-size:1.9rem;font-weight:700;background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .ascok{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.03em;font-size:1.15rem;color:var(--fg)}
+.pwmore{color:var(--muted);font-size:.86rem;margin:8px 0 0;font-style:italic}
+.pwteasenote{margin:10px 0 0;padding:10px 14px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}.pwteasenote b{color:var(--accent)}
+svg.pwblur{filter:blur(6px)}
 .ascmeta{margin:4px 0 2px}.ascmeta b{color:var(--accent)}
 #qRes .pwpeek p{filter:blur(3.5px)}
 #buyBody{display:flex;flex-direction:column;gap:12px}#buyBody .pwprice{justify-content:flex-start}
@@ -1686,8 +1689,23 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     const titles=rest.map(n=>{const h=n.querySelector("h3,h4");return h?h.textContent.split(":")[0].trim():""}).filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,8);
     let peek="";if(!o.mini){const h=rest[0].querySelector("h3,h4"),p=rest[0].querySelector("p");const tx=p?p.textContent.trim():"";
       peek=(h?'<h3>'+escH(h.textContent)+'</h3>':'')+(tx?'<p>'+escH(tx.slice(0,230))+'…</p>':'');}
-    rest.forEach(n=>n.remove());
+    rest.forEach(n=>n.remove());if(!o.mini&&PW.TEASE[feat])kids.slice(0,keep).forEach(n=>{try{PW.TEASE[feat](n);}catch(e){}});
     el.insertAdjacentHTML("beforeend",o.mini?'<div class="pwmini"><span class="pwico">'+PW.LOCK+'</span><span>'+(titles.length?titles.join(", ")+': ':'')+(feat==="natal"?'უფასო რეგისტრაციის შემდეგ გამოჩნდება.</span><button type="button" class="btn ghost" data-reg>რეგისტრაცია</button></div>':'სრულ ანალიზშია.</span><button type="button" class="btn ghost" data-buy="'+(o.pid||PW.F2P[feat])+'">გახსნა</button></div>'):PW.card(feat,keys,titles,peek,o.pid));},
+  TEASE:{
+    career(k){k.querySelectorAll(".fcard").forEach((c,i)=>{if(i===0){c.querySelectorAll("p.note").forEach(n=>n.remove());return}
+      c.querySelectorAll("p").forEach(p=>p.remove());const b=c.querySelector(".fch b");if(b){b.textContent="სფერო დამალულია";b.classList.add("pwblur");}});},
+    trials(k){k.querySelectorAll("details.gmore").forEach(d=>d.remove());
+      k.querySelectorAll(".gyears").forEach(g=>[...g.children].forEach((x,i)=>{if(i>0){const b=x.querySelector("b"),m=x.querySelector("small");if(b)b.textContent="20••";if(m)m.textContent="•• წლის";x.classList.add("pwblur");}}));
+      k.querySelectorAll(".levl").forEach((l,j)=>{const cs=[...l.children];let cut=0;cs.forEach((c,i)=>{if(j>0||i>0){c.remove();cut++;}});
+        if(cut)l.insertAdjacentHTML("afterend",'<p class="pwmore">'+(j>0?'შენი რთული პერიოდები და მათი თარიღები':'დანარჩენი ხელსაყრელი პერიოდები')+' სრულ ანალიზშია.</p>');});},
+    year(k){k.querySelectorAll(".yrthemes>div").forEach((d,i)=>{if(i>0){const p=d.querySelector("p");if(p){p.textContent="მეტი პასუხისმგებლობა და ძალისხმევა მოგიწევს ცხოვრების ერთ-ერთ მნიშვნელოვან სფეროში.";p.classList.add("pwblur");}}});
+      k.querySelectorAll(".yrbest>div").forEach((d,i)=>{if(i>0){const b=d.querySelector("b");if(b){b.textContent="თვე, თვე, თვე";b.classList.add("pwblur");}}});
+      k.querySelectorAll(".yrtbl tbody tr").forEach((r,i)=>{if(i>=3){r.querySelectorAll(".yrdot").forEach(x=>{x.className="yrdot mid";x.removeAttribute("title");});r.classList.add("pwblur");}});},
+    marriage(k){const sv=k.querySelector("svg.lifesvg");if(!sv)return;const hot=sv.querySelectorAll('rect[fill="var(--accent)"]').length;
+      sv.querySelectorAll("title").forEach(t=>t.remove());let z=7;sv.querySelectorAll("rect").forEach(r=>{z=(z*37+11)%97;const h=20+z;r.setAttribute("height",h);r.setAttribute("y",150-h);r.setAttribute("fill","var(--water)");});
+      sv.classList.add("pwblur");const w=sv.closest(".tlwrap")||sv;let n=w.nextElementSibling;while(n){const nx=n.nextElementSibling;if(!(n.tagName==="P"&&n.classList.contains("note")))n.remove();n=nx;}
+      if(hot)w.insertAdjacentHTML("afterend",'<p class="pwteasenote">შენს რუკაზე <b>'+hot+'</b> გამორჩეულად ძლიერი წელი გამოჩნდა. რომელი წლებია ეს, სრულ ანალიზში ნახავ.</p>');},
+    compat(k){k.querySelectorAll(".cat").forEach((c,i)=>{if(i===0)return;const b=c.querySelector(".catl b"),bar=c.querySelector(".bar i");if(b)b.textContent="••%";if(bar)bar.style.width="50%";c.classList.add("pwblur");});}},
   asc(el,f){const k=[PW.key(f)];if(!el||PW.has("asc",k))return;
     const bs=el.querySelector(".cmpc.best small"),pct=bs?((bs.textContent.match(/(\d+)%/)||[])[1]||""):"";
     const cf=el.querySelector(".conf"),conf=cf?cf.textContent.replace("სანდოობა:","").trim():"";

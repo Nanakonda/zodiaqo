@@ -6760,6 +6760,8 @@ $("myAsc")&&$("myAsc").addEventListener("click",e=>{const b=e.target.closest("bu
   updPrec();updTz();buildNatal(false);meSave();location.hash="#natal";});
 function drawAscPreview(best){
   if(!RW||!$("ascChart"))return;const f=RW.f;
+  if(best&&!PW.has("asc",[PW.key(f)])){const m0=RW.pts[Math.floor(RW.pts.length/2)].m;liveChart($("ascChart"),positions(toUTC(f.Y,f.M,f.D,m0,f.pl).d),{cand:RW.signs,center:["?","ასცენდენტი"],label:"შენი ასცენდენტი დადგენილია"});
+    $("ascCap").textContent="შენი ასცენდენტი დადგენილია. ნიშანი და დაბადების სავარაუდო დრო სრულ შედეგშია.";return}
   if(best){const d=toUTC(f.Y,f.M,f.D,best.m,f.pl).d,an=angles(d,f.pl.lat,f.pl.lo);
     liveChart($("ascChart"),positions(d),{asc:an.asc,mc:an.mc,cusps:an.cusps,hi:sIdx(an.asc),center:[PW.has("asc",[PW.key(f)])?hm(best.m):"••:••","ყველაზე სავარაუდო"],label:"ყველაზე სავარაუდო ასცენდენტი"});
     $("ascCap").textContent=PW.has("asc",[PW.key(f)])?"ყველაზე სავარაუდო: ასცენდენტი "+S[sIdx(an.asc)].ka+", "+hm(best.m)+". რუკა ამ დროისთვისაა აგებული.":"ყველაზე სავარაუდო: ასცენდენტი "+S[sIdx(an.asc)].ka+". დაბადების სავარაუდო დრო სრულ ანალიზშია.";return}

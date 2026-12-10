@@ -812,7 +812,7 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .resbar .btn{padding:8px 14px;font-size:.82rem;gap:6px}
 .resbar svg{width:16px;height:16px;flex:none}
 .resmsg{flex-basis:100%;margin:0}.resmsg:empty{display:none}
-.pdfwrap{position:absolute;left:-12000px;top:0;width:794px;box-sizing:border-box;padding:32px 34px;background:var(--bg);color:var(--fg)}
+.pdfwrap{width:794px;box-sizing:border-box;padding:32px 34px;background:var(--bg);color:var(--fg)}
 .pdfhead{display:flex;justify-content:space-between;align-items:baseline;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
 .pdfhead b{font-family:var(--display);font-size:1.3rem}.pdfhead span{color:var(--muted);font-size:.85rem}
 .pdft{margin:0 0 18px}
@@ -1710,13 +1710,14 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     if(feat==="compat"){const sc=document.querySelector("#sRes .syn-score b"),vd=sc&&sc.nextElementSibling;
       return {url,text:"ჩვენი თავსებადობა „ციალზე“"+(sc?" "+sc.textContent+"-ია":"")+(vd?" ("+vd.textContent+")":"")+". ნახე დეტალები:"};}
     return {url,text:"ნახე, რა გვაკავშირებს კარმულად. ჩვენი კარმული კავშირები „ციალზე“:"};},
-  async pdf(el,feat){if(!window.html2pdf)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+  async pdf(el,feat){const L=u=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+    if(!window.html2pdf){await L("https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js");await L("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");await L("https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.min.js");}
     const pg=document.querySelector(".page:not([hidden])"),h=pg&&pg.querySelector("h2"),w=document.createElement("div");w.className="pdfwrap";
     w.innerHTML='<div class="pdfhead"><b>✦ ციალი</b><span>tsiali.com</span></div><h2 class="pdft">'+escH(h?h.textContent:"")+'</h2>';
-    const c=el.cloneNode(true);c.removeAttribute("id");c.querySelectorAll(".resbar,.pwall,.pwmini,button,.toc,nav").forEach(n=>n.remove());c.querySelectorAll("details").forEach(d=>{d.open=true;});w.appendChild(c);document.body.appendChild(w);
+    const c=el.cloneNode(true);c.removeAttribute("id");c.querySelectorAll(".resbar,.pwall,.pwmini,button,.toc,nav").forEach(n=>n.remove());c.querySelectorAll("details").forEach(d=>{const x=document.createElement("div"),sm=d.querySelector("summary");if(sm){const h=document.createElement("h4");h.className="lh4";h.textContent=sm.textContent;x.appendChild(h);sm.remove();}while(d.firstChild)x.appendChild(d.firstChild);d.replaceWith(x);});w.appendChild(c);
     const sc=/iP(hone|ad|od)/.test(navigator.userAgent)?1:1.5,bg=getComputedStyle(document.body).backgroundColor||"#1e1029";
     try{return await html2pdf().set({margin:0,image:{type:"jpeg",quality:.9},html2canvas:{scale:sc,backgroundColor:bg,useCORS:true,logging:false},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:[".fcard",".lev",".cmpc",".cat","tr","p","h3","h4",".b3"]}}).from(w).outputPdf("blob");}
-    finally{w.remove();}},
+    finally{}},
   TEASE:{
     career(k){k.querySelectorAll(".fcard").forEach((c,i)=>{if(i===0){c.querySelectorAll("p.note").forEach(n=>n.remove());return}
       c.querySelectorAll("p").forEach(p=>p.remove());const b=c.querySelector(".fch b");if(b){b.textContent="სფერო დამალულია";b.classList.add("pwblur");}});},

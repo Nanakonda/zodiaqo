@@ -1689,7 +1689,9 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   FL:{natal:["ოთხი სტიქია","რომელი პლანეტა მართავს შენს რუკას","პლანეტები ნიშნებსა და სახლებში","როგორ მოქმედებენ პლანეტები ერთმანეთზე","ფარული მხარეები და იღბალი","ცხოვრების მთავარი გაკვეთილი"],asc:["შენი ასცენდენტის ნიშანი","რას ნიშნავს შენი ასცენდენტი","დაბადების სავარაუდო საათი და წუთი","ყველა შესაძლო ასცენდენტი პროცენტებით","დაზუსტება ცხოვრების მოვლენებით","სრული ნატალური რუკა ამ დროით"],compat:["დაოჯახების ალბათობა და წლები","დიდი სამეული და მთვარის ფაზები","პლანეტების ურთიერთქმედება","როგორ გხედავენ სხვები","ურთიერთობის საერთო ხასიათი","კარმული კავშირების გაშიფვრა"],career:["ყველა შესაფერისი სფეროს რეიტინგი","ცის შუაგულის (MC) სრული ანალიზი","შენი სამუშაო სტილი (მე-6 სახლი)","ფინანსური წარმატების გზა (მე-2 სახლი)"],marriage:["ქორწინებისთვის ხელსაყრელი წლები","ასაკის ხაზი (16-დან 56 წლამდე)","როგორი პარტნიორი გჭირდება","სად შეიძლება გაიცნო პარტნიორი"],trials:["მომდევნო 12 წლის ხელსაყრელი წლები","რთული და გარდამტეხი პერიოდები","ასაკის ინტერაქტიული ხაზი","გავლილი პერიოდების გადამოწმება"],year:["12 თვის დეტალური მიმოხილვა","სიყვარულის, ფინანსებისა და ენერგიის თვეები","რეტროგრადული პლანეტების გავლენა","დაბნელებები და მნიშვნელოვანი თარიღები"]},
   TN:{"დიდი სამეული":"დიდი სამეული (მზე, მთვარე, ასცენდენტი)","ორი პარტნიორი":"როგორ ხედავთ ერთმანეთს","თქვენი ზოდიაქოს ნიშნები ერთად":"ნიშნების თავსებადობა"},
   fmt:n=>(+n).toFixed(2)+" ₾",
-  price(id){const p=PW.P[id].p;if(!PW.promo)return p;return Math.max(.9,Math.round(p*(1-PW.promo.pct/100))-.1);},
+  pp:{},
+  promoOf(id){return PW.pp[id]||PW.promo||null},
+  price(id){const p=PW.P[id].p,pr=PW.promoOf(id);if(!pr)return p;return Math.max(.9,Math.round(p*(1-pr.pct/100))-.1);},
   sumOf(id){const inc=PW.P[id].inc,ids=[...new Set(inc.map(f=>PW.F2P[f]).filter(x=>PW.P[x]))].filter((x,_,a)=>!a.some(y=>y!==x&&PW.P[x].inc.every(f=>PW.P[y].inc.includes(f))));return ids.reduce((s,x)=>s+PW.P[x].p,0);},
   key(o){if(!o||o.err||!o.pl)return"";return [o.Y,o.M,o.D,(+o.pl.lat).toFixed(2),(+o.pl.lo).toFixed(2)].join("|");},
   pkey(ks){return [...ks].sort().join("~");},
@@ -1701,7 +1703,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       return keys.length===1&&o.chart_key===keys[0];});},
   GIFT:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 9h19v3.5h-19zM12 9v11.5M12 9c-1.6-3.4-5.6-4.2-5.6-1.6C6.4 9 12 9 12 9zm0 0c1.6-3.4 5.6-4.2 5.6-1.6C17.6 9 12 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
   giftHtml(id){const g=PW.P[id]&&PW.P[id].gift;if(!g)return"";return '<p class="pwgift">'+PW.GIFT+'<span>საჩუქრად: <b>'+PW.P[g].t+'</b> <span class="muted">(ღირებულება: '+PW.fmt(PW.P[g].p)+')</span></span></p>';},
-  priceHtml(id){const p=PW.P[id].p,np=PW.price(id);return '<div class="pwprice">'+(PW.promo?'<s>'+PW.fmt(p)+'</s> ':'')+'<b>'+PW.fmt(np)+'</b>'+(PW.promo?'<span class="pwtag">−'+PW.promo.pct+'% · გახსნის ფასი</span>':'')+'</div>';},
+  priceHtml(id){const p=PW.P[id].p,np=PW.price(id),pr=PW.promoOf(id);return '<div class="pwprice">'+(pr?'<s>'+PW.fmt(p)+'</s> ':'')+'<b>'+PW.fmt(np)+'</b>'+(pr?'<span class="pwtag">−'+pr.pct+'% · '+(PW.pp[id]?'საახალწლო ფასი':'გახსნის ფასი')+'</span>':'')+'</div>';},
   upHtml(feat){const up={marriage:"love",asc:"self",career:"self",trials:"plan",year:"plan"}[feat]||"full",sum=PW.sumOf(up)+(PW.P[up].xs||0);
     return '<button type="button" class="linkbtn pwup" data-buy="'+up+'">'+(up==="full"?'ან ყველაფერი ერთად':'ან უფრო მომგებიანად, პაკეტით')+': <u>„'+TX("prod."+up+".t",PW.P[up].t)+'“</u> <b>'+PW.fmt(PW.price(up))+'</b> <s class="muted">'+PW.fmt(sum)+'</s></button>';},
   LOCK:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
@@ -1812,9 +1814,9 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     if(PW.mode!=="off")document.documentElement.classList.add("pw-on");
     if(window.claude){PW.renderPricing();return}
     try{const h={headers:{apikey:SB.key}};
-      const [pr,po]=await Promise.all([fetch(SB.url+"/rest/v1/products?select=id,price&active=eq.true",h).then(r=>r.ok?r.json():[]),fetch(SB.url+"/rest/v1/promos?select=pct,starts_at,ends_at,active&id=eq.launch",h).then(r=>r.ok?r.json():[])]);
+      const [pr,po]=await Promise.all([fetch(SB.url+"/rest/v1/products?select=id,price&active=eq.true",h).then(r=>r.ok?r.json():[]),fetch(SB.url+"/rest/v1/promos?select=id,pct,starts_at,ends_at,active,product_id",h).then(r=>r.ok?r.json():[])]);
       pr.forEach(x=>{if(PW.P[x.id])PW.P[x.id].p=+x.price;});
-      const p=po[0],now=Date.now();if(p&&p.active&&Date.parse(p.starts_at)<=now&&Date.parse(p.ends_at)>now)PW.promo={pct:p.pct,ends:Date.parse(p.ends_at)};
+      const now=Date.now(),live=x=>x&&x.active&&Date.parse(x.starts_at)<=now&&Date.parse(x.ends_at)>now;PW.pp={};po.forEach(x=>{if(!live(x))return;if(x.product_id)PW.pp[x.product_id]={pct:x.pct,ends:Date.parse(x.ends_at)};else if(x.id==="launch")PW.promo={pct:x.pct,ends:Date.parse(x.ends_at)};});
     }catch(e){}
     PW.renderPricing();if(PW.mode!=="off")PW.refresh();},
   async loadOwned(){if(!ACCT.sb||!ACCT.user){PW.owned=[];PW.admin=false;PW.free=false;return}
@@ -1830,7 +1832,8 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
         (P.gift?PW.giftHtml(id):P.li?'<ul class="princ">'+P.li.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+
         (sum?'<p class="prsave">ცალ-ცალკე <s>'+PW.fmt(sum)+'</s> · დაზოგავ '+PW.fmt(sum-PW.price(id))+' ('+Math.round((1-PW.price(id)/sum)*100)+'%)</p>':'')+PW.priceHtml(id)+
         '<a class="btn primary" href="#'+pg+'">'+'ანალიზის დაწყება'+'</a></article>';};
-    top.innerHTML=card("self","pop")+card("plan","pop")+card("love","pop",TX("prod.badge.love","ყველაზე პოპულარული"))+card("full","best",TX("prod.badge.best","მაქსიმალური სარგებელი"));
+    top.innerHTML=card("self","pop")+card("plan","pop")+card("love","pop",TX("prod.badge.love","ყველაზე პოპულარული"))+card("full","best",PW.pp.full?"საახალწლო −"+PW.pp.full.pct+"%":TX("prod.badge.best","მაქსიმალური სარგებელი"));
+    if(!PW.promo&&PW.pp.full){const e=new Date(PW.pp.full.ends-1+4*36e5),GM=["იანვრის","თებერვლის","მარტის","აპრილის","მაისის","ივნისის","ივლისის","აგვისტოს","სექტემბრის","ოქტომბრის","ნოემბრის","დეკემბრის"];pro.innerHTML='<div class="prpromo ny"><b>საახალწლო შეთავაზება: „სრული ციალი“ −'+PW.pp.full.pct+'%</b><span>მოქმედებს '+e.getUTCDate()+' '+GM[e.getUTCMonth()]+' ჩათვლით</span></div>';}
     grid.innerHTML=["asc_natal","year","marriage","trials","career"].map(id=>card(id)).join("");}
 };
 PW.buyOpen=function(id,keys){const P=PW.P[id];if(!P)return;if(P.k==="love"&&keys&&keys.length<2)keys=null;PW.ctx={id,keys};const el=$("buyBody");

@@ -846,8 +846,9 @@ svg.pwblur{filter:blur(6px)}
 .prfree b{color:var(--accent)}
 .prfree span{position:relative;padding-left:20px}
 .prfree span::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
-.prtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-bottom:34px}
-.prgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0 34px}
+.prtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-bottom:34px;align-items:start}
+.prgrid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px;margin:14px 0 34px}
+.prgrid>.prc{flex:0 1 calc((100% - 28px)/3);min-width:min(100%,280px);box-sizing:border-box}
 .prc{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px 22px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
 .prc p{margin:0;color:var(--muted);font-size:.92rem}
 .prc .pwprice{justify-content:flex-start;margin-top:auto}
@@ -1662,7 +1663,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     compat:{t:"წყვილის ანალიზი",k:"pair",p:22.90,inc:["compat","karmic"],gift:"karmic",d:"გაიგე, რამდენად ერგებით ერთმანეთს ემოციურად, როგორია თქვენი ქორწინების პერსპექტივა და რომელი წლებია ამისთვის ყველაზე ხელსაყრელი."},
     love:{t:"ჩვენ ორნი",sub:"ყველაფერი წყვილისთვის",k:"love",p:34.90,inc:["compat","karmic","marriage","asc","child"],li:["წყვილის ანალიზი","კარმული კავშირები","დაოჯახების პერსპექტივა ორივესთვის","ბავშვის ყოლის საუკეთესო პერიოდები","პარტნიორის ასცენდენტის დადგენა"],d:"როგორ ერგებით ერთმანეთს, რა გაკავშირებთ კარმულად, როდისაა ქორწინებისა და შვილის ყოლის საუკეთესო დრო. თუ პარტნიორის დაბადების დრო არ იცი, მის ასცენდენტსაც დავადგენთ."},
     self:{t:"შენი თავი",sub:"პიროვნული რუკა და პოტენციალი",k:"single",p:22.90,inc:["asc","career","trials"],li:["ასცენდენტის დადგენა","ზუსტი ნატალური რუკა ამ დროით","პროფესია და კარიერა","შესაძლებლობები და გამოწვევები"],d:"გაიგე შენი ასცენდენტი და დაბადების დრო, ნახე ზუსტი ნატალური რუკა და აღმოაჩინე, რომელ საქმეში ხარ ყველაზე ძლიერი და როდის გეხსნება ახალი შესაძლებლობები."},
-    plan:{t:"წინ რა მელის",sub:"მომავლის გეგმა",k:"single",p:24.90,inc:["year","trials","marriage"],li:["წლის პროგნოზი თვეების მიხედვით","შესაძლებლობები და გამოწვევები","დაოჯახებისა და პირადი ცხოვრების ხელსაყრელი წლები"],d:"დაგეგმე მომავალი: წლის პროგნოზი თვეების მიხედვით, მომდევნო წლების შესაძლებლობები და გამოწვევები და პირადი ცხოვრების ხელსაყრელი წლები."},
+    plan:{t:"წინ რა მელის",sub:"მომავლის გეგმა",k:"single",p:24.90,inc:["year","trials","marriage"],li:["წლის პროგნოზი თვეების მიხედვით","შესაძლებლობები და გამოწვევები","დაოჯახებისა და პირადი ცხოვრების ხელსაყრელი წლები"],d:"დაგეგმე მომავალი."},
     pair_pack:{t:"წყვილის პაკეტი",k:"pair",p:22.90,inc:["karmic","compat"],d:"კარმული კავშირები და წყვილის ანალიზი ერთად, ერთ წყვილზე."},
     career:{t:"პროფესია და კარიერა",k:"single",p:6.90,inc:["career"],d:"გაიგე, რომელი სფეროები შეგეფერება, რა სტილით მუშაობ ყველაზე ეფექტურად და სად გაქვს ფინანსური წარმატების ყველაზე დიდი შანსი."},
     marriage:{t:"დაოჯახება",k:"single",p:9.90,inc:["marriage"],d:"გაიგე, რომელ წლებშია ქორწინებისა და სერიოზული ურთიერთობის ყველაზე ხელსაყრელი დრო და როგორი პარტნიორი გჭირდება."},

@@ -6881,6 +6881,7 @@ function ascqLoad(){let d=null;try{d=JSON.parse(localStorage.getItem(ASCQ.K)||"n
     ASCQ.r=null;if(d.r&&d.r.length){ASCQ.r={};d.r.forEach(([n,v])=>(ASCQ.r[n]=ASCQ.r[n]||[]).push(v));}
     document.querySelectorAll("#rList input").forEach(i=>{i.checked=!!(ASCQ.r&&ASCQ.r[i.name]&&ASCQ.r[i.name].includes(i.value));});
   }catch(e){}ASCQ.lock=0;try{updCount();}catch(e){}try{updWin();}catch(e){}}
+$("rList").addEventListener("change",()=>{ASCQ.r=null;});
 $("rect").addEventListener("change",ascqSave);
 $("evList").addEventListener("click",e=>{if(e.target.closest(".evdel"))ascqSave();});
 $("qReset").addEventListener("click",e=>{if(!e.isTrusted)return;ASCQ.r=null;try{localStorage.removeItem(ASCQ.K);}catch(x){}});
@@ -6928,7 +6929,7 @@ function updWin(){
   QS.forEach((x,i)=>{const fs=$("qList").children[i];const sets=x.o.map(o=>o[1].filter(s=>RW.signs.includes(s)).sort().join(","));
     const useful=RW.signs.length>1&&new Set(sets).size>1;fs.hidden=!useful;});
   /* rising planet questions */
-  const prev={};document.querySelectorAll('#rList input:checked').forEach(i=>(prev[i.name]=prev[i.name]||[]).push(i.value));if(ASCQ.r)Object.entries(ASCQ.r).forEach(([n,vs])=>{if(!prev[n])prev[n]=vs.slice();});
+  const prev={};document.querySelectorAll('#rList input:checked').forEach(i=>(prev[i.name]=prev[i.name]||[]).push(i.value));if(typeof ASCQ!=="undefined"&&ASCQ&&ASCQ.r)Object.entries(ASCQ.r).forEach(([n,vs])=>{if(!prev[n])prev[n]=vs.slice();});
   const cand=RB.filter(bd=>Math.max(...pts.map(p=>p.rise[bd.k]))>.3);
   $("rList").innerHTML=cand.length?cand.map(bd=>{const nm="r_"+bd.k,ru=pts.filter(p=>p.rise[bd.k]>.3),pv=prev[nm]||[],ck=v=>pv.includes(v)?" checked":"";
     return '<fieldset class="q rq"><legend><span class="glyph">'+bd.g+VS+'</span> '+bd.ka+' ასცენდენტთან</legend><p class="qh">ეს იმ შემთხვევაშია, თუ '+hm(ru[0].m)+'-დან '+hm(ru[ru.length-1].m+3)+'-მდე დაიბადე. ასეთ ადამიანებს ხშირად ახასიათებთ:</p><p class="rqq">მონიშნე ყველა, რაც შენზეა:</p>'+

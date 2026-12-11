@@ -545,7 +545,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:.85rem;color:
 .fcard p{margin:0;line-height:1.5}
 .fch{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .fch .num{color:var(--accent);font-weight:700;flex:none}
-.fch b{min-width:0;overflow-wrap:anywhere}
+.fch{flex-wrap:wrap;row-gap:2px}.fch b{min-width:0;overflow-wrap:break-word}
 .bar i{display:block;height:100%;border-radius:99px;transition:width .5s ease}
 .mfl{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;line-height:1.45}
 .b3.dim{opacity:.6}
@@ -1750,7 +1750,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       while(par&&par!==w){let first=node;
         if(isRow(par)){const nb=bx(node);for(const c of par.children){const cb=bx(c);if(cb.t<nb.b-1&&cb.b>nb.t+1){first=c;break;}}}
         if(!first.previousElementSibling){node=par;if(par===stop)return par;par=par.parentElement;continue;}
-        const cl=par.cloneNode(false);cl.removeAttribute("id");let x=first;while(x){const nx=x.nextSibling;cl.appendChild(x);x=nx;}par.after(cl);
+        const cl=par.cloneNode(false);cl.removeAttribute("id");if(getComputedStyle(par).display.indexOf("grid")>=0)cl.style.gridTemplateColumns=getComputedStyle(par).gridTemplateColumns;let x=first;while(x){const nx=x.nextSibling;cl.appendChild(x);x=nx;}par.after(cl);
         if(par===stop){par.style.marginBottom="0";return cl}node=cl;par=cl.parentElement;}
       return node;};
     const push=(el,target)=>{for(let k=0;k<3;k++){const d=Math.ceil(target-bx(el).t);if(Math.abs(d)<1)break;el.style.marginTop=((parseFloat(getComputedStyle(el).marginTop)||0)+d)+"px";}};

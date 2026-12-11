@@ -816,6 +816,11 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .pdfhead{display:flex;justify-content:space-between;align-items:baseline;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
 .pdfhead b{font-family:var(--display);font-size:1.3rem}.pdfhead span{color:var(--muted);font-size:.85rem}
 .pdft{margin:0 0 18px}
+.ascwho{display:flex;flex-direction:column;gap:8px;margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.ascother{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;padding:14px 16px;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:12px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.ascother .note{margin:0}.aopick select{margin-left:6px}
+.aohint{text-align:center;margin:-4px 0 6px}
+.ascgift{border-color:var(--accent);display:flex;flex-direction:column;gap:10px;align-items:flex-start}.ascgift p{margin:0}
 .pwmore{color:var(--muted);font-size:.86rem;margin:8px 0 0;font-style:italic}
 .pwteasenote{margin:10px 0 0;padding:10px 14px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}.pwteasenote b{color:var(--accent)}
 svg.pwblur{filter:blur(6px)}
@@ -830,7 +835,7 @@ svg.pwblur{filter:blur(6px)}
 .prfree span{position:relative;padding-left:20px}
 .prfree span::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
 .prtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-bottom:34px}
-.prgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0 34px}
+.prgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0 34px}
 .prc{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px 22px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
 .prc p{margin:0;color:var(--muted);font-size:.92rem}
 .prc .pwprice{justify-content:flex-start;margin-top:auto}
@@ -1315,6 +1320,8 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
       <div class="ascform">
         <h3 data-tx="ascendant.3" class="ph3">შენი მონაცემები</h3>
         <p data-tx="ascendant.4" class="note" style="margin-bottom:14px">დაბადების თარიღი და ქალაქი სავალდებულოა. თუ დრო დაახლოებით იცი, აირჩიე „მიახლოებითი“.</p>
+        <div class="ascwho"><span class="flabel">ვისთვის ვადგენთ ასცენდენტს?</span><div class="prec" role="radiogroup" aria-label="ვისთვის ვადგენთ ასცენდენტს"><label class="pill"><input type="radio" name="ascwho" value="me" checked> ჩემთვის</label><label class="pill"><input type="radio" name="ascwho" value="other"> სხვისთვის (მაგ. პარტნიორისთვის)</label></div></div>
+        <div class="ascother" id="aoBox" hidden><div class="frow"><label class="flabel" for="aoName">მისი სახელი</label><div class="fctl"><input id="aoName" class="nmin" type="text" maxlength="24" autocomplete="off" placeholder="მაგ. გიორგი"></div></div><div id="aoPick"></div><p class="note">კითხვებს მასზე უპასუხე. თუ რამე არ იცი, მონიშნე „არ ვიცი“: შედეგი მაინც გამოჩნდება, უბრალოდ, შეიძლება ცოტა ნაკლებად ზუსტი იყოს. შედეგს წყვილის ანალიზში ერთი დაჭერით გამოიყენებ.</p></div>
         <div class="bslot"></div>
       </div>
     </div>
@@ -1518,6 +1525,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
       <div class="partner pa" id="pA"></div>
       <div class="savedpick" data-for="pB" hidden></div>
       <div class="partner pb" id="pB"></div>
+      <p class="note aohint" id="aoHint" hidden>არ იცი მისი დაბადების დრო? <a href="#ascendant" id="aoGo">დაუდგინე ასცენდენტი</a> და წყვილის ანალიზი უფრო ზუსტი გამოვა.</p>
       <div class="row" style="justify-content:center"><button type="button" class="primary big" id="sGo">შეამოწმე თავსებადობა</button></div>
       <p class="note" id="sNote" style="text-align:center"></p>
     </div>
@@ -1642,7 +1650,9 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     natal:{t:"სრული ნატალური რუკა",k:"single",p:14.90,inc:["natal"],d:"შენი რუკის ყველა ნაწილი: ხასიათი, სიყვარული, ფული, კარიერა და ცხოვრების გზა."},
     karmic:{t:"კარმული კავშირები",k:"pair",p:14.90,inc:["karmic"],d:"ყველა კარმული კავშირი შენსა და შენს ადამიანს შორის და რას ნიშნავს ისინი ერთად."},
     compat:{t:"წყვილის ანალიზი",k:"pair",p:22.90,inc:["compat","karmic"],gift:"karmic",d:"გაიგე, რამდენად ერგებით ერთმანეთს ემოციურად, როგორია თქვენი ქორწინების პერსპექტივა და რომელი წლებია ამისთვის ყველაზე ხელსაყრელი."},
-    love:{t:"სიყვარული და ოჯახი",k:"love",p:26.90,inc:["compat","karmic","marriage"],d:"წყვილის ანალიზი და დაოჯახება ერთად: როგორ ერგებით ერთმანეთს, რა გაკავშირებთ კარმულად და რომელ წლებშია ქორწინებისთვის საუკეთესო დრო."},
+    love:{t:"ჩვენ ორნი",sub:"ყველაფერი წყვილისთვის",k:"love",p:34.90,inc:["compat","karmic","marriage","asc"],li:["წყვილის ანალიზი","კარმული კავშირები","დაოჯახების პერსპექტივა ორივესთვის","პარტნიორის ასცენდენტის დადგენა"],d:"როგორ ერგებით ერთმანეთს, რა გაკავშირებთ კარმულად, როდისაა ქორწინების საუკეთესო დრო. თუ პარტნიორის დაბადების დრო არ იცი, მის ასცენდენტსაც დავადგენთ."},
+    self:{t:"შენი თავი",sub:"პიროვნული რუკა და პოტენციალი",k:"single",p:22.90,inc:["asc","career","trials"],li:["ასცენდენტის დადგენა","ზუსტი ნატალური რუკა ამ დროით","პროფესია და კარიერა","შესაძლებლობები და გამოწვევები"],d:"გაიგე შენი ასცენდენტი და დაბადების დრო, ნახე ზუსტი ნატალური რუკა და აღმოაჩინე, რომელ საქმეში ხარ ყველაზე ძლიერი და როდის გეხსნება ახალი შესაძლებლობები."},
+    plan:{t:"წინ რა მელის",sub:"მომავლის გეგმა",k:"single",p:24.90,inc:["year","trials","marriage"],li:["წლის პროგნოზი თვეების მიხედვით","შესაძლებლობები და გამოწვევები","დაოჯახებისა და პირადი ცხოვრების ხელსაყრელი წლები"],d:"დაგეგმე მომავალი: წლის პროგნოზი თვეების მიხედვით, მომდევნო წლების შესაძლებლობები და გამოწვევები და პირადი ცხოვრების ხელსაყრელი წლები."},
     pair_pack:{t:"წყვილის პაკეტი",k:"pair",p:22.90,inc:["karmic","compat"],d:"კარმული კავშირები და წყვილის ანალიზი ერთად, ერთ წყვილზე."},
     career:{t:"პროფესია და კარიერა",k:"single",p:6.90,inc:["career"],d:"გაიგე, რომელი სფეროები შეგეფერება, რა სტილით მუშაობ ყველაზე ეფექტურად და სად გაქვს ფინანსური წარმატების ყველაზე დიდი შანსი."},
     marriage:{t:"დაოჯახება",k:"single",p:9.90,inc:["marriage"],d:"გაიგე, რომელ წლებშია ქორწინებისა და სერიოზული ურთიერთობის ყველაზე ხელსაყრელი დრო და როგორი პარტნიორი გჭირდება."},
@@ -1650,7 +1660,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     year:{t:"წლის პროგნოზი",k:"single",p:14.90,inc:["year"],d:"დეტალური პროგნოზი თვეების მიხედვით: თვის ფოკუსი, ხელსაყრელი და დატვირთული პერიოდები, რეტროგრადული პლანეტები და დაბნელებები."},
     matrix:{t:"ბედის მატრიცა",k:"single",p:9.90,inc:["matrix"],d:"სრული ახსნა: ხასიათი, ტალანტები, ფული, სიყვარული, კარმული კუდი, დანიშნულება, ასაკობრივი რუკა, ენერგეტიკული ცენტრები და წყვილის მატრიცა."},
     numerology:{t:"ნუმეროლოგია",k:"single",p:7.90,inc:["numerology"],d:"ყველა რიცხვი შენი თარიღიდან და სახელიდან და რას ნიშნავს ისინი."},
-    full:{t:"სრული ციალი",sub:"სრული წვდომა ყველა ანალიზზე",k:"bundle",p:59.90,inc:["asc","karmic","compat","career","marriage","trials","year"],d:"ყველა ანალიზი ერთი ადამიანისთვის, მისი ერთი წყვილის ჩათვლით."}},
+    full:{t:"სრული ციალი",sub:"სრული წვდომა ყველა ანალიზზე",k:"bundle",p:59.90,inc:["asc","karmic","compat","career","marriage","trials","year"],xs:19.90,li:["ასცენდენტი და ზუსტი ნატალური რუკა","წყვილის ანალიზი და კარმული კავშირები","დაოჯახება","პროფესია და კარიერა","შესაძლებლობები და გამოწვევები","წლის პროგნოზი","სხვა ადამიანის ასცენდენტის დადგენა"],d:"ყველა ანალიზი შენთვის, ერთი წყვილის ანალიზი და ერთი სხვა ადამიანის (მაგ. პარტნიორის) ასცენდენტის დადგენა."}},
   F2P:{year:"year",matrix:"matrix",asc:"asc_natal",natal:"natal",karmic:"compat",compat:"compat",career:"career",marriage:"marriage",trials:"trials",numerology:"numerology"},
   FN:{year:"წლის პროგნოზი თვეების მიხედვით",matrix:"ბედის მატრიცის სრული ახსნა",asc:"ასცენდენტი და დაბადების სავარაუდო დრო",natal:"სრული ნატალური რუკა",karmic:"კარმული კავშირები",compat:"წყვილის ანალიზი",career:"პროფესია",marriage:"დაოჯახება",trials:"შესაძლებლობები და გამოწვევები",numerology:"ნუმეროლოგია"},
   PG:{year:"year",matrix:"matrix",asc:"ascendant",natal:"natal",karmic:"compat",compat:"compat",career:"career",marriage:"marriage",trials:"trials",numerology:"numerology"},
@@ -1678,9 +1688,8 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   GIFT:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 9h19v3.5h-19zM12 9v11.5M12 9c-1.6-3.4-5.6-4.2-5.6-1.6C6.4 9 12 9 12 9zm0 0c1.6-3.4 5.6-4.2 5.6-1.6C17.6 9 12 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
   giftHtml(id){const g=PW.P[id]&&PW.P[id].gift;if(!g)return"";return '<p class="pwgift">'+PW.GIFT+'<span>საჩუქრად: <b>'+PW.P[g].t+'</b> <span class="muted">(ღირებულება: '+PW.fmt(PW.P[g].p)+')</span></span></p>';},
   priceHtml(id){const p=PW.P[id].p,np=PW.price(id);return '<div class="pwprice">'+(PW.promo?'<s>'+PW.fmt(p)+'</s> ':'')+'<b>'+PW.fmt(np)+'</b>'+(PW.promo?'<span class="pwtag">−'+PW.promo.pct+'% · გახსნის ფასი</span>':'')+'</div>';},
-  upHtml(feat){const up=["compat","karmic","marriage"].includes(feat)?"love":"full",sum=PW.sumOf(up);
-    if(up==="love")return '<button type="button" class="linkbtn pwup" data-buy="love">'+(feat==="marriage"?'ან წყვილის ანალიზთან ერთად':'ან დაოჯახებასთან ერთად')+': <u>„სიყვარული და ოჯახი“</u> <b>'+PW.fmt(PW.price(up))+'</b> <s class="muted">'+PW.fmt(sum)+'</s></button>';
-    return '<button type="button" class="linkbtn pwup" data-buy="'+up+'">'+(up==="pair_pack"?'ან ორივე ერთად, წყვილის პაკეტით':'ან ყველაფერი ერთად: <u>„სრული ციალი“</u>')+' <b>'+PW.fmt(PW.price(up))+'</b> <s class="muted">'+PW.fmt(sum)+'</s></button>';},
+  upHtml(feat){const up={compat:"love",karmic:"love",marriage:"love",asc:"self",career:"self",trials:"plan",year:"plan"}[feat]||"full",sum=PW.sumOf(up)+(PW.P[up].xs||0);
+    return '<button type="button" class="linkbtn pwup" data-buy="'+up+'">'+(up==="full"?'ან ყველაფერი ერთად':'ან უფრო მომგებიანად, პაკეტით')+': <u>„'+TX("prod."+up+".t",PW.P[up].t)+'“</u> <b>'+PW.fmt(PW.price(up))+'</b> <s class="muted">'+PW.fmt(sum)+'</s></button>';},
   LOCK:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
   card(feat,keys,titles,peek,pid){if(PW.FL[feat])titles=PW.FL[feat];if(feat==="natal")return PW.regCard(titles,peek);pid=pid||PW.F2P[feat];const [t,sub]=PW.FT[feat];
     return '<div class="pwall" data-keys="'+keys.join(",")+'">'+(peek?'<div class="pwpeek" aria-hidden="true">'+peek+'</div>':'')+
@@ -1740,7 +1749,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     const peek='<h3>რას ნიშნავს შენი ასცენდენტი</h3><p>ასცენდენტი აჩვენებს, როგორ გხედავენ სხვები პირველივე შეხვედრისას, როგორ იწყებ ახალ საქმეს და რა ენერგიით ხვდები ცხოვრებას. შენი ნიშანი გარეგნობასა და ქცევაშიც ვლინდება და</p>';
     el.innerHTML='<div class="panel bornres ascteaser"><small class="muted">ასცენდენტის დადგენის შედეგი</small><div class="bornrow"><span class="ascq" aria-hidden="true">?</span><div><div class="ascok">შენი ასცენდენტი დადგენილია</div>'+
       (pct||conf?'<div class="ascmeta">'+(pct?'ყველაზე სავარაუდო ვარიანტის ალბათობა: <b>'+pct+'%</b>':'')+(pct&&conf?' · ':'')+(conf?'სანდოობა: <b>'+escH(conf)+'</b>':'')+'</div>':'')+
-      '<small class="muted">ნიშანი, მისი მნიშვნელობა და დაბადების სავარაუდო დრო სრულ შედეგშია.</small></div></div></div>'+th+
+      '<small class="muted">ნიშანი, მისი მნიშვნელობა და დაბადების სავარაუდო დრო სრულ შედეგშია.</small></div></div></div>'+th+(PW.owned.some(o=>o.product_id==="full")?'<div class="panel ascgift"><p>„სრული ციალი“ გაქვს, ამიტომ ერთი სხვა ადამიანის ასცენდენტის დადგენა საჩუქრად შედის.</p><button type="button" class="primary" data-claim="'+k[0]+'">გახსენი საჩუქრით</button><p class="note claimmsg" aria-live="polite"></p></div>':'')+
       PW.card("asc",k,null,peek,"asc_natal");},
   refresh(){const pg=document.querySelector(".page:not([hidden])"),id=pg&&pg.dataset.page;
     try{if(id==="natal")buildNatal(false);else if(id==="compat"&&$("sRes").innerHTML)runSyn();else if(id==="ascendant"&&$("qRes").innerHTML)runRect();else if(["career","trials","marriage","numerology","matrix","year"].includes(id))buildLife();showMyAsc();}catch(e){console.error(e);}},
@@ -1776,18 +1785,18 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   renderPricing(){const top=$("prTop"),grid=$("prGrid"),pro=$("prPromo");if(!top)return;
     const days=PW.promo?Math.max(1,Math.ceil((PW.promo.ends-Date.now())/864e5)):0;
     pro.innerHTML=PW.promo?'<div class="prpromo"><b>გახსნის ფასები: ყველაფერი −'+PW.promo.pct+'%</b><span>შეთავაზება '+days+' დღეში მთავრდება</span></div>':"";
-    const card=(id,cls,badge)=>{const P=PW.P[id],pg=PW.PG[P.inc[0]],sum=P.k==="bundle"||P.k==="love"?PW.sumOf(id):0;
+    const card=(id,cls,badge)=>{const P=PW.P[id],pg=PW.PG[P.inc[0]],sum=P.li?PW.sumOf(id)+(P.xs||0):0;
       return '<article class="prc '+(cls||"")+'">'+(badge?'<span class="prbadge">'+badge+'</span>':'')+(id==="full"?'<span class="prstar" aria-hidden="true">✦</span>':'')+'<h3 data-tx="prod.'+id+'.t">'+TX("prod."+id+".t",P.t)+'</h3>'+(P.sub?'<p class="prsub" data-tx="prod.'+id+'.s">'+TX("prod."+id+".s",P.sub)+'</p>':'')+'<p data-tx="prod.'+id+'.d">'+TX("prod."+id+".d",P.d)+'</p>'+
-        (P.gift?PW.giftHtml(id):P.inc.length>1?'<ul class="princ">'+P.inc.map(f=>'<li>'+PW.FN[f]+'</li>').join("")+'</ul>':'')+
+        (P.gift?PW.giftHtml(id):P.li?'<ul class="princ">'+P.li.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+
         (sum?'<p class="prsave">ცალ-ცალკე <s>'+PW.fmt(sum)+'</s> · დაზოგავ '+PW.fmt(sum-PW.price(id))+' ('+Math.round((1-PW.price(id)/sum)*100)+'%)</p>':'')+PW.priceHtml(id)+
         '<a class="btn primary" href="#'+pg+'">'+'ანალიზის დაწყება'+'</a></article>';};
-    top.innerHTML=card("compat","pop",TX("prod.badge.pop","ყველაზე პოპულარული"))+card("love","pop",TX("prod.badge.love","წყვილებისთვის"))+card("full","best",TX("prod.badge.best","პრემიუმი"))+card("year","pop",TX("prod.badge.year","ახალი წლის წინ"));
-    grid.innerHTML=["marriage","asc_natal","career","trials"].map(id=>card(id)).join("");}
+    top.innerHTML=card("self","pop",TX("prod.badge.self","პირადი რუკა"))+card("plan","pop",TX("prod.badge.plan","მომავლის გეგმა"))+card("love","pop",TX("prod.badge.love","ყველაზე პოპულარული"))+card("full","best",TX("prod.badge.best","მაქსიმალური სარგებელი"));
+    grid.innerHTML=["compat","asc_natal","year","marriage","trials","career"].map(id=>card(id)).join("");}
 };
 PW.buyOpen=function(id,keys){const P=PW.P[id];if(!P)return;if(P.k==="love"&&keys&&keys.length<2)keys=null;PW.ctx={id,keys};const el=$("buyBody");
   const u=window.ACCT_USER&&window.ACCT_USER();
   el.innerHTML='<h3 id="buyT">'+TX("prod."+id+".t",P.t)+'</h3><p class="note">'+TX("prod."+id+".d",P.d)+'</p>'+
-    (P.gift?PW.giftHtml(id):P.inc.length>1?'<ul class="princ">'+P.inc.map(f=>'<li>'+PW.FN[f]+'</li>').join("")+'</ul>':'')+PW.priceHtml(id)+
+    (P.gift?PW.giftHtml(id):P.li?'<ul class="princ">'+P.li.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+PW.priceHtml(id)+
     (!keys?'<p class="note">ანალიზი იმ მონაცემებზე გაიხსნება, რომლებსაც შესაბამის გვერდზე შეიყვან.</p><a class="btn primary" href="#'+PW.PG[P.inc[0]]+'" data-bclose>მონაცემების შეყვანა</a>':
      !u?'<p class="note">შენაძენი სამუდამოდ შეინახება შენს ანგარიშზე და მას ნებისმიერი მოწყობილობიდან გახსნი. გასაგრძელებლად გაიარე ავტორიზაცია.</p><button type="button" class="btn primary" data-bacct>შესვლა / რეგისტრაცია</button>':
      PW.mode!=="live"?'<button type="button" class="btn primary" disabled>გადახდა მალე ჩაირთვება</button><p class="note">ბარათით გადახდის ჩართვაზე ახლა ვმუშაობთ.</p>':
@@ -6351,7 +6360,7 @@ $("bCity").value=CITIES[0][0];
 const cityIn=$("bCity"),cityList=$("cityList");let act=-1,shown=[];
 /* remember the visitor's own birth data in this browser only */
 const ME_KEY="zw_me";
-function meSave(){try{window.__syncA&&window.__syncA(true);}catch(e){}try{const pr=document.querySelector('input[name="prec"]:checked');localStorage.setItem(ME_KEY,JSON.stringify({D:$("bDay").value,M:$("bMonth").value,Y:$("bYear").value,h:$("bHour").value,mi:$("bMin").value,p:pr?pr.value:"exact",r:$("bRange").value,cn:!manual&&city>=0?CITIES[city][0]:"",man:manual?[$("nLat").value,$("nLon").value]:null}));}catch(e){}try{window.__acctSelf&&window.__acctSelf();}catch(e){}}
+function meSave(){if(window.ASCO)return;try{window.__syncA&&window.__syncA(true);}catch(e){}try{const pr=document.querySelector('input[name="prec"]:checked');localStorage.setItem(ME_KEY,JSON.stringify({D:$("bDay").value,M:$("bMonth").value,Y:$("bYear").value,h:$("bHour").value,mi:$("bMin").value,p:pr?pr.value:"exact",r:$("bRange").value,cn:!manual&&city>=0?CITIES[city][0]:"",man:manual?[$("nLat").value,$("nLon").value]:null}));}catch(e){}try{window.__acctSelf&&window.__acctSelf();}catch(e){}}
 function meApply(m){try{if(!m)return;window.FORM_OK=true;
   $("bDay").value=m.D;$("bMonth").value=m.M;$("bYear").value=m.Y;$("bHour").value=m.h;$("bMin").value=m.mi;
   const r=document.querySelector('input[name="prec"][value="'+m.p+'"]');if(r)r.checked=true;if(m.r)$("bRange").value=m.r;
@@ -6752,7 +6761,10 @@ function updWin(){
   updCount();
   drawAscPreview();
 }
-function showMyAsc(){const box=$("myAsc");if(!box)return;let a=null;try{a=JSON.parse(localStorage.getItem("zw_asc")||"null");}catch(e){}
+function showMyAsc(){const box=$("myAsc");if(!box)return;
+  if(window.ASCO){const r=window.ASCO.res,f=readForm();if(!r||f.err||r.k!==PW.key(f)){box.innerHTML="";return}const own=PW.has("asc",[r.k]),nm=escH(aoName()||"სხვა ადამიანი");
+    box.innerHTML='<div class="myasc">'+(own?'<span class="glyph el-'+S[r.s].el+'">'+gl(S[r.s])+'</span>':'<span class="ascq" style="width:44px;height:44px;font-size:1.4rem" aria-hidden="true">?</span>')+'<div><small class="muted">ბოლო შედეგი · '+nm+'</small><br>'+
+      (own?'<b>ასცენდენტი '+S[r.s].ka+', დაახლოებით '+hm(r.m)+'</b></div><button type="button" data-aom="'+r.m+'">წყვილის ანალიზში გამოყენება</button></div>':'<b>ასცენდენტი დადგენილია</b></div><button type="button" data-buy="asc_natal" data-keys="'+r.k+'">შედეგის გახსნა</button></div>');return}let a=null;try{a=JSON.parse(localStorage.getItem("zw_asc")||"null");}catch(e){}
   const f=readForm();if(!a||f.err||a.k!==[f.Y,f.M,f.D,f.pl.lat.toFixed(3),f.pl.lo.toFixed(3)].join("|")){box.innerHTML="";return}
   const own=PW.has("asc",[PW.key(f)]);box.innerHTML='<div class="myasc">'+(own?'<span class="glyph el-'+S[a.s].el+'">'+gl(S[a.s])+'</span>':'<span class="ascq" style="width:44px;height:44px;font-size:1.4rem" aria-hidden="true">?</span>')+'<div><small class="muted">შენი ბოლო შედეგი ამ მონაცემებით</small><br>'+(own?'<b>ასცენდენტი '+S[a.s].ka+', დაახლოებით '+hm(a.m)+'</b> <span class="muted num">('+hm(a.from)+'–'+hm(a.to)+')</span></div><button type="button" data-m="'+a.m+'" data-r="'+Math.max(15,Math.round((a.to-a.from)/2))+'">ნატალურ რუკაში გამოყენება</button></div>':'<b>შენი ასცენდენტი დადგენილია</b></div><button type="button" data-buy="asc_natal" data-keys="'+PW.key(f)+'">შედეგის გახსნა</button></div>');}
 $("myAsc")&&$("myAsc").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;const m=+b.dataset.m,r=+b.dataset.r;
@@ -6880,8 +6892,8 @@ function runRect(){
     return {r,s:r.s,best,from:good[0].m,to:good[good.length-1].m+3};}).sort((a,b)=>b.best.tot-a.best.tot);
   const gap=runs.length>1?runs[0].best.tot-runs[1].best.tot:1;
   drawAscPreview(runs[0].best);buildVQ(runs);tbSetup(runs);
-  try{localStorage.setItem("zw_asc",JSON.stringify({k:[f.Y,f.M,f.D,f.pl.lat.toFixed(3),f.pl.lo.toFixed(3)].join("|"),s:runs[0].s,m:runs[0].best.m,from:runs[0].from,to:runs[0].to,at:Date.now()}));}catch(e){}
-  try{window.__acctAsc&&window.__acctAsc();}catch(e){}
+  if(window.ASCO)aoAfter(f,runs[0]);else try{localStorage.setItem("zw_asc",JSON.stringify({k:[f.Y,f.M,f.D,f.pl.lat.toFixed(3),f.pl.lo.toFixed(3)].join("|"),s:runs[0].s,m:runs[0].best.m,from:runs[0].from,to:runs[0].to,at:Date.now()}));}catch(e){}
+  if(!window.ASCO)try{window.__acctAsc&&window.__acctAsc();}catch(e){}
   showMyAsc();try{window.__syncA&&window.__syncA(false);}catch(e){}
   const conf=gap>.2?["მაღალი","good"]:gap>.08?["საშუალო","mid"]:["დაბალი","hard"];
   const sum=runs.slice(0,4).reduce((a,c)=>a+c.best.tot,0)||1;
@@ -6913,6 +6925,96 @@ function runRect(){
    '<h3 style="margin-top:6px">შეადარე ვარიანტები და აირჩიე, რომელი უფრო გგავს</h3><div class="cmp">'+runs.slice(0,3).map((c,k)=>'<div class="cmpc'+(k===0?' best':'')+'"><div class="b3h"><span class="glyph el-'+S[c.s].el+'">'+gl(S[c.s])+'</span><div><small>'+(k===0?"ყველაზე სავარაუდო":"მე-⁠"+(k+1)+" ვარიანტი")+' · '+Math.round(c.best.tot/sum*100)+'%</small><b>ასცენდენტი '+S[c.s].ka+'</b><small class="num">'+hm(c.from)+'–'+hm(c.to)+' · საუკეთესო '+hm(c.best.m)+'</small></div></div><p>'+RT.ASC[c.s]+'</p><p class="note">'+comp(c.best)+'</p><button type="button" data-m="'+c.best.m+'" data-r="'+Math.max(15,Math.round((c.to-c.from)/2))+'">ეს უფრო მგავს: გამოყენება</button></div>').join("")+'</div>'+
    (E&&E.bad?'<p class="note">'+E.bad+' მოვლენა, რომლის თარიღიც დაბადებამდეა მითითებული, გამოტოვდა.</p>':'')+(E&&E.valid.length&&E.valid.length<3?'<p class="note">2 მოვლენით შედეგი ჯერ საიმედო არ არის. დაამატე კიდევ რამდენიმე (სასურველია ზუსტი დღის მითითებით).</p>':'');PW.asc($("qRes"),f);
 }
+/* ---------- ascendant for another person (partner, friend) ---------- */
+window.ASCO=null;let AO_SELF=null;
+const O3=[
+ ["შენი მონაცემები","მისი მონაცემები"],["შენი დაბადების დღეს ამ ადგილას","მისი დაბადების დღეს ამ ადგილას"],
+ ["კითხვები შენს გარეგნობასა და დაბადებაზე.","კითხვები მის გარეგნობასა და დაბადებაზე."],["რომლებიც შენი სავარაუდო დროის","რომლებიც მისი სავარაუდო დროის"],
+ ["პლანეტა, რომელიც შენი დაბადებისას","პლანეტა, რომელიც მისი დაბადებისას"],["მონიშნე ის აღწერა, რომელიც ყველაზე მეტად გგავს.","მონიშნე ის აღწერა, რომელიც ყველაზე მეტად ჰგავს."],
+ ["ჩაწერე შენი ცხოვრების","ჩაწერე მისი ცხოვრების"],["ერგება შენს ცხოვრებას","ერგება მის ცხოვრებას"],
+ ["აჩვენე ჩემი ასცენდენტი","აჩვენე მისი ასცენდენტი"],["ვიცი ჩემი ზუსტი დრო","ვიცი მისი ზუსტი დრო"],["შენი დაბადების ზუსტი დრო (","მისი დაბადების ზუსტი დრო ("],
+ ["რამდენად მაღალი ხარ?","რამდენად მაღალია?"],["შეადარე შენი სქესის","შეადარე მისი სქესის"],["როგორი აღნაგობა გაქვს?","როგორი აღნაგობა აქვს?"],
+ ["სარკეში წინიდან ჩაიხედე.","შეხედე მას ან მის ფოტოს წინიდან."],["როგორი ფორმის სახე გაქვს?","როგორი ფორმის სახე აქვს?"],
+ ["გამოიყენე ფოტო, სადაც წინიდან ხარ გადაღებული.","გამოიყენე ფოტო, სადაც წინიდანაა გადაღებული."],["როგორი შუბლი გაქვს?","როგორი შუბლი აქვს?"],
+ ["როგორი ცხვირი გაქვს პროფილში","როგორი ცხვირი აქვს პროფილში"],["როგორი კისერი გაქვს?","როგორი კისერი აქვს?"],["როგორი თვალები გაქვს?","როგორი თვალები აქვს?"],
+ ["როგორი წარბები გაქვს ბუნებრივად?","როგორი წარბები აქვს ბუნებრივად?"],["ღიმილისას ლოყებზე ფოსოები გიჩნდება?","ღიმილისას ლოყებზე ფოსოები უჩნდება?"],
+ ["როგორი თმა გაქვს ბუნებრივად?","როგორი თმა აქვს ბუნებრივად?"],["როგორი თითები გაქვს?","როგორი თითები აქვს?"],["როგორ დადიხარ?","როგორ დადის?"],
+ ["თუ დარწმუნებული არ ხარ, ჰკითხე ახლობელს ან გადაიღე ვიდეო, რომ შენი სიარული ნახო.","თუ დარწმუნებული არ ხარ, დააკვირდი, როგორ დადის, ან ნახე ვიდეო, სადაც მოძრაობს."],
+ ["როგორ დაიბადე?","როგორ დაიბადა?"],["ჰკითხე დედას ან ოჯახის წევრს.","ჰკითხე მას ან მისი ოჯახის წევრს."],
+ ["ბავშვობაში ყველაზე ხშირად რა გაწუხებდა?","ბავშვობაში ყველაზე ხშირად რა აწუხებდა?"],["თითქმის არ ვავადმყოფობდი","თითქმის არ ავადმყოფობდა"],
+ ["როგორ ლაპარაკობ?","როგორ ლაპარაკობს?"],["დაფიქრდი, როგორ აღწერენ შენს ხმასა და საუბრის მანერას სხვები.","დაფიქრდი, როგორია მისი ხმა და საუბრის მანერა."],
+ ["რომელი აღწერა შეგეფერება ყველაზე მეტად?","რომელი აღწერა შეეფერება ყველაზე მეტად?"],["აირჩიე ის, რომელიც ყველაზე მეტად გგავს.","აირჩიე ის, რომელიც ყველაზე მეტად ჰგავს."],
+ ["ენერგიული ხარ და სწრაფად რეაგირებ; საქმეს ხშირად შენ იწყებ. სწრაფად მოძრაობ და ერთ ადგილას დიდხანს ვერ ჩერდები","ენერგიულია და სწრაფად რეაგირებს; საქმეს ხშირად ის იწყებს. სწრაფად მოძრაობს და ერთ ადგილას დიდხანს ვერ ჩერდება"],
+ ["მშვიდი და აუჩქარებელი ხარ, მკვრივი აღნაგობა გაქვს. ჩვევებსა და აზრს იშვიათად იცვლი, დაწყებულ საქმეს კი ყოველთვის ბოლომდე მიიყვან","მშვიდი და აუჩქარებელია, მკვრივი აღნაგობა აქვს. ჩვევებსა და აზრს იშვიათად იცვლის, დაწყებულ საქმეს კი ყოველთვის ბოლომდე მიიყვანს"],
+ ["გამხდარი და მოძრავი ხარ, ერთ ადგილას დიდხანს ვერ ჩერდები. ახალ ადამიანებსა და სიტუაციებს ადვილად ერგები","გამხდარი და მოძრავია, ერთ ადგილას დიდხანს ვერ ჩერდება. ახალ ადამიანებსა და სიტუაციებს ადვილად ერგება"],
+ ["-მდე დაიბადე.","-მდე დაიბადა."],["მონიშნე ყველა, რაც შენზეა:","მონიშნე ყველა, რაც მასზეა:"],["არცერთი არ შემეფერება","არცერთი არ შეეფერება"],
+ ["თავი მაღლა გიჭირავს","თავი მაღლა უჭირავს"],["ჯგუფში ხშირად შენ გთხოვენ გადაწყვეტილების მიღებას","ჯგუფში ხშირად მას თხოვენ გადაწყვეტილების მიღებას"],
+ ["წონა ადვილად გემატება და გაკლდება","წონა ადვილად ემატება და აკლდება"],["ემოცია მაშინვე სახეზე გეტყობა: ადვილად იცინი და ადვილად ტირი","ემოცია მაშინვე სახეზე ეტყობა: ადვილად იცინის და ადვილად ტირის"],
+ ["საუბრისას ხელებით აქტიურად ჟესტიკულირებ","საუბრისას ხელებით აქტიურად ჟესტიკულირებს"],["სწრაფად ლაპარაკობ და ხშირად გთხოვენ, უფრო ნელა ისაუბრო ან გაიმეორო","სწრაფად ლაპარაკობს და ხშირად სთხოვენ, უფრო ნელა ისაუბროს ან გაიმეოროს"],
+ ["ასაკზე ახალგაზრდულად გამოიყურები","ასაკზე ახალგაზრდულად გამოიყურება"],["ხშირად გეუბნებიან, რომ სასიამოვნო გარეგნობა გაქვს","ხშირად ეუბნებიან, რომ სასიამოვნო გარეგნობა აქვს"],
+ ["ჩაცმულობასა და მოვლილობას დიდ ყურადღებას აქცევ","ჩაცმულობასა და მოვლილობას დიდ ყურადღებას აქცევს"],["სახე ადვილად გიწითლდება","სახე ადვილად უწითლდება"],
+ ["მოძრაობ სწრაფად და მკვეთრად, ხშირად ეჯახები საგნებს","მოძრაობს სწრაფად და მკვეთრად, ხშირად ეჯახება საგნებს"],["ასაკთან ერთად წონა ადვილად გემატება","ასაკთან ერთად წონა ადვილად ემატება"],
+ ["ბავშვობის ფოტოებზე იშვიათად იღიმი","ბავშვობის ფოტოებზე იშვიათად იღიმის"],["ბავშვობაში შენს ასაკზე უფროსად გამოიყურებოდი","ბავშვობაში თავის ასაკზე უფროსად გამოიყურებოდა"],
+ ["გარეგნობაში რაღაც უჩვეულო გაქვს","გარეგნობაში რაღაც უჩვეულო აქვს"],["ხშირად და მკვეთრად იცვლი სტილს","ხშირად და მკვეთრად იცვლის სტილს"],
+ ["ხშირად გეუბნებიან, რომ „სხვანაირი“ ხარ","ხშირად ეუბნებიან, რომ „სხვანაირია“"],["ფოტოებზე ყოველ ჯერზე სხვანაირად გამოიყურები","ფოტოებზე ყოველ ჯერზე სხვანაირად გამოიყურება"],
+ ["ხშირად გეკითხებიან: „სად ხარ ფიქრებში?“","ხშირად ეკითხებიან: „სად ხარ ფიქრებში?“"],["მგრძნობიარე ხარ სუნების","მგრძნობიარეა სუნების"],
+ ["ამბობენ, რომ შენს მზერას ძნელად უძლებენ","ამბობენ, რომ მის მზერას ძნელად უძლებენ"],["უცნობები ან გერიდებიან, ან ძალიან იზიდავ","უცნობებს ან ერიდებიან, ან ძალიან იზიდავს"],
+ ["ცხოვრებაში რამდენჯერმე მკვეთრად შეგეცვალა გარეგნობა","ცხოვრებაში რამდენჯერმე მკვეთრად შეეცვალა გარეგნობა"],
+ ["შეადარე ვარიანტები და აირჩიე, რომელი უფრო გგავს","შეადარე ვარიანტები და აირჩიე, რომელი უფრო ჰგავს"],["ეს უფრო მგავს: გამოყენება","ეს უფრო ჰგავს: წყვილის ანალიზში"],
+ ["ამ დროით ნატალური რუკა","წყვილის ანალიზში გამოყენება"],["შენი სავარაუდო დაბადების დრო","მისი სავარაუდო დაბადების დრო"],
+ ["შენი ასცენდენტი დადგენილია","მისი ასცენდენტი დადგენილია"],["რას ნიშნავს შენი ასცენდენტი","რას ნიშნავს მისი ასცენდენტი"],["გაიგე შენი ასცენდენტი","გაიგე მისი ასცენდენტი"],
+ ["ჰორიზონტზე შენი დაბადების წამს","ჰორიზონტზე მისი დაბადების წამს"],["გახსენი შედეგი: შენი ასცენდენტი","გახსენი შედეგი: მისი ასცენდენტი"],
+ ["შენი ასცენდენტის ნიშანი","მისი ასცენდენტის ნიშანი"],["გაიგე ჩემი ასცენდენტი","გაიგე მისი ასცენდენტი"],["მონიშნული შენი სავარაუდო ასცენდენტები","მონიშნული მისი სავარაუდო ასცენდენტები"],
+ ["დაზუსტება: შენი წარსული","დაზუსტება: მისი წარსული"]].sort((a,b)=>b[0].length-a[0].length);
+const AO_ORIG=new Map();let aoObs=null;
+function o3fix(){const root=$("ascendant");if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while((n=w.nextNode())){const t0=n.nodeValue;if(!t0||t0.length<3)continue;let t=t0;for(const [a,b] of O3)if(t.indexOf(a)>=0)t=t.split(a).join(b);if(t!==t0){if(!AO_ORIG.has(n))AO_ORIG.set(n,t0);n.nodeValue=t;}}}
+function o3on(on){if(aoObs){aoObs.disconnect();aoObs=null;}const root=$("ascendant"),opt={childList:true,subtree:true,characterData:true};
+  if(on){o3fix();aoObs=new MutationObserver(()=>{aoObs.disconnect();o3fix();aoObs.observe(root,opt);});aoObs.observe(root,opt);}
+  else{AO_ORIG.forEach((t,n)=>{if(n.isConnected)n.nodeValue=t;});AO_ORIG.clear();}}
+function aoSnap(){const pr=document.querySelector('input[name="prec"]:checked');return {D:$("bDay").value,M:$("bMonth").value,Y:$("bYear").value,h:$("bHour").value,mi:$("bMin").value,p:pr?pr.value:"exact",r:$("bRange").value,cn:!manual&&city>=0?CITIES[city][0]:"",man:manual?[$("nLat").value,$("nLon").value]:null};}
+const aoFromPerson=d=>({D:d.D,M:d.M,Y:d.Y,h:d.H==null?12:d.H,mi:d.Mi==null?0:d.Mi,p:d.unknown?"unknown":"approx",r:"60",cn:d.cn||"",man:d.man||null});
+function aoName(){return (($("aoName")&&$("aoName").value)||"").trim();}
+function aoPerson(f,m){const man=f.pl.name&&f.pl.name.indexOf("°")>0;return {D:f.D,M:f.M,Y:f.Y,H:Math.floor(m/60),Mi:m%60,unknown:false,cn:man?"":f.pl.name,man:man?[f.pl.lat,f.pl.lo]:null};}
+function aoPick(){const box=$("aoPick");if(!box)return;if(!ACCT.user||!ACCT.people||!ACCT.people.length){box.innerHTML="";return}
+  box.innerHTML='<label class="aopick">შენახულებიდან: <select><option value="">აირჩიე ადამიანი…</option>'+ACCT.people.map(p=>'<option value="'+p.id+'"></option>').join("")+'</select></label>';
+  const sel=box.querySelector("select");[...sel.options].slice(1).forEach((o,i)=>{o.textContent=ACCT.people[i].name;});
+  sel.addEventListener("change",()=>{const p=ACCT.people.find(x=>x.id===sel.value);if(!p||!window.ASCO)return;window.ASCO.id=p.id;window.ASCO.res=null;
+    meApply(aoFromPerson(p.data||{}));$("aoName").value=p.name;$("qReset").click();try{updPrec();updTz();updWin();}catch(e){}});}
+function aoSet(on,pre,name){const was=!!window.ASCO;
+  if(on&&!was){AO_SELF=meGet();window.ASCO={};}
+  if(!on&&!was)return;
+  $("aoBox").hidden=!on;const r=document.querySelector('input[name="ascwho"][value="'+(on?"other":"me")+'"]');if(r)r.checked=true;$("ascendant").classList.toggle("aother",on);
+  if(on){if(pre||!was){meApply(pre||{D:"1",M:"1",Y:"1995",h:"12",mi:"0",p:"unknown",r:"60",cn:CITIES[0][0]});$("aoName").value=name||"";window.ASCO.res=null;window.ASCO.id=null;}}
+  else{window.ASCO=null;if(AO_SELF)meApply(AO_SELF);try{sessionStorage.removeItem("zw_ao_last");}catch(e){}}
+  o3on(on);$("qReset").click();try{updPrec();updTz();updWin();}catch(e){}aoPick();showMyAsc();}
+async function aoSave(f,r){if(!ACCT.user||!ACCT.sb||!window.ASCO)return;const nm=aoName()||"პარტნიორი",data=aoPerson(f,r.m),asc={k:r.k,s:r.s,m:r.m,from:r.from,to:r.to,at:Date.now()};
+  const ex=ACCT.people.find(x=>x.id===window.ASCO.id)||ACCT.people.find(x=>x.name===nm);
+  const q=ex?ACCT.sb.from("people").update({name:nm,data,asc_result:asc,updated_at:new Date().toISOString()}).eq("id",ex.id).select().single():ACCT.sb.from("people").insert({name:nm,data,asc_result:asc}).select().single();
+  const {data:row,error}=await q;if(error)return;if(ex)Object.assign(ex,row);else ACCT.people.push(row);if(window.ASCO)window.ASCO.id=row.id;try{renderPick();aoPick();}catch(e){}}
+function aoAfter(f,b0){if(!window.ASCO)return;const res={k:PW.key(f),s:b0.s,m:b0.best.m,from:b0.from,to:b0.to};window.ASCO.res=res;
+  try{sessionStorage.setItem("zw_ao_last",JSON.stringify({me:aoSnap(),name:aoName(),res,id:window.ASCO.id||null}));}catch(e){}
+  if(PW.has("asc",[res.k]))aoSave(f,res);}
+function aoUse(m){const f=readForm();if(f.err||!window.ASCO)return;const res=Object.assign({},window.ASCO.res||{},{m,k:PW.key(f)});
+  FB.set(personToSet(aoPerson(f,m)));FB.setName(aoName());if(PW.has("asc",[res.k])&&res.s!=null)aoSave(f,res);location.hash="#compat";}
+document.addEventListener("change",e=>{if(e.target.name==="ascwho")aoSet(e.target.value==="other");});
+$("aoName").addEventListener("input",()=>{try{const l=JSON.parse(sessionStorage.getItem("zw_ao_last")||"null");if(l){l.name=aoName();sessionStorage.setItem("zw_ao_last",JSON.stringify(l));}}catch(e){}});
+$("qRes").addEventListener("click",e=>{if(!window.ASCO)return;const b=e.target.closest("button[data-m]");if(!b)return;e.stopImmediatePropagation();e.preventDefault();aoUse(+b.dataset.m);},true);
+$("myAsc").addEventListener("click",e=>{const b=e.target.closest("button[data-aom]");if(b){e.stopImmediatePropagation();aoUse(+b.dataset.aom);}},true);
+$("aoGo")&&$("aoGo").addEventListener("click",e=>{e.preventDefault();const d=personFromForm(FB);
+  try{sessionStorage.setItem("zw_ao_go",JSON.stringify({me:d?aoFromPerson(d):null,name:FB.name()}));}catch(_){}location.hash="#ascendant";});
+document.addEventListener("change",e=>{if(e.target.id==="sbU")$("aoHint").hidden=!e.target.checked;});
+function aoRoute(){if(location.hash!=="#ascendant"){if(window.ASCO)aoSet(false);return}
+  let g=null;try{g=JSON.parse(sessionStorage.getItem("zw_ao_go")||"null");sessionStorage.removeItem("zw_ao_go");}catch(e){}
+  if(g){if(window.ASCO)aoSet(false);aoSet(true,g.me||undefined,g.name||"");}}
+window.addEventListener("hashchange",aoRoute);
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-claim]");if(!b||!ACCT.sb)return;const msg=b.parentElement.querySelector(".claimmsg");b.disabled=true;msg.textContent="";
+  const {data,error}=await ACCT.sb.rpc("claim_asc_credit",{ck:b.dataset.claim});
+  if(!error&&data==="ok"){msg.textContent="გაიხსნა!";await PW.loadOwned();return}
+  b.disabled=false;msg.textContent=data==="used"?"საჩუქარი უკვე გამოყენებულია სხვა ადამიანზე.":"ვერ მოხერხდა. სცადე თავიდან.";});
+setTimeout(()=>{try{if($("sbU"))$("aoHint").hidden=!$("sbU").checked;
+  if(location.hash==="#ascendant"){let l=null;try{l=JSON.parse(sessionStorage.getItem("zw_ao_last")||"null");}catch(e){}
+    if(l&&l.me){aoSet(true,l.me,l.name);window.ASCO.res=l.res;window.ASCO.id=l.id;try{sessionStorage.setItem("zw_ao_last",JSON.stringify(l));}catch(e){}showMyAsc();}else aoRoute();}}catch(e){console.error(e);}},0);
 $("qGo").addEventListener("click",runRect);
 $("qRes").addEventListener("change",e=>{const t=e.target;if(t.name==="tbSide"||t.name==="tbLook"){TB[t.name==="tbSide"?"side":"look"]=t.value;
     const top=$("tbBox").getBoundingClientRect().top;runRect();const nb=$("tbBox");if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-top);return;}

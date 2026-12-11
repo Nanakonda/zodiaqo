@@ -6866,6 +6866,26 @@ $("qWin").addEventListener("change",()=>{$("custRow").hidden=$("qWin").value!=="
 ["cFrom","cTo"].forEach(id=>$(id).addEventListener("change",updWin));
 document.querySelectorAll('input[name="lt"]').forEach(r=>r.addEventListener("change",updWin));
 $("tMode").addEventListener("change",()=>{$("tRow").hidden=!$("tMode").checked;});
+var ASCQ={K:"zw_ascq",r:null,t:0,lock:0};
+function ascqGet(){const ev=[...$("evList").children].map(r=>{const k=r.dataset.k;return ["evT","evY","evM","evD"].map(p=>$(p+k).value)}).filter(a=>a.some(Boolean));
+  const ck=s=>[...document.querySelectorAll(s+' input:checked')].map(i=>[i.name,i.value]),lt=document.querySelector('input[name="lt"]:checked');
+  let r=ck("#rList");if(ASCQ.r)Object.entries(ASCQ.r).forEach(([n,vs])=>{if(!r.some(x=>x[0]===n))vs.forEach(v=>r.push([n,v]));});
+  return {lt:lt?lt.value:"any",w:$("qWin").value,cf:$("cFrom").value,ct:$("cTo").value,q:ck("#qList"),r,ev,at:Date.now()};}
+function ascqSave(){if(window.ASCO||ASCQ.lock)return;clearTimeout(ASCQ.t);ASCQ.t=setTimeout(()=>{if(window.ASCO)return;try{localStorage.setItem(ASCQ.K,JSON.stringify(ascqGet()));}catch(e){}},300);}
+function ascqLoad(){let d=null;try{d=JSON.parse(localStorage.getItem(ASCQ.K)||"null");}catch(e){}if(!d)return;ASCQ.lock=1;
+  try{if(d.lt){const r=document.querySelector('input[name="lt"][value="'+d.lt+'"]');if(r)r.checked=true;}
+    if(d.w){$("qWin").value=d.w;$("custRow").hidden=d.w!=="custom";}if(d.cf!=null&&d.cf!=="")$("cFrom").value=d.cf;if(d.ct!=null&&d.ct!=="")$("cTo").value=d.ct;
+    $("qList").querySelectorAll("input").forEach(i=>i.checked=false);
+    (d.q||[]).forEach(([n,v])=>{const i=document.querySelector('#qList input[name="'+n+'"][value="'+v+'"]');if(i)i.checked=true;});
+    if(d.ev&&d.ev.length){$("evList").innerHTML="";d.ev.forEach(a=>{addEvent();const k=evN-1;["evT","evY","evM","evD"].forEach((p,j)=>{$(p+k).value=a[j]||"";});});while($("evList").children.length<3)addEvent();}
+    ASCQ.r=null;if(d.r&&d.r.length){ASCQ.r={};d.r.forEach(([n,v])=>(ASCQ.r[n]=ASCQ.r[n]||[]).push(v));}
+    document.querySelectorAll("#rList input").forEach(i=>{i.checked=!!(ASCQ.r&&ASCQ.r[i.name]&&ASCQ.r[i.name].includes(i.value));});
+  }catch(e){}ASCQ.lock=0;try{updCount();}catch(e){}try{updWin();}catch(e){}}
+$("rect").addEventListener("change",ascqSave);
+$("evList").addEventListener("click",e=>{if(e.target.closest(".evdel"))ascqSave();});
+$("qReset").addEventListener("click",e=>{if(!e.isTrusted)return;ASCQ.r=null;try{localStorage.removeItem(ASCQ.K);}catch(x){}});
+setTimeout(()=>{if(!window.ASCO)ascqLoad();},0);
+
 ["bDay","bMonth","bYear"].forEach(id=>$(id).addEventListener("change",()=>updWin()));
 cityList.addEventListener("mousedown",()=>setTimeout(updWin,0));
 let RW=null;const VQ={list:[]};
@@ -6908,7 +6928,7 @@ function updWin(){
   QS.forEach((x,i)=>{const fs=$("qList").children[i];const sets=x.o.map(o=>o[1].filter(s=>RW.signs.includes(s)).sort().join(","));
     const useful=RW.signs.length>1&&new Set(sets).size>1;fs.hidden=!useful;});
   /* rising planet questions */
-  const prev={};document.querySelectorAll('#rList input:checked').forEach(i=>(prev[i.name]=prev[i.name]||[]).push(i.value));
+  const prev={};document.querySelectorAll('#rList input:checked').forEach(i=>(prev[i.name]=prev[i.name]||[]).push(i.value));if(ASCQ.r)Object.entries(ASCQ.r).forEach(([n,vs])=>{if(!prev[n])prev[n]=vs.slice();});
   const cand=RB.filter(bd=>Math.max(...pts.map(p=>p.rise[bd.k]))>.3);
   $("rList").innerHTML=cand.length?cand.map(bd=>{const nm="r_"+bd.k,ru=pts.filter(p=>p.rise[bd.k]>.3),pv=prev[nm]||[],ck=v=>pv.includes(v)?" checked":"";
     return '<fieldset class="q rq"><legend><span class="glyph">'+bd.g+VS+'</span> '+bd.ka+' ასცენდენტთან</legend><p class="qh">ეს იმ შემთხვევაშია, თუ '+hm(ru[0].m)+'-დან '+hm(ru[ru.length-1].m+3)+'-მდე დაიბადე. ასეთ ადამიანებს ხშირად ახასიათებთ:</p><p class="rqq">მონიშნე ყველა, რაც შენზეა:</p>'+
@@ -7144,7 +7164,7 @@ function aoSet(on,pre,name){const was=!!window.ASCO;
   if(on){if(pre||!was){meApply(pre||{D:"1",M:"1",Y:"1995",h:"12",mi:"0",p:"unknown",r:"60",cn:CITIES[0][0]});$("aoName").value=name||"";window.ASCO.res=null;window.ASCO.id=null;}}
   else{window.ASCO=null;if(AO_SELF)meApply(AO_SELF);try{sessionStorage.removeItem("zw_ao_last");}catch(e){}}
   $("aoSaveBtn").hidden=!(on&&ACCT.user);$("aoSaveMsg").textContent="";if(on)aoPersist();
-  o3on(on);$("qReset").click();try{updPrec();updTz();updWin();}catch(e){}aoPick();showMyAsc();}
+  o3on(on);$("qReset").click();if(!on)try{ascqLoad();}catch(e){}try{updPrec();updTz();updWin();}catch(e){}aoPick();showMyAsc();}
 async function aoSave(f,r){if(!ACCT.user||!ACCT.sb||!window.ASCO)return;const nm=aoName()||"პარტნიორი",data=aoPerson(f,r.m),asc={k:r.k,s:r.s,m:r.m,from:r.from,to:r.to,at:Date.now()};
   const ex=ACCT.people.find(x=>x.id===window.ASCO.id)||ACCT.people.find(x=>x.name===nm);
   const q=ex?ACCT.sb.from("people").update({name:nm,data,asc_result:asc,updated_at:new Date().toISOString()}).eq("id",ex.id).select().single():ACCT.sb.from("people").insert({name:nm,data,asc_result:asc}).select().single();

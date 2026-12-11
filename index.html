@@ -1750,13 +1750,13 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       while(par&&par!==w){let first=node;
         if(isRow(par)){const nb=bx(node);for(const c of par.children){const cb=bx(c);if(cb.t<nb.b-1&&cb.b>nb.t+1){first=c;break;}}}
         if(!first.previousElementSibling){node=par;if(par===stop)return par;par=par.parentElement;continue;}
-        const cl=par.cloneNode(false);cl.removeAttribute("id");if(getComputedStyle(par).display.indexOf("grid")>=0)cl.style.gridTemplateColumns=getComputedStyle(par).gridTemplateColumns;let x=first;while(x){const nx=x.nextSibling;cl.appendChild(x);x=nx;}par.after(cl);
+        const cl=par.cloneNode(false);cl.removeAttribute("id");if(getComputedStyle(par).display.indexOf("grid")>=0)cl.style.gridTemplateColumns=getComputedStyle(par).gridTemplateColumns;let x=first;while(x){const nx=x.nextSibling;cl.appendChild(x);x=nx;}if(par.tagName==="TABLE"&&par.tHead&&!cl.tHead)cl.prepend(par.tHead.cloneNode(true));par.after(cl);
         if(par===stop){par.style.marginBottom="0";return cl}node=cl;par=cl.parentElement;}
       return node;};
     const push=(el,target)=>{for(let k=0;k<3;k++){const d=Math.ceil(target-bx(el).t);if(Math.abs(d)<1)break;el.style.marginTop=((parseFloat(getComputedStyle(el).marginTop)||0)+d)+"px";}};
     const done=new WeakSet();
     const fix=n=>{for(const c of [...n.children]){const cs=getComputedStyle(c);if(cs.display==="none"||cs.display==="inline"||cs.position==="absolute")continue;
-        const r=bx(c);if(!r.h)continue;const pg=Math.floor(r.t/PH),end=(pg+1)*PH,hd=/^H[2-5]$/.test(c.tagName);
+        const r=bx(c);if(!r.h)continue;const pg=Math.floor(r.t/PH),end=(pg+1)*PH,hd=/^(H[2-5]|THEAD)$/.test(c.tagName);
         const bad=hd?(r.t<end&&r.b+90>end-M):(r.t<end&&r.b>end-M&&r.t>pg*PH+M-2);if(!bad)continue;
         if(r.h>PH*.45&&c.children.length){const p=c.parentElement;if(p&&p!==w&&!p.dataset.stk&&p.children.length>1&&isRow(p)){p.dataset.stk="1";if(getComputedStyle(p).display.indexOf("grid")>=0)p.style.gridTemplateColumns="minmax(0,1fr)";else{p.style.flexDirection="column";p.style.alignItems="stretch";}return true}if(fix(c))return true;}if(done.has(c)||r.h>PH*.85)continue;
         done.add(c);const piece=split(c);if(!piece||piece===w)continue;push(piece,end+M);return true;}

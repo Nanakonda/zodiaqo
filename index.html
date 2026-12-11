@@ -825,6 +825,8 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .chb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
 .chb i{display:block;width:100%;max-width:28px;border-radius:5px 5px 2px 2px;background:color-mix(in srgb,var(--water) 65%,transparent)}
 .chb.hot i{background:var(--accent)}
+.schild .lh4{margin-top:14px}
+@media (max-width:480px){.chbars{gap:3px}.chb small{font-size:.58rem}}
 .chb small{font-size:.66rem;color:var(--muted)}
 .chlock{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-style:dashed;border-color:color-mix(in srgb,var(--accent) 50%,transparent)}.chlock p{margin:0}
 .pwmore{color:var(--muted);font-size:.86rem;margin:8px 0 0;font-style:italic}
@@ -7218,12 +7220,12 @@ function marriageChance(A,B,asp){
 
 /* couple: best periods for having a child (Jupiter over both partners' child points, Saturn as a brake) */
 function childYears(A,B){
-  const now=new Date(),y0=now.getUTCFullYear(),N=12;
+  const now=new Date(),y0=now.getUTCFullYear()+(now.getUTCMonth()>=9?1:0),N=12;
   const sc=(C,jl,sl)=>{let v=0;const P=k=>C.ps.find(p=>p.k===k);
     [["Moon",1.5],["Venus",1.2],["Sun",.9]].forEach(([k,w])=>{const p=P(k);if(!p||(k==="Moon"&&C.b.unknown))return;const d=sep(jl,p.lon);if(d<=5||Math.abs(d-120)<=4)v+=w;});
     if(C.an){if(houseIdx(jl,C.an.cusps)===5)v+=1.6;if(sep(jl,C.an.cusps[4])<=5)v+=1;}
     ["Moon","Venus"].forEach(k=>{const p=P(k);if(p&&!(k==="Moon"&&C.b.unknown)&&sep(sl,p.lon)<=4)v-=.6;});return Math.max(0,v);};
-  const rows=[];for(let y=y0;y<y0+N;y++){const ms=[];for(let m=0;m<12;m++){if(y===y0&&m<now.getUTCMonth()){ms.push(null);continue}
+  const rows=[];for(let y=y0;y<y0+N;y++){const ms=[];for(let m=0;m<12;m++){if(y===now.getUTCFullYear()&&m<now.getUTCMonth()){ms.push(null);continue}
       const d=new Date(Date.UTC(y,m,15,12)),jl=norm(lonOf("Jupiter",d)),sl=norm(lonOf("Saturn",d)),a=sc(A,jl,sl),b=sc(B,jl,sl);ms.push(Math.sqrt(a*b)*.7+Math.max(a,b)*.3);}
     const vs=ms.filter(x=>x!=null);rows.push({y,ms,v:vs.length?vs.reduce((t,x)=>t+x,0)/vs.length:0});}
   const mx=Math.max(...rows.map(r=>r.v),.01),top=[];[...rows].sort((p,q)=>q.v-p.v).forEach(r=>{if(top.length<3&&r.v>.12&&top.every(t=>Math.abs(t.y-r.y)>1))top.push(r);});

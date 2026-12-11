@@ -823,6 +823,8 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .ascother{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;padding:14px 16px;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:12px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .ascother .note{margin:0}.aopick select{margin-left:6px}
 .aohint{text-align:center;margin:-4px 0 6px}
+.aosave{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.aosave .note{margin:0}
+#bformBox>.ascwho{margin-bottom:14px}
 .ascgift{border-color:var(--accent);display:flex;flex-direction:column;gap:10px;align-items:flex-start}.ascgift p{margin:0}
 .chbars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:130px;margin:16px 0 8px}
 .chb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
@@ -1258,6 +1260,8 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
     <div class="panel natal">
       <div class="natal-left">
         <div class="bslot"><div id="bformBox">
+        <div class="ascwho"><span class="flabel">ვისთვის არის ანალიზი?</span><div class="prec" role="radiogroup" aria-label="ვისთვის არის ანალიზი"><label class="pill"><input type="radio" name="ascwho" value="me" checked> ჩემთვის</label><label class="pill"><input type="radio" name="ascwho" value="other"> სხვისთვის</label></div></div>
+        <div class="ascother" id="aoBox" hidden><div class="frow"><label class="flabel" for="aoName">მისი სახელი</label><div class="fctl"><input id="aoName" class="nmin" type="text" maxlength="24" autocomplete="off" placeholder="მაგ. გიორგი"></div></div><div id="aoPick"></div><p class="note">შეიყვანე იმ ადამიანის მონაცემები, ვისთვისაც ანალიზს ხსნი (მაგ. პარტნიორის, მეგობრის ან ოჯახის წევრის). შენი მონაცემები არ შეიცვლება. ასცენდენტის კითხვარში კითხვებს მასზე უპასუხე, ხოლო თუ რამე არ იცი, მონიშნე „არ ვიცი“.</p><div class="aosave"><button type="button" class="btn ghost" id="aoSaveBtn" hidden>შეინახე ეს ადამიანი</button><span class="note" id="aoSaveMsg" aria-live="polite"></span></div></div>
         <div class="bform">
           <div class="frow">
             <span class="flabel" id="lblDate">დაბადების თარიღი</span>
@@ -1359,8 +1363,6 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
       <div class="ascform">
         <h3 data-tx="ascendant.3" class="ph3">შენი მონაცემები</h3>
         <p data-tx="ascendant.4" class="note" style="margin-bottom:14px">დაბადების თარიღი და ქალაქი სავალდებულოა. თუ დრო დაახლოებით იცი, აირჩიე „მიახლოებითი“.</p>
-        <div class="ascwho"><span class="flabel">ვისთვის ვადგენთ ასცენდენტს?</span><div class="prec" role="radiogroup" aria-label="ვისთვის ვადგენთ ასცენდენტს"><label class="pill"><input type="radio" name="ascwho" value="me" checked> ჩემთვის</label><label class="pill"><input type="radio" name="ascwho" value="other"> სხვისთვის (მაგ. პარტნიორისთვის)</label></div></div>
-        <div class="ascother" id="aoBox" hidden><div class="frow"><label class="flabel" for="aoName">მისი სახელი</label><div class="fctl"><input id="aoName" class="nmin" type="text" maxlength="24" autocomplete="off" placeholder="მაგ. გიორგი"></div></div><div id="aoPick"></div><p class="note">კითხვებს მასზე უპასუხე. თუ რამე არ იცი, მონიშნე „არ ვიცი“: შედეგი მაინც გამოჩნდება, უბრალოდ, შეიძლება ცოტა ნაკლებად ზუსტი იყოს. შედეგს წყვილის ანალიზში ერთი დაჭერით გამოიყენებ.</p></div>
         <div class="bslot"></div>
       </div>
     </div>
@@ -6427,7 +6429,7 @@ $("bCity").value=CITIES[0][0];
 const cityIn=$("bCity"),cityList=$("cityList");let act=-1,shown=[];
 /* remember the visitor's own birth data in this browser only */
 const ME_KEY="zw_me";
-function meSave(){if(window.ASCO)return;try{window.__syncA&&window.__syncA(true);}catch(e){}try{const pr=document.querySelector('input[name="prec"]:checked');localStorage.setItem(ME_KEY,JSON.stringify({D:$("bDay").value,M:$("bMonth").value,Y:$("bYear").value,h:$("bHour").value,mi:$("bMin").value,p:pr?pr.value:"exact",r:$("bRange").value,cn:!manual&&city>=0?CITIES[city][0]:"",man:manual?[$("nLat").value,$("nLon").value]:null}));}catch(e){}try{window.__acctSelf&&window.__acctSelf();}catch(e){}}
+function meSave(){if(window.ASCO){try{aoPersist();}catch(e){}return}try{window.__syncA&&window.__syncA(true);}catch(e){}try{const pr=document.querySelector('input[name="prec"]:checked');localStorage.setItem(ME_KEY,JSON.stringify({D:$("bDay").value,M:$("bMonth").value,Y:$("bYear").value,h:$("bHour").value,mi:$("bMin").value,p:pr?pr.value:"exact",r:$("bRange").value,cn:!manual&&city>=0?CITIES[city][0]:"",man:manual?[$("nLat").value,$("nLon").value]:null}));}catch(e){}try{window.__acctSelf&&window.__acctSelf();}catch(e){}}
 function meApply(m){try{if(!m)return;window.FORM_OK=true;
   $("bDay").value=m.D;$("bMonth").value=m.M;$("bYear").value=m.Y;$("bHour").value=m.h;$("bMin").value=m.mi;
   const r=document.querySelector('input[name="prec"][value="'+m.p+'"]');if(r)r.checked=true;if(m.r)$("bRange").value=m.r;
@@ -7057,6 +7059,7 @@ function aoSet(on,pre,name){const was=!!window.ASCO;
   $("aoBox").hidden=!on;const r=document.querySelector('input[name="ascwho"][value="'+(on?"other":"me")+'"]');if(r)r.checked=true;$("ascendant").classList.toggle("aother",on);
   if(on){if(pre||!was){meApply(pre||{D:"1",M:"1",Y:"1995",h:"12",mi:"0",p:"unknown",r:"60",cn:CITIES[0][0]});$("aoName").value=name||"";window.ASCO.res=null;window.ASCO.id=null;}}
   else{window.ASCO=null;if(AO_SELF)meApply(AO_SELF);try{sessionStorage.removeItem("zw_ao_last");}catch(e){}}
+  $("aoSaveBtn").hidden=!(on&&ACCT.user);$("aoSaveMsg").textContent="";if(on)aoPersist();
   o3on(on);$("qReset").click();try{updPrec();updTz();updWin();}catch(e){}aoPick();showMyAsc();}
 async function aoSave(f,r){if(!ACCT.user||!ACCT.sb||!window.ASCO)return;const nm=aoName()||"პარტნიორი",data=aoPerson(f,r.m),asc={k:r.k,s:r.s,m:r.m,from:r.from,to:r.to,at:Date.now()};
   const ex=ACCT.people.find(x=>x.id===window.ASCO.id)||ACCT.people.find(x=>x.name===nm);
@@ -7074,16 +7077,25 @@ $("myAsc").addEventListener("click",e=>{const b=e.target.closest("button[data-ao
 $("aoGo")&&$("aoGo").addEventListener("click",e=>{e.preventDefault();const d=personFromForm(FB);
   try{sessionStorage.setItem("zw_ao_go",JSON.stringify({me:d?aoFromPerson(d):null,name:FB.name()}));}catch(_){}location.hash="#ascendant";});
 document.addEventListener("change",e=>{if(e.target.id==="sbU")$("aoHint").hidden=!e.target.checked;});
-function aoRoute(){if(location.hash!=="#ascendant"){if(window.ASCO)aoSet(false);return}
-  let g=null;try{g=JSON.parse(sessionStorage.getItem("zw_ao_go")||"null");sessionStorage.removeItem("zw_ao_go");}catch(e){}
-  if(g){if(window.ASCO)aoSet(false);aoSet(true,g.me||undefined,g.name||"");}}
+const aoFormPage=()=>{const pg=location.hash.length>1&&document.getElementById(location.hash.slice(1));return !!(pg&&pg.querySelector(".bslot"));};
+function aoRoute(){let g=null;try{g=JSON.parse(sessionStorage.getItem("zw_ao_go")||"null");sessionStorage.removeItem("zw_ao_go");}catch(e){}
+  if(g&&location.hash==="#ascendant"){if(window.ASCO)aoSet(false);aoSet(true,g.me||undefined,g.name||"");return}
+  if(!aoFormPage()&&window.ASCO)aoSet(false);}
+function aoPersist(){if(!window.ASCO)return;try{sessionStorage.setItem("zw_ao_last",JSON.stringify({me:aoSnap(),name:aoName(),res:window.ASCO.res||null,id:window.ASCO.id||null}));}catch(e){}}
+async function aoSaveForm(){const f=readForm(),m=$("aoSaveMsg");if(f.err){m.textContent=f.err;return}if(!ACCT.user||!ACCT.sb)return;const nm=aoName();if(!nm){m.textContent="ჯერ სახელი ჩაწერე.";return}
+  const man=f.pl.name&&f.pl.name.indexOf("°")>0,data={D:f.D,M:f.M,Y:f.Y,H:Math.floor(f.mins/60),Mi:f.mins%60,unknown:f.p==="unknown",cn:man?"":f.pl.name,man:man?[f.pl.lat,f.pl.lo]:null};
+  const ex=ACCT.people.find(x=>x.id===window.ASCO.id)||ACCT.people.find(x=>x.name===nm);$("aoSaveBtn").disabled=true;
+  const q=ex?ACCT.sb.from("people").update({name:nm,data,updated_at:new Date().toISOString()}).eq("id",ex.id).select().single():ACCT.sb.from("people").insert({name:nm,data}).select().single();
+  const {data:row,error}=await q;$("aoSaveBtn").disabled=false;if(error){m.textContent="ვერ შეინახა. სცადე თავიდან.";return}
+  if(ex)Object.assign(ex,row);else ACCT.people.push(row);window.ASCO.id=row.id;aoPersist();m.textContent=nm+" შენახულია.";try{renderPick();aoPick();}catch(e){}}
+$("aoSaveBtn").addEventListener("click",aoSaveForm);
 window.addEventListener("hashchange",aoRoute);
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-claim]");if(!b||!ACCT.sb)return;const msg=b.parentElement.querySelector(".claimmsg");b.disabled=true;msg.textContent="";
   const {data,error}=await ACCT.sb.rpc("claim_asc_credit",{ck:b.dataset.claim});
   if(!error&&data==="ok"){msg.textContent="გაიხსნა!";await PW.loadOwned();return}
   b.disabled=false;msg.textContent=data==="used"?"საჩუქარი უკვე გამოყენებულია სხვა ადამიანზე.":"ვერ მოხერხდა. სცადე თავიდან.";});
 setTimeout(()=>{try{if($("sbU"))$("aoHint").hidden=!$("sbU").checked;
-  if(location.hash==="#ascendant"){let l=null;try{l=JSON.parse(sessionStorage.getItem("zw_ao_last")||"null");}catch(e){}
+  if(aoFormPage()){let l=null;try{l=JSON.parse(sessionStorage.getItem("zw_ao_last")||"null");}catch(e){}
     if(l&&l.me){aoSet(true,l.me,l.name);window.ASCO.res=l.res;window.ASCO.id=l.id;try{sessionStorage.setItem("zw_ao_last",JSON.stringify(l));}catch(e){}showMyAsc();}else aoRoute();}}catch(e){console.error(e);}},0);
 $("qGo").addEventListener("click",runRect);
 $("qRes").addEventListener("change",e=>{const t=e.target;if(t.name==="tbSide"||t.name==="tbLook"){TB[t.name==="tbSide"?"side":"look"]=t.value;

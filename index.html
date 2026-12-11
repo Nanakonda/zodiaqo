@@ -248,7 +248,9 @@ svg.foc .seg.on path{fill-opacity:.9}
 .skytoday{margin:8px 0 48px;padding:22px 26px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 36px;font-size:.95rem;align-items:start}
 .skyl,.skyr{display:flex;flex-direction:column;gap:10px;min-width:0}
 .skyr{padding-left:28px;border-left:1px solid var(--line)}
-.skytoday .skyl h3{font-size:1.15rem}.skytoday .skyl p{font-size:1.02rem;line-height:1.6;max-width:60ch}
+.skytoday .skyl h3{font-size:1.15rem}.skytoday .skyl p{font-size:1.02rem;line-height:1.72;max-width:60ch}
+.skytoday .skyl p.skyfocus{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:4px;padding-top:12px;border-top:1px dashed var(--line);font-size:.95rem;color:var(--fg)}
+.skyfocus span{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.03em;font-size:.72rem;color:var(--accent);padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
 .skyr .skyrx{border-top:0;padding-top:0}
 @media (max-width:760px){.skytoday{grid-template-columns:1fr;padding:18px}.skyr{padding-left:0;border-left:0;padding-top:14px;border-top:1px solid var(--line)}}
 .btn.quiet{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500;box-shadow:none}
@@ -263,7 +265,9 @@ svg.foc .seg.on path{fill-opacity:.9}
 #homePromo .hpromo .nycd small{margin:0;font-size:.58rem}
 #homePromo .hpromo .hpgo{margin:0}
 #homePromo:not(:empty){margin:0 0 34px}
+@media (min-width:761px){#homePromo .prpromo.hpromo{flex-wrap:nowrap;gap:14px 18px}#homePromo .hpromo>b{flex:0 1 auto;min-width:0;font-size:.98rem}#homePromo .hpromo .nycdl,#homePromo .hpromo .hpgo{white-space:nowrap;flex:none}#homePromo .hpromo .nycd{flex:none}}
 @media (max-width:560px){#homePromo .prpromo.hpromo{flex-direction:column;gap:8px;padding:14px}}
+.tools.hot{align-items:stretch}.tools.hot .tool{height:100%;box-sizing:border-box}
 .skytoday:empty{display:none}
 .skytoday h3{margin:0;font-family:var(--display);font-size:1rem;text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.03em;color:var(--accent)}
 .skytoday p{margin:0;line-height:1.55}
@@ -2269,7 +2273,8 @@ $("sunNow").innerHTML="დღეს, "+today.getDate()+" "+MONTHS[today.getMonth
   const MDAT=["იანვარს","თებერვალს","მარტს","აპრილს","მაისს","ივნისს","ივლისს","აგვისტოს","სექტემბერს","ოქტომბერს","ნოემბერს","დეკემბერს"];
   const sun=nowPs[0].lon,moon=nowPs[1].lon,el=norm(moon-sun),ph=Math.floor(((el+22.5)%360)/45),ill=Math.round((1-Math.cos(el*rad))/2*100),ms=sIdx(moon);
   const retro=nowPs.filter(p=>p.retro&&RT[p.k]);
-  box.innerHTML='<div class="skyl"><h3>დღის რჩევა</h3><p>'+MT[ms]+' '+PH[ph][1]+'</p></div><div class="skyr">'+
+  const FOC=["მოძრაობა და ახალი დასაწყისები","ფინანსები და კომფორტი","კომუნიკაცია და სწავლა","ოჯახი და სახლი","შემოქმედება და სიხარული","წესრიგი და ჯანმრთელობა","ურთიერთობები და ჰარმონია","გულწრფელობა და სიღრმე","სწავლა და მოგზაურობა","კარიერა და გეგმები","მეგობრები და იდეები","დასვენება და ინტუიცია"];
+  box.innerHTML='<div class="skyl"><h3>დღის რჩევა</h3><p>'+MT[ms]+' '+PH[ph][1]+'</p><p class="skyfocus"><span>დღის ფოკუსი</span>'+FOC[ms]+'</p></div><div class="skyr">'+
     '<p class="skymeta"><span>'+gl(S[ms])+' მთვარე '+LOC[ms]+'ა</span><span>'+PH[ph][0]+' · '+ill+'%</span></p>'+
     (retro.length?'<ul class="skyrx">'+retro.map(p=>'<li data-k="'+p.k+'"><b><span class="glyph">'+p.g+VS+'</span> '+p.ka+' რეტროგრადულია</b><span class="rxend"></span><br><span>'+RT[p.k]+'</span></li>').join("")+'</ul>':'<p class="skymeta"><span>ამჟამად არცერთი პლანეტა არ არის რეტროგრადული.</span></p>')+'</div>';
   setTimeout(()=>{retro.forEach(p=>{let end=null;for(let i=1;i<=400;i++){const d=new Date(today.getTime()+i*864e5),a=lonOf(p.k,d),b=lonOf(p.k,new Date(d.getTime()+864e5));if(a==null||b==null)break;let dl=norm(b)-norm(a);if(dl>180)dl-=360;if(dl<-180)dl+=360;if(dl>=0){end=d;break}}

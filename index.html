@@ -508,6 +508,10 @@ footer .flinks a:hover{color:var(--fg)}
 footer .socials{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 footer .socials a{color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none}
 footer .socials a:hover{border-color:var(--accent);color:var(--accent)}
+.ckbar{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;max-width:min(420px,calc(100vw - 32px));box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.35);font-size:.9rem}
+.ckbar p{margin:0;line-height:1.5}.ckbar a{color:var(--accent)}
+.ckbtns{display:flex;gap:10px;justify-content:flex-end}.ckbtns .btn{padding:8px 16px;font-size:.88rem}
+@media (max-width:560px){.ckbar{right:calc(16px + env(safe-area-inset-right,0px));max-width:none;bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .chatfab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .chatbtn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .chatpop{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:200px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
@@ -1231,8 +1235,8 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
     <div class="row"><button type="button" class="btn primary" id="txSave">შენახვა</button><button type="button" class="btn ghost" id="txReset">საწყისზე დაბრუნება</button><button type="button" class="linkbtn" id="txCancel">გაუქმება</button></div>
     <p class="note" id="txMsg" aria-live="polite"></p>
   </div>
-  <div id="buyBox" class="acctov" hidden><div class="panel acctp" role="dialog" aria-modal="true" aria-labelledby="buyT"><button type="button" class="acctx" id="buyX" aria-label="დახურვა">×</button><div id="buyBody"></div></div></div>
-  <div id="acctBox" class="acctov" hidden><div class="panel acctp" role="dialog" aria-modal="true" aria-labelledby="acctT"><button type="button" class="acctx" id="acctX" aria-label="დახურვა">×</button><div id="acctBody"></div></div></div>
+  <div id="buyBox" class="acctov" data-clarity-mask="true" hidden><div class="panel acctp" role="dialog" aria-modal="true" aria-labelledby="buyT"><button type="button" class="acctx" id="buyX" aria-label="დახურვა">×</button><div id="buyBody"></div></div></div>
+  <div id="acctBox" class="acctov" data-clarity-mask="true" hidden><div class="panel acctp" role="dialog" aria-modal="true" aria-labelledby="acctT"><button type="button" class="acctx" id="acctX" aria-label="დახურვა">×</button><div id="acctBody"></div></div></div>
 
   <canvas id="sky" aria-hidden="true"></canvas>
   <section class="sec page home" data-page="home" id="home">
@@ -1287,7 +1291,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
     <div class="sec-head revhead"><h2 data-tx="home.60">რას ამბობენ „ციალზე“</h2></div>
     <div class="revs" id="revList"></div>
     <div class="revcta"><p class="muted" id="revEmpty" data-tx="home.61">იყავი პირველი, ვინც „ციალს“ შეაფასებს.</p><button type="button" class="btn ghost" id="revAdd"><span data-tx="home.62">დატოვე შეფასება</span></button></div>
-    <form class="panel revform" id="revForm" hidden>
+    <form class="panel revform" id="revForm" data-clarity-mask="true" hidden>
       <h3 class="ph3" data-tx="home.63">შენი შეფასება</h3>
       <div class="revstars" role="radiogroup" aria-label="შეფასება 1-დან 5-მდე"><label><input type="radio" name="rating" value="5" checked><span aria-hidden="true">★</span><i class="sr">5</i></label><label><input type="radio" name="rating" value="4"><span aria-hidden="true">★</span><i class="sr">4</i></label><label><input type="radio" name="rating" value="3"><span aria-hidden="true">★</span><i class="sr">3</i></label><label><input type="radio" name="rating" value="2"><span aria-hidden="true">★</span><i class="sr">2</i></label><label><input type="radio" name="rating" value="1"><span aria-hidden="true">★</span><i class="sr">1</i></label></div>
       <label class="fl">სახელი<input type="text" name="name" maxlength="40" required placeholder="მაგ. ნინო"></label>
@@ -1315,7 +1319,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
       <div class="main">
     <div class="panel natal">
       <div class="natal-left">
-        <div class="bslot"><div id="bformBox">
+        <div class="bslot"><div id="bformBox" data-clarity-mask="true">
         <div class="ascwho"><span class="flabel">ვისთვის არის ანალიზი?</span><div class="prec" role="radiogroup" aria-label="ვისთვის არის ანალიზი"><label class="pill"><input type="radio" name="ascwho" value="me" checked> ჩემთვის</label><label class="pill"><input type="radio" name="ascwho" value="other"> სხვისთვის</label></div></div>
         <div class="ascother" id="aoBox" hidden><div class="frow"><label class="flabel" for="aoName">მისი სახელი</label><div class="fctl"><input id="aoName" class="nmin" type="text" maxlength="24" autocomplete="off" placeholder="მაგ. გიორგი"></div></div><div id="aoPick"></div><p class="note">შეიყვანე იმ ადამიანის მონაცემები, ვისთვისაც ანალიზს ხსნი (მაგ. პარტნიორის, მეგობრის ან ოჯახის წევრის). შენი მონაცემები არ შეიცვლება. ასცენდენტის კითხვარში კითხვებს მასზე უპასუხე, ხოლო თუ რამე არ იცი, მონიშნე „არ ვიცი“.</p><div class="aosave"><button type="button" class="btn ghost" id="aoSaveBtn" hidden>შეინახე ეს ადამიანი</button><span class="note" id="aoSaveMsg" aria-live="polite"></span></div></div>
         <div class="bform">
@@ -1689,7 +1693,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
     <span data-tx="ftr.2">ინტერპრეტაციები ასტროლოგიურ ტრადიციას ეყრდნობა. ისინი არ არის მეცნიერულად დადასტურებული და მხოლოდ შემეცნებით-გასართობი ხასიათისაა.</span>
     <span class="flinks"><a data-tx="ftr.3" href="https://tsiali.com/terms.html" target="_blank" rel="noopener">წესები და პირობები</a> · <a data-tx="ftr.4" href="https://tsiali.com/privacy.html" target="_blank" rel="noopener">კონფიდენციალურობის პოლიტიკა</a> · <a data-tx="ftr.5" href="https://tsiali.com/refund.html" target="_blank" rel="noopener">თანხის დაბრუნება</a></span>
   </footer>
-  <div class="chatfab" id="chatFab">
+  <div class="chatfab" id="chatFab" data-clarity-mask="true">
     <div class="chatpop" id="chatPop" hidden>
       <p data-tx="chat.t">მოგვწერე და გიპასუხებთ</p>
       <button type="button" class="btn primary" id="chatOpen">აქვე მოგვწერე</button>
@@ -7201,7 +7205,7 @@ async function giftView(code){let n=0;while(!ACCT.sb&&n++<40)await new Promise(r
   const card='<div class="gvcard" role="document"><div class="gvlogo">✦ ციალი</div><p class="gvsub">საჩუქარი შენთვის'+(g&&g.to_name?', '+escH(g.to_name):'')+'</p>'+(t?'<h2 class="gvprod" id="gvT">„'+escH(t)+'“</h2>':'<h2 class="gvprod" id="gvT">საჩუქარი</h2>')+
     (g&&g.from_name?'<p class="gvfrom">საჩუქარს გიგზავნის: <b>'+escH(g.from_name)+'</b></p>':'')+(g&&g.message?'<blockquote class="gvmsg">'+escH(g.message)+'</blockquote>':'')+
     (P&&P.li?'<ul class="gvli">'+P.li.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+act+'</div>';
-  const v=document.createElement("div");v.id="giftView";v.className="gv";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-labelledby","gvT");
+  const v=document.createElement("div");v.id="giftView";v.className="gv";v.setAttribute("data-clarity-mask","true");v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-labelledby","gvT");
   v.innerHTML='<div class="gvsky" aria-hidden="true">'+Array.from({length:46},()=>'<span style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;animation-delay:'+(Math.random()*3).toFixed(2)+'s;'+(Math.random()<.3?'width:4px;height:4px':'')+'"></span>').join("")+'</div>'+
     '<button type="button" class="gvx" data-gvclose aria-label="დახურვა">×</button>'+
     '<div class="gvstage"><button type="button" class="gvenv" id="gvEnv" aria-label="კონვერტის გახსნა"><span class="gvback"></span><span class="gvpeek">✦</span><span class="gvfront"></span><span class="gvflap"></span><span class="gvseal">✦</span></button><p class="gvhint">შეეხე კონვერტს</p></div>'+
@@ -8807,7 +8811,7 @@ const ADM={ok:null,busy:false};
 const admDT=(t,y)=>{if(!t)return"—";const p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tbilisi",year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(t)).forEach(x=>p[x.type]=x.value);return (+p.day)+" "+MONTHS[+p.month-1].slice(0,3)+(y?" "+p.year:"")+", "+p.hour+":"+p.minute;};
 const admDay=t=>{const d=new Date(t);return d.toLocaleDateString("en-CA",{timeZone:"Asia/Tbilisi"});};
 async function admCheck(){if(!ACCT.sb||!ACCT.user){ADM.ok=false;return false}
-  const {data,error}=await ACCT.sb.rpc("is_admin");ADM.ok=!error&&data===true;return ADM.ok;}
+  const {data,error}=await ACCT.sb.rpc("is_admin");ADM.ok=!error&&data===true;if(ADM.ok){try{localStorage.setItem("zw_noclar","1")}catch(e){}}return ADM.ok;}
 async function admOpen(){const el=$("admBody");if(!el)return;
   if(!ACCT.sb){ADM.tries=(ADM.tries||0)+1;el.innerHTML='<div class="panel"><p class="muted">'+(ADM.tries>15?'ადმინ პანელი ვერ ჩაიტვირთა. განაახლე გვერდი.':'ადმინ პანელი იტვირთება…')+'</p></div>';if(ADM.tries<=15)setTimeout(admOpen,800);return}
   if(!ACCT.user){el.innerHTML='<div class="panel admgate"><h3>ადმინ პანელი</h3><p class="muted">გასაგრძელებლად შედი ადმინისტრატორის ანგარიშით.</p><button type="button" class="btn primary" id="admLogin">შესვლა</button></div>';$("admLogin").addEventListener("click",acctOpen);return}
@@ -8959,6 +8963,18 @@ window.addEventListener("hashchange",()=>{if(TXT.edit){txClose();const pg=locati
   document.head.appendChild(s);
 })();
 
+})();
+</script>
+<div class="ckbar" id="ckBar" role="region" aria-label="ქუქი-ფაილები" hidden>
+  <p>საიტის გასაუმჯობესებლად ვიყენებთ ქუქი-ფაილებს და ანონიმურ სტატისტიკას (Microsoft Clarity). <a href="privacy.html" target="_blank" rel="noopener">დაწვრილებით</a></p>
+  <div class="ckbtns"><button type="button" class="btn ghost" data-ck="n">უარი</button><button type="button" class="btn primary" data-ck="y">ვეთანხმები</button></div>
+</div>
+<script>
+(function(){const K="zw_ck";let v=null,adm=null;try{v=localStorage.getItem(K);adm=localStorage.getItem("zw_noclar");}catch(e){}
+  function load(){if(adm||window.clarity)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zr22f9bi1b");}
+  const bar=document.getElementById("ckBar");
+  if(v==="y")load();else if(v!=="n"&&bar)bar.hidden=false;
+  if(bar)bar.addEventListener("click",e=>{const b=e.target.closest("[data-ck]");if(!b)return;try{localStorage.setItem(K,b.dataset.ck);}catch(x){}bar.hidden=true;if(b.dataset.ck==="y")load();});
 })();
 </script>
 </body>

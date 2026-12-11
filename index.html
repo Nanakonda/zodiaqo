@@ -821,6 +821,12 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .ascother .note{margin:0}.aopick select{margin-left:6px}
 .aohint{text-align:center;margin:-4px 0 6px}
 .ascgift{border-color:var(--accent);display:flex;flex-direction:column;gap:10px;align-items:flex-start}.ascgift p{margin:0}
+.chbars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:130px;margin:16px 0 8px}
+.chb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.chb i{display:block;width:100%;max-width:28px;border-radius:5px 5px 2px 2px;background:color-mix(in srgb,var(--water) 65%,transparent)}
+.chb.hot i{background:var(--accent)}
+.chb small{font-size:.66rem;color:var(--muted)}
+.chlock{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-style:dashed;border-color:color-mix(in srgb,var(--accent) 50%,transparent)}.chlock p{margin:0}
 .pwmore{color:var(--muted);font-size:.86rem;margin:8px 0 0;font-style:italic}
 .pwteasenote{margin:10px 0 0;padding:10px 14px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}.pwteasenote b{color:var(--accent)}
 svg.pwblur{filter:blur(6px)}
@@ -1650,7 +1656,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     natal:{t:"სრული ნატალური რუკა",k:"single",p:14.90,inc:["natal"],d:"შენი რუკის ყველა ნაწილი: ხასიათი, სიყვარული, ფული, კარიერა და ცხოვრების გზა."},
     karmic:{t:"კარმული კავშირები",k:"pair",p:14.90,inc:["karmic"],d:"ყველა კარმული კავშირი შენსა და შენს ადამიანს შორის და რას ნიშნავს ისინი ერთად."},
     compat:{t:"წყვილის ანალიზი",k:"pair",p:22.90,inc:["compat","karmic"],gift:"karmic",d:"გაიგე, რამდენად ერგებით ერთმანეთს ემოციურად, როგორია თქვენი ქორწინების პერსპექტივა და რომელი წლებია ამისთვის ყველაზე ხელსაყრელი."},
-    love:{t:"ჩვენ ორნი",sub:"ყველაფერი წყვილისთვის",k:"love",p:34.90,inc:["compat","karmic","marriage","asc"],li:["წყვილის ანალიზი","კარმული კავშირები","დაოჯახების პერსპექტივა ორივესთვის","პარტნიორის ასცენდენტის დადგენა"],d:"როგორ ერგებით ერთმანეთს, რა გაკავშირებთ კარმულად, როდისაა ქორწინების საუკეთესო დრო. თუ პარტნიორის დაბადების დრო არ იცი, მის ასცენდენტსაც დავადგენთ."},
+    love:{t:"ჩვენ ორნი",sub:"ყველაფერი წყვილისთვის",k:"love",p:34.90,inc:["compat","karmic","marriage","asc","child"],li:["წყვილის ანალიზი","კარმული კავშირები","დაოჯახების პერსპექტივა ორივესთვის","ბავშვის ყოლის საუკეთესო პერიოდები","პარტნიორის ასცენდენტის დადგენა"],d:"როგორ ერგებით ერთმანეთს, რა გაკავშირებთ კარმულად, როდისაა ქორწინებისა და შვილის ყოლის საუკეთესო დრო. თუ პარტნიორის დაბადების დრო არ იცი, მის ასცენდენტსაც დავადგენთ."},
     self:{t:"შენი თავი",sub:"პიროვნული რუკა და პოტენციალი",k:"single",p:22.90,inc:["asc","career","trials"],li:["ასცენდენტის დადგენა","ზუსტი ნატალური რუკა ამ დროით","პროფესია და კარიერა","შესაძლებლობები და გამოწვევები"],d:"გაიგე შენი ასცენდენტი და დაბადების დრო, ნახე ზუსტი ნატალური რუკა და აღმოაჩინე, რომელ საქმეში ხარ ყველაზე ძლიერი და როდის გეხსნება ახალი შესაძლებლობები."},
     plan:{t:"წინ რა მელის",sub:"მომავლის გეგმა",k:"single",p:24.90,inc:["year","trials","marriage"],li:["წლის პროგნოზი თვეების მიხედვით","შესაძლებლობები და გამოწვევები","დაოჯახებისა და პირადი ცხოვრების ხელსაყრელი წლები"],d:"დაგეგმე მომავალი: წლის პროგნოზი თვეების მიხედვით, მომდევნო წლების შესაძლებლობები და გამოწვევები და პირადი ცხოვრების ხელსაყრელი წლები."},
     pair_pack:{t:"წყვილის პაკეტი",k:"pair",p:22.90,inc:["karmic","compat"],d:"კარმული კავშირები და წყვილის ანალიზი ერთად, ერთ წყვილზე."},
@@ -1660,9 +1666,9 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     year:{t:"წლის პროგნოზი",k:"single",p:14.90,inc:["year"],d:"დეტალური პროგნოზი თვეების მიხედვით: თვის ფოკუსი, ხელსაყრელი და დატვირთული პერიოდები, რეტროგრადული პლანეტები და დაბნელებები."},
     matrix:{t:"ბედის მატრიცა",k:"single",p:9.90,inc:["matrix"],d:"სრული ახსნა: ხასიათი, ტალანტები, ფული, სიყვარული, კარმული კუდი, დანიშნულება, ასაკობრივი რუკა, ენერგეტიკული ცენტრები და წყვილის მატრიცა."},
     numerology:{t:"ნუმეროლოგია",k:"single",p:7.90,inc:["numerology"],d:"ყველა რიცხვი შენი თარიღიდან და სახელიდან და რას ნიშნავს ისინი."},
-    full:{t:"სრული ციალი",sub:"სრული წვდომა ყველა ანალიზზე",k:"bundle",p:59.90,inc:["asc","karmic","compat","career","marriage","trials","year"],xs:19.90,li:["ასცენდენტი და ზუსტი ნატალური რუკა","წყვილის ანალიზი და კარმული კავშირები","დაოჯახება","პროფესია და კარიერა","შესაძლებლობები და გამოწვევები","წლის პროგნოზი","სხვა ადამიანის ასცენდენტის დადგენა"],d:"ყველა ანალიზი შენთვის, ერთი წყვილის ანალიზი და ერთი სხვა ადამიანის (მაგ. პარტნიორის) ასცენდენტის დადგენა."}},
+    full:{t:"სრული ციალი",sub:"სრული წვდომა ყველა ანალიზზე",k:"bundle",p:59.90,inc:["asc","karmic","compat","career","marriage","trials","year","child"],xs:19.90,li:["ასცენდენტი და ზუსტი ნატალური რუკა","წყვილის ანალიზი და კარმული კავშირები","დაოჯახება","ბავშვის ყოლის საუკეთესო პერიოდები","პროფესია და კარიერა","შესაძლებლობები და გამოწვევები","წლის პროგნოზი","სხვა ადამიანის ასცენდენტის დადგენა"],d:"ყველა ანალიზი შენთვის, ერთი წყვილის ანალიზი და ერთი სხვა ადამიანის (მაგ. პარტნიორის) ასცენდენტის დადგენა."}},
   F2P:{year:"year",matrix:"matrix",asc:"asc_natal",natal:"natal",karmic:"compat",compat:"compat",career:"career",marriage:"marriage",trials:"trials",numerology:"numerology"},
-  FN:{year:"წლის პროგნოზი თვეების მიხედვით",matrix:"ბედის მატრიცის სრული ახსნა",asc:"ასცენდენტი და დაბადების სავარაუდო დრო",natal:"სრული ნატალური რუკა",karmic:"კარმული კავშირები",compat:"წყვილის ანალიზი",career:"პროფესია",marriage:"დაოჯახება",trials:"შესაძლებლობები და გამოწვევები",numerology:"ნუმეროლოგია"},
+  FN:{child:"ბავშვის ყოლის საუკეთესო პერიოდები",year:"წლის პროგნოზი თვეების მიხედვით",matrix:"ბედის მატრიცის სრული ახსნა",asc:"ასცენდენტი და დაბადების სავარაუდო დრო",natal:"სრული ნატალური რუკა",karmic:"კარმული კავშირები",compat:"წყვილის ანალიზი",career:"პროფესია",marriage:"დაოჯახება",trials:"შესაძლებლობები და გამოწვევები",numerology:"ნუმეროლოგია"},
   PG:{year:"year",matrix:"matrix",asc:"ascendant",natal:"natal",karmic:"compat",compat:"compat",career:"career",marriage:"marriage",trials:"trials",numerology:"numerology"},
   FT:{year:["გახსენი მთელი წლის დეტალური პროგნოზი","წაიკითხე პროგნოზი ყველა თვის მიხედვით: როდის გელის წინსვლა სიყვარულში, კარიერასა და ფინანსებში და რა თარიღებს უნდა მიაქციო ყურადღება."],matrix:["შენი მატრიცის სრული ახსნა","ხასიათი, ტალანტები, ფული, სიყვარული, კარმული კუდი, დანიშნულება, ასაკობრივი რუკა და წყვილის მატრიცა."],natal:["შენი რუკის სრული ანალიზი","ხასიათი, სიყვარული, ფული და ცხოვრების გზა: ყველაფერი შენი დაბადების მონაცემებით დაწერილი."],
     asc:["გაიგე შენი ასცენდენტი","ციალმა შენი პასუხებით უკვე გამოთვალა, რომელი ნიშანი ამოდიოდა ჰორიზონტზე შენი დაბადების წამს. გახსენი შედეგი: შენი ასცენდენტი, მისი მნიშვნელობა და დაბადების სავარაუდო დრო."],
@@ -7210,6 +7216,25 @@ function marriageChance(A,B,asp){
     yrs+(!A.an||!B.an?'<p class="note">დაბადების ზუსტი დრო ორივესთვის რომ ვიცოდეთ, მე-7 სახლსაც შევამოწმებდით და შედეგი უფრო ზუსტი იქნებოდა.</p>':'')+'</div>';
 }
 
+/* couple: best periods for having a child (Jupiter over both partners' child points, Saturn as a brake) */
+function childYears(A,B){
+  const now=new Date(),y0=now.getUTCFullYear(),N=12;
+  const sc=(C,jl,sl)=>{let v=0;const P=k=>C.ps.find(p=>p.k===k);
+    [["Moon",1.5],["Venus",1.2],["Sun",.9]].forEach(([k,w])=>{const p=P(k);if(!p||(k==="Moon"&&C.b.unknown))return;const d=sep(jl,p.lon);if(d<=5||Math.abs(d-120)<=4)v+=w;});
+    if(C.an){if(houseIdx(jl,C.an.cusps)===5)v+=1.6;if(sep(jl,C.an.cusps[4])<=5)v+=1;}
+    ["Moon","Venus"].forEach(k=>{const p=P(k);if(p&&!(k==="Moon"&&C.b.unknown)&&sep(sl,p.lon)<=4)v-=.6;});return Math.max(0,v);};
+  const rows=[];for(let y=y0;y<y0+N;y++){const ms=[];for(let m=0;m<12;m++){if(y===y0&&m<now.getUTCMonth()){ms.push(null);continue}
+      const d=new Date(Date.UTC(y,m,15,12)),jl=norm(lonOf("Jupiter",d)),sl=norm(lonOf("Saturn",d)),a=sc(A,jl,sl),b=sc(B,jl,sl);ms.push(Math.sqrt(a*b)*.7+Math.max(a,b)*.3);}
+    const vs=ms.filter(x=>x!=null);rows.push({y,ms,v:vs.length?vs.reduce((t,x)=>t+x,0)/vs.length:0});}
+  const mx=Math.max(...rows.map(r=>r.v),.01),top=[];[...rows].sort((p,q)=>q.v-p.v).forEach(r=>{if(top.length<3&&r.v>.12&&top.every(t=>Math.abs(t.y-r.y)>1))top.push(r);});
+  top.forEach(t=>{const ms=t.ms.map(x=>x==null?-1:x),mm=Math.max(...ms);if(mm<=0)return;let k0=ms.indexOf(mm),s0=k0,e0=k0;while(s0>0&&ms[s0-1]>=mm*.8)s0--;while(e0<11&&ms[e0+1]>=mm*.8)e0++;
+    t.mon=s0===e0?MONTHS[s0]:MONTHS[s0]+" – "+MONTHS[e0];});
+  const hot=new Set(top.map(t=>t.y));
+  return '<div class="panel schild"><h3 class="ph3">ბავშვის ყოლის ხელსაყრელი პერიოდები</h3><p class="muted">ასტროლოგიაში შვილის გაჩენას იუპიტერის მოძრაობას უკავშირებენ. როცა ის ორივე პარტნიორის რუკაში შვილების სახლს (მე-⁠5 სახლს), მთვარეს ან ვენერას ეხება, ოჯახის გაფართოებისთვის ხელსაყრელი დრო დგება. აქ ჩანს მომდევნო '+N+' წლის ის პერიოდები, რომლებიც ორივესთვის ერთდროულად ხელსაყრელია.</p>'+
+    (top.length?'<h4 class="lh4">ყველაზე ხელსაყრელი წლები</h4><div class="smyears">'+top.sort((p,q)=>p.y-q.y).map(t=>'<span class="smyr"><b>'+t.y+'</b>'+(t.mon?'<small>'+t.mon+'</small>':'')+'</span>').join("")+'</div>':'<p>მომდევნო '+N+' წელში ორივესთვის ერთდროულად გამორჩეულად ხელსაყრელი პერიოდი არ ჩანს.</p>')+
+    '<div class="chbars" role="img" aria-label="ხელსაყრელობა წლების მიხედვით">'+rows.map(r=>'<div class="chb'+(hot.has(r.y)?' hot':'')+'"><i style="height:'+Math.max(6,Math.round(r.v/mx*100))+'%"></i><small>'+r.y+'</small></div>').join("")+'</div>'+
+    (!A.an||!B.an?'<p class="note">ერთ-ერთის დაბადების დრო უცნობია, ამიტომ შვილების სახლს ვერ ვამოწმებთ და შედეგი ნაკლებად ზუსტია.</p>':'')+
+    '<p class="note">ეს ასტროლოგიური ტენდენციაა და არა სამედიცინო პროგნოზი. ჯანმრთელობასთან დაკავშირებულ გადაწყვეტილებებზე ექიმს მიმართე.</p></div>';}
 /* couple: the calendar years in which both partners have marriage markers at once */
 function coupleYears(fa,fb){
   const ba=lifeBaseOf(fa),bb=lifeBaseOf(fb),ma=marriageYS(ba),mb=marriageYS(bb);
@@ -7264,8 +7289,9 @@ function runSyn(){
   const X=coupleExtras(a,b,A,B);
   $("sRes").insertAdjacentHTML("beforeend",X.html);X.draw();
   const first=$("sRes").firstElementChild;if(first)first.id="s-sum";
-  first.insertAdjacentHTML("afterend",'<div id="s-mar">'+marriageChance(A,B,asp)+'</div>');
-  $("sRes").insertAdjacentHTML("afterbegin",'<nav class="toc" aria-label="შედეგის ნაწილები">'+[["s-sum","საერთო ქულა"],["s-mar","დაოჯახება"],["s-pos","პლანეტები"],["s-asp","კავშირები"]].concat(X.toc.slice(1)).map(([id,t])=>'<button type="button" class="chip" data-t="'+id+'">'+t+'</button>').join("")+'</nav>');PW.gate($("sRes"),"compat",[PW.key(a),PW.key(b)],{keep:1});
+  const chK=[PW.key(a),PW.key(b)];let chH="";try{chH=PW.has("child",chK)?childYears(A,B):'<div class="panel chlock"><h3 class="ph3">ბავშვის ყოლის ხელსაყრელი პერიოდები</h3><p>როდის არის ორივესთვის ერთდროულად ხელსაყრელი დრო ოჯახის გაფართოებისთვის. ეს ანალიზი პაკეტში „ჩვენ ორნი“ შედის.</p><button type="button" class="btn primary" data-buy="love" data-keys="'+chK.join(",")+'">გახსენი „ჩვენ ორნით“</button></div>';}catch(e){console.error(e);}
+  first.insertAdjacentHTML("afterend",'<div id="s-mar">'+marriageChance(A,B,asp)+'</div><div id="s-child">'+chH+'</div>');
+  $("sRes").insertAdjacentHTML("afterbegin",'<nav class="toc" aria-label="შედეგის ნაწილები">'+[["s-sum","საერთო ქულა"],["s-mar","დაოჯახება"],["s-child","შვილი"],["s-pos","პლანეტები"],["s-asp","კავშირები"]].concat(X.toc.slice(1)).map(([id,t])=>'<button type="button" class="chip" data-t="'+id+'">'+t+'</button>').join("")+'</nav>');PW.gate($("sRes"),"compat",[PW.key(a),PW.key(b)],{keep:1});
 }
 $("sGo").addEventListener("click",runSyn);
 $("sRes").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b&&$(b.dataset.t))$(b.dataset.t).scrollIntoView({behavior:"smooth",block:"start"});});

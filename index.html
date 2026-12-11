@@ -64,6 +64,14 @@ header.top .acctbtn{white-space:nowrap}
   .navbtn .nbt,.navbtn .nbc{display:none}
   .navbtn .nbm{display:block}
   header.top .acctbtn{padding:6px 12px;font-size:.85rem}
+}
+@media (max-width:400px){
+  header.top .brand{min-width:0;flex-shrink:1}
+  header.top .brand .zlock{height:26px;width:auto;max-width:100%}
+  header.top .acctbtn{padding:6px 10px;font-size:.76rem;letter-spacing:0;min-width:0;max-width:44vw;overflow:hidden;text-overflow:ellipsis}
+}
+html,body{overflow-x:clip}
+@media (max-width:560px){
   header.top{position:relative}
   .navdd{position:static}
   header.top .mainnav{left:0;right:0;min-width:0}

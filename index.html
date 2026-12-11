@@ -861,7 +861,9 @@ nav.toc{display:none!important}
 .chb small{font-size:.66rem;color:var(--muted)}
 .chlock{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-style:dashed;border-color:color-mix(in srgb,var(--accent) 50%,transparent)}.chlock p{margin:0}
 .pwpack{font-size:.86rem;color:var(--muted);max-width:52ch;text-align:center;margin:-4px 0 0;line-height:1.5}
-.prgift{align-self:center;margin-top:10px;font-size:.88rem}
+.prgift{margin-top:8px;font-size:.85rem;gap:8px;justify-content:center}.prgift svg{width:17px;height:17px;flex:none}
+.prgiftnote{display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 auto 22px;padding:12px 18px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--accent) 60%,transparent);background:color-mix(in srgb,var(--accent) 7%,transparent);font-size:.92rem;line-height:1.5}
+.prgiftnote svg{width:26px;height:26px;flex:none;color:var(--accent)}.prgiftnote p{margin:0}
 .gform{display:flex;flex-direction:column;gap:10px;width:100%;margin:6px 0}
 .gform label{display:flex;flex-direction:column;gap:5px;font-size:.88rem;color:var(--muted);text-align:left}
 .gform input,.gform textarea{box-sizing:border-box;width:100%;font:inherit;color:var(--fg);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
@@ -1678,6 +1680,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
       <h2 data-tx="pricing.1">აირჩიე შენი ანალიზი</h2>
       <p data-tx="pricing.2" class="lead">საბაზისო მონაცემების ნახვა <b class="hlfree">უფასოა</b>. სრული ანალიზის შეძენისას კი ერთჯერადი გადახდით იღებ მყისიერ და სამუდამო წვდომას — ყოველგვარი ყოველთვიური გამოწერის გარეშე.</p>
     </div>
+        <div class="prgiftnote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5.5-1.5S9.5 7 12 7zm0 0c1.5-3 5-3.5 5.5-1.5S14.5 7 12 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><p><b>აჩუქე „ციალი“.</b> ნებისმიერი პაკეტი შეგიძლია საჩუქრად გაუგზავნო ანიმირებული ბარათით: დააჭირე „აჩუქე სხვას“.</p></div>
         <div class="prtop" id="prTop"></div>
     <h3 data-tx="pricing.9">ცალკეული ანალიზები</h3>
     <div class="prgrid" id="prGrid"></div>
@@ -1930,7 +1933,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       return '<article class="prc '+(cls||"")+(PW.pp[id]?' deal':'')+'">'+(PW.pp[id]?'<span class="prdeal" aria-hidden="true">−'+PW.pp[id].pct+'%</span>':'')+(badge?'<span class="prbadge">'+badge+'</span>':'')+(id==="full"?'<span class="prstar" aria-hidden="true">✦</span>':'')+'<h3 data-tx="prod.'+id+'.t">'+TX("prod."+id+".t",P.t)+'</h3>'+(P.sub?'<p class="prsub" data-tx="prod.'+id+'.s">'+TX("prod."+id+".s",P.sub)+'</p>':'')+'<p data-tx="prod.'+id+'.d">'+TX("prod."+id+".d",P.d)+'</p>'+
         (P.gift?PW.giftHtml(id):P.li?'<ul class="princ">'+P.li.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+
         (sum?'<p class="prsave">ცალ-ცალკე <s>'+PW.fmt(sum)+'</s> · დაზოგავ '+PW.fmt(sum-PW.price(id))+' ('+Math.round((1-PW.price(id)/sum)*100)+'%)</p>':'')+PW.priceHtml(id)+
-        '<a class="btn primary" href="#'+pg+'">'+'ანალიზის დაწყება'+'</a><button type="button" class="linkbtn prgift" data-giftbuy="'+id+'">აჩუქე სხვას</button></article>';};
+        '<a class="btn primary" href="#'+pg+'">'+'ანალიზის დაწყება'+'</a><button type="button" class="btn ghost prgift" data-giftbuy="'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5.5-1.5S9.5 7 12 7zm0 0c1.5-3 5-3.5 5.5-1.5S14.5 7 12 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>აჩუქე სხვას</button></article>';};
     top.innerHTML='<div class="prtop3">'+card("self","pop")+card("plan","pop")+card("love","pop",TX("prod.badge.love","ყველაზე პოპულარული"))+'</div>'+card("full","best",TX("prod.badge.best","მაქსიმალური სარგებელი"));
     if(!PW.promo&&PW.pp.full){const e=new Date(PW.pp.full.ends-1+4*36e5),GM=["იანვრის","თებერვლის","მარტის","აპრილის","მაისის","ივნისის","ივლისის","აგვისტოს","სექტემბრის","ოქტომბრის","ნოემბრის","დეკემბრის"];pro.innerHTML='<div class="prpromo ny"><b>საახალწლო შეთავაზება: „სრული ციალი“ −'+PW.pp.full.pct+'%</b><span class="nycdl">ფასდაკლების დასრულებამდე დარჩა</span><div class="nycd" role="timer" aria-label="ფასდაკლების დასრულებამდე დარჩენილი დრო" data-end="'+PW.pp.full.ends+'"></div></div>';const hp=$("homePromo");if(hp)hp.innerHTML='<a class="prpromo ny hpromo" href="#pricing"><b>საახალწლო შეთავაზება: „სრული ციალი“ −'+PW.pp.full.pct+'%</b><span class="nycdl">ფასდაკლების დასრულებამდე დარჩა</span><div class="nycd" role="timer" aria-label="ფასდაკლების დასრულებამდე დარჩენილი დრო" data-end="'+PW.pp.full.ends+'"></div><i class="hpgo">ნახე შეთავაზება</i></a>';nyTick();}else{const hp=$("homePromo");if(hp)hp.innerHTML="";}
     grid.innerHTML=["asc_natal","year","marriage","trials","career"].map(id=>card(id)).join("");}

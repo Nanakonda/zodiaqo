@@ -835,6 +835,50 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
 .chb small{font-size:.66rem;color:var(--muted)}
 .chlock{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-style:dashed;border-color:color-mix(in srgb,var(--accent) 50%,transparent)}.chlock p{margin:0}
 .pwpack{font-size:.86rem;color:var(--muted);max-width:52ch;text-align:center;margin:-4px 0 0;line-height:1.5}
+.prgift{align-self:center;margin-top:10px;font-size:.88rem}
+.gform{display:flex;flex-direction:column;gap:10px;width:100%;margin:6px 0}
+.gform label{display:flex;flex-direction:column;gap:5px;font-size:.88rem;color:var(--muted);text-align:left}
+.gform input,.gform textarea{box-sizing:border-box;width:100%;font:inherit;color:var(--fg);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.gform textarea{resize:vertical;line-height:1.5}
+.gsent{width:100%;margin-top:8px;text-align:left}.gsent summary{cursor:pointer;color:var(--accent);font-size:.9rem}
+.gsrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.glink{display:flex;gap:8px;width:100%}.glink input{flex:1;min-width:0;font:inherit;font-size:.85rem;color:var(--fg);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.gpanel{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;padding:14px 16px;border-radius:14px;border:1px dashed var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);margin-bottom:6px}.gpanel p{margin:0;text-align:center}
+body.gvopen{overflow:hidden}
+.gv{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top,0px)) 16px 24px;overflow-y:auto;background:radial-gradient(900px 600px at 50% 35%,color-mix(in srgb,var(--accent) 14%,var(--bg)),var(--bg) 72%)}
+.gvsky{position:fixed;inset:0;pointer-events:none}
+.gvsky span{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--accent);opacity:.25;animation:gvtw 2.6s ease-in-out infinite alternate}
+@keyframes gvtw{to{opacity:.95;transform:scale(1.6)}}
+.gvx{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:1.4rem;line-height:1;cursor:pointer;z-index:3}
+.gvstage{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;z-index:2}
+.gvenv{position:relative;width:min(340px,84vw);aspect-ratio:3/2;border:0;padding:0;background:none;cursor:pointer;perspective:1000px;animation:gvfloat 3s ease-in-out infinite}
+@keyframes gvfloat{50%{transform:translateY(-8px)}}
+.gvenv>span{position:absolute;display:block}
+.gvback{inset:0;border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--rose) 55%,var(--surface)),color-mix(in srgb,var(--accent) 45%,var(--surface)));box-shadow:0 24px 60px color-mix(in srgb,var(--accent) 25%,transparent)}
+.gvpeek{left:8%;right:8%;top:10%;bottom:10%;border-radius:10px;background:var(--surface);color:var(--accent);display:grid!important;place-items:center;font-size:2rem;transition:transform .9s .45s cubic-bezier(.3,.7,.2,1)}
+.gvfront{inset:0;border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--rose) 70%,var(--surface)),color-mix(in srgb,var(--accent) 62%,var(--surface)));clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.gvflap{left:0;right:0;top:0;height:62%;border-radius:14px 14px 0 0;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--rose) 70%,var(--accent)));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .8s cubic-bezier(.3,.7,.2,1);z-index:2}
+.gvseal{left:50%;top:56%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--rose) 45%,#fff),var(--rose) 70%);color:var(--accent-ink);display:grid!important;place-items:center;font-size:1.5rem;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .35s,transform .35s}
+.gvenv.open{animation:none}.gvenv.open .gvflap{transform:rotateX(180deg);z-index:0}.gvenv.open .gvseal{opacity:0;transform:scale(.5)}.gvenv.open .gvpeek{transform:translateY(-58%)}
+.gvenv:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:14px}
+.gvhint{margin:0;color:var(--muted);font-size:.9rem}
+.gvreveal{position:relative;z-index:2;width:100%;max-width:460px;display:flex;justify-content:center}
+.gvburst{position:absolute;left:50%;top:40%;width:0;height:0}
+.gvburst span{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--accent);opacity:0;animation:gvb 1.1s ease-out forwards}
+.gvburst span:nth-child(3n){background:var(--rose)}
+@keyframes gvb{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+.gvcard{position:relative;width:100%;box-sizing:border-box;padding:30px 26px 26px;border-radius:22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;
+  background:radial-gradient(500px 260px at 50% 0%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 72%),var(--surface);border:1px solid color-mix(in srgb,var(--accent) 70%,transparent);
+  box-shadow:0 30px 80px color-mix(in srgb,var(--accent) 22%,transparent);animation:gvin .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gvin{from{opacity:0;transform:translateY(34px) scale(.9)}to{opacity:1;transform:none}}
+.gvlogo{color:var(--accent);font-family:var(--display);font-weight:700;letter-spacing:.04em}
+.gvsub{margin:0;color:var(--muted)}
+.gvprod{margin:0;font-size:1.7rem;color:var(--fg)}
+.gvfrom{margin:0}.gvfrom b{color:var(--accent)}
+.gvmsg{margin:4px 0;padding:12px 16px;border-left:3px solid var(--accent);border-radius:8px;background:var(--surface2);text-align:left;font-style:italic;white-space:pre-wrap;max-width:100%;box-sizing:border-box}
+.gvli{text-align:left;margin:0;padding-left:20px;color:var(--fg);font-size:.92rem;line-height:1.6}
+.gvcard .note{margin:0}
+@media (prefers-reduced-motion:reduce){.gv *{animation:none!important;transition:none!important}}
 .pwmore{color:var(--muted);font-size:.86rem;margin:8px 0 0;font-style:italic}
 .pwteasenote{margin:10px 0 0;padding:10px 14px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}.pwteasenote b{color:var(--accent)}
 svg.pwblur{filter:blur(6px)}
@@ -1735,7 +1779,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   LOCK:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
   card(feat,keys,titles,peek,pid){if(PW.FL[feat])titles=PW.FL[feat];if(feat==="natal")return PW.regCard(titles,peek);pid=pid||PW.BUY[feat]||PW.F2P[feat];const [t,sub]=PW.FT[feat];
     return '<div class="pwall" data-keys="'+keys.join(",")+'">'+(peek?'<div class="pwpeek" aria-hidden="true">'+peek+'</div>':'')+
-      '<div class="pwcard"><span class="pwico">'+PW.LOCK+'</span><h3 data-tx="pw.'+feat+'.t">'+TX("pw."+feat+".t",t)+'</h3><p class="pwsub" data-tx="pw.'+feat+'.s">'+TX("pw."+feat+".s",sub)+'</p>'+
+      '<div class="pwcard">'+PW.giftPanel(feat,keys)+'<span class="pwico">'+PW.LOCK+'</span><h3 data-tx="pw.'+feat+'.t">'+TX("pw."+feat+".t",t)+'</h3><p class="pwsub" data-tx="pw.'+feat+'.s">'+TX("pw."+feat+".s",sub)+'</p>'+
       (titles&&titles.length?'<ul class="pwlist">'+titles.map(x=>'<li>'+escH(PW.TN[x]||x)+'</li>').join("")+'</ul>':'')+
       '<div class="pwbuy">'+PW.priceHtml(pid)+(PW.P[pid]&&PW.P[pid].k==="love"?'<p class="pwpack">შედის პაკეტში „ჩვენ ორნი“: '+PW.P[pid].li.join(", ")+'.</p>':'')+PW.giftHtml(pid)+'<button type="button" class="btn primary big" data-buy="'+pid+'">'+(feat==="asc"?'<span data-tx="pw.cta.asc">'+TX("pw.cta.asc","გაიგე ჩემი ასცენდენტი")+'</span>':'<span data-tx="pw.cta">'+TX("pw.cta","გახსენი სრული ანალიზი")+'</span>')+'</button></div>'+PW.upHtml(feat)+
       '<p class="pwtrust" data-tx="pw.trust">'+TX("pw.trust","ერთჯერადი გადახდა · ანალიზი სამუდამოდ შენს ანგარიშზე რჩება")+'</p></div></div>';},
@@ -1849,7 +1893,9 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     try{const r=await ACCT.sb.rpc("is_admin");PW.admin=r.data===true;}catch(e){PW.admin=false;}
     try{const r=await ACCT.sb.rpc("has_free_access");PW.free=r.data===true;}catch(e){PW.free=false;}
     const {data,error}=await ACCT.sb.from("purchases").select("product_id,chart_key,status,created_at").eq("status","paid");
-    PW.owned=error?[]:data;if(PW.mode!=="off")PW.refresh();if(PW.ret)PW.checkRet();},
+    PW.owned=error?[]:data;
+    try{const g=await ACCT.sb.from("gifts").select("code,product_id,from_name,to_name,claimed_by,redeemed_at,buyer,created_at").order("created_at",{ascending:false});const L=g.data||[];PW.gifts=L.filter(x=>x.claimed_by===ACCT.user.id&&!x.redeemed_at);PW.sent=L.filter(x=>x.buyer===ACCT.user.id);}catch(e){PW.gifts=[];PW.sent=[];}
+    if(PW.mode!=="off")PW.refresh();if(PW.ret)PW.checkRet();try{window.__giftPending&&window.__giftPending();}catch(e){}},
   renderPricing(){const top=$("prTop"),grid=$("prGrid"),pro=$("prPromo");if(!top)return;
     const days=PW.promo?Math.max(1,Math.ceil((PW.promo.ends-Date.now())/864e5)):0;
     pro.innerHTML=PW.promo?'<div class="prpromo"><b>გახსნის ფასები: ყველაფერი −'+PW.promo.pct+'%</b><span>შეთავაზება '+days+' დღეში მთავრდება</span></div>':"";
@@ -1857,7 +1903,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       return '<article class="prc '+(cls||"")+(PW.pp[id]?' deal':'')+'">'+(PW.pp[id]?'<span class="prdeal" aria-hidden="true">−'+PW.pp[id].pct+'%</span>':'')+(badge?'<span class="prbadge">'+badge+'</span>':'')+(id==="full"?'<span class="prstar" aria-hidden="true">✦</span>':'')+'<h3 data-tx="prod.'+id+'.t">'+TX("prod."+id+".t",P.t)+'</h3>'+(P.sub?'<p class="prsub" data-tx="prod.'+id+'.s">'+TX("prod."+id+".s",P.sub)+'</p>':'')+'<p data-tx="prod.'+id+'.d">'+TX("prod."+id+".d",P.d)+'</p>'+
         (P.gift?PW.giftHtml(id):P.li?'<ul class="princ">'+P.li.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+
         (sum?'<p class="prsave">ცალ-ცალკე <s>'+PW.fmt(sum)+'</s> · დაზოგავ '+PW.fmt(sum-PW.price(id))+' ('+Math.round((1-PW.price(id)/sum)*100)+'%)</p>':'')+PW.priceHtml(id)+
-        '<a class="btn primary" href="#'+pg+'">'+'ანალიზის დაწყება'+'</a></article>';};
+        '<a class="btn primary" href="#'+pg+'">'+'ანალიზის დაწყება'+'</a><button type="button" class="linkbtn prgift" data-giftbuy="'+id+'">აჩუქე სხვას</button></article>';};
     top.innerHTML='<div class="prtop3">'+card("self","pop")+card("plan","pop")+card("love","pop",TX("prod.badge.love","ყველაზე პოპულარული"))+'</div>'+card("full","best",TX("prod.badge.best","მაქსიმალური სარგებელი"));
     if(!PW.promo&&PW.pp.full){const e=new Date(PW.pp.full.ends-1+4*36e5),GM=["იანვრის","თებერვლის","მარტის","აპრილის","მაისის","ივნისის","ივლისის","აგვისტოს","სექტემბრის","ოქტომბრის","ნოემბრის","დეკემბრის"];pro.innerHTML='<div class="prpromo ny"><b>საახალწლო შეთავაზება: „სრული ციალი“ −'+PW.pp.full.pct+'%</b><span class="nycdl">ფასდაკლების დასრულებამდე დარჩა</span><div class="nycd" role="timer" aria-label="ფასდაკლების დასრულებამდე დარჩენილი დრო" data-end="'+PW.pp.full.ends+'"></div></div>';nyTick();}
     grid.innerHTML=["asc_natal","year","marriage","trials","career"].map(id=>card(id)).join("");}
@@ -1872,17 +1918,17 @@ PW.buyOpen=function(id,keys){const P=PW.P[id];if(!P)return;if(P.k==="love"&&keys
      '<label class="amk"><input type="checkbox" id="buyOk"><span>ვეთანხმები ანალიზის გადახდისთანავე გახსნას და მესმის, რომ გახსნის შემდეგ შენაძენზე უარის თქმის უფლება აღარ მექნება. ასევე ვეთანხმები <a href="terms.html" target="_blank" rel="noopener">წესებსა</a> და <a href="refund.html" target="_blank" rel="noopener">თანხის დაბრუნების პოლიტიკას</a>.</span></label><button type="button" class="btn primary off" id="buyGo">გადახდა · '+PW.fmt(PW.price(id))+'</button><p class="note" id="buyMsg" aria-live="polite"></p>')+
     '<p class="pwtrust"><span class="paylogos" aria-label="მიიღება VISA და Mastercard ბარათები"><img src="img/visa.svg" alt="VISA" width="48" height="31"><img src="img/mastercard.svg" alt="Mastercard" width="48" height="31"></span></p><p class="pwtrust">ერთჯერადი გადახდა ბარათით, ბანკის დაცულ გვერდზე. ბარათის მონაცემებს ჩვენ არ ვინახავთ.</p>';
   $("buyBox").hidden=false;const f=el.querySelector("button:not([disabled]),a");if(f)f.focus();};
-PW.pay=async function(){const c=PW.ctx,P=c&&PW.P[c.id],m=$("buyMsg"),b=$("buyGo");if(!P||!c.keys||!ACCT.sb)return;
-  const ck=P.k==="pair"||P.k==="love"?PW.pkey(c.keys):c.keys[0];b.disabled=true;m.textContent="გადახდის გვერდზე გადამისამართება…";
-  let d=null,code="";try{const r=await ACCT.sb.functions.invoke("flitt",{body:{product_id:c.id,chart_key:ck,back:(location.hash||"").slice(1)}});d=r.data;
+PW.pay=async function(){const c=PW.ctx,P=c&&PW.P[c.id],m=$("buyMsg"),b=$("buyGo");if(!P||!ACCT.sb||(!c.keys&&!c.gift))return;
+  const gv=x=>($(x)&&$(x).value||"").trim(),body=c.gift?{product_id:c.id,gift:{to:gv("gTo"),from:gv("gFrom"),msg:gv("gMsg")},back:(location.hash||"").slice(1)}:{product_id:c.id,chart_key:P.k==="pair"||P.k==="love"?PW.pkey(c.keys):c.keys[0],back:(location.hash||"").slice(1)};b.disabled=true;m.textContent="გადახდის გვერდზე გადამისამართება…";
+  let d=null,code="";try{const r=await ACCT.sb.functions.invoke("flitt",{body});d=r.data;
     if(r.error){try{code=(await r.error.context.json()).error||"";}catch(e){}}}catch(e){}
   if(d&&d.url){location.href=d.url;return}
   b.disabled=false;m.textContent=code==="not_live"?"ბარათით გადახდა რამდენიმე დღეში ჩაირთვება. გთხოვ, მოგვიანებით სცადო.":code==="auth"?"სესია ამოიწურა. გადი და თავიდან შედი ანგარიშზე.":"გადახდა ვერ დაიწყო. სცადე თავიდან ცოტა ხანში.";};
 PW.retShow=function(ok){$("buyBody").innerHTML=ok?'<h3 id="buyT">გადახდა წარმატებით დასრულდა</h3><p class="note">ანალიზი გახსნილია და სამუდამოდ შენს ანგარიშზე დარჩება.</p><button type="button" class="btn primary" data-bclose>გაგრძელება</button>':
   '<h3 id="buyT">გადახდა ვერ დადასტურდა</h3><p class="note">თუ თანხა ჩამოგეჭრა, რამდენიმე წუთში ანალიზი ავტომატურად გაიხსნება. თუ არ გაიხსნა, მოგვწერე: <a href="mailto:info.tsiali@gmail.com">info.tsiali@gmail.com</a>.</p><button type="button" class="btn primary" data-bclose>დახურვა</button>';$("buyBox").hidden=false;};
 PW.checkRet=async function(){const id=PW.ret;PW.ret=null;if(!id||!ACCT.sb||!ACCT.user)return;
-  for(let i=0;i<8;i++){const {data}=await ACCT.sb.from("purchases").select("status").eq("id",id).maybeSingle();
-    if(data&&data.status==="paid"){await PW.loadOwned();PW.retShow(true);return}if(!data)break;await new Promise(r=>setTimeout(r,2000));}
+  for(let i=0;i<8;i++){const {data}=await ACCT.sb.from("purchases").select("status,chart_key").eq("id",id).maybeSingle();
+    if(data&&data.status==="paid"){await PW.loadOwned();if(String(data.chart_key).indexOf("gift:")===0)PW.giftReady(String(data.chart_key).slice(5));else PW.retShow(true);return}if(!data)break;await new Promise(r=>setTimeout(r,2000));}
   PW.retShow(false);};
 try{const q=new URLSearchParams(location.search);if(q.has("asuser")){if(q.get("asuser")==="1")sessionStorage.setItem("tsiali_asuser","1");else sessionStorage.removeItem("tsiali_asuser");q.delete("asuser");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash);}PW.asUser=sessionStorage.getItem("tsiali_asuser")==="1";}catch(e){}
 try{const q=new URLSearchParams(location.search);if(q.get("paid")){PW.ret=q.get("paid");q.delete("paid");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash);}}catch(e){}
@@ -7097,6 +7143,68 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-clai
 setTimeout(()=>{try{if($("sbU"))$("aoHint").hidden=!$("sbU").checked;
   if(aoFormPage()){let l=null;try{l=JSON.parse(sessionStorage.getItem("zw_ao_last")||"null");}catch(e){}
     if(l&&l.me){aoSet(true,l.me,l.name);window.ASCO.res=l.res;window.ASCO.id=l.id;try{sessionStorage.setItem("zw_ao_last",JSON.stringify(l));}catch(e){}showMyAsc();}else aoRoute();}}catch(e){console.error(e);}},0);
+/* ---------- gifts: buy a package for someone, share a link, the recipient opens an animated card ---------- */
+const GIFT_URL=c=>location.origin+location.pathname+"?gift="+encodeURIComponent(c);
+PW.giftOpen=function(id){const P=PW.P[id];if(!P)return;PW.ctx={id,keys:null,gift:true};const u=window.ACCT_USER&&window.ACCT_USER(),el=$("buyBody"),t=TX("prod."+id+".t",P.t);
+  const sent=(PW.sent||[]).filter(g=>PW.owned.some(o=>o.chart_key==="gift:"+g.code));
+  el.innerHTML='<h3 id="buyT">აჩუქე „'+t+'“</h3><p class="note">მიმღები მიიღებს ბმულს ანიმირებული სასაჩუქრე ბარათით. ბარათის გახსნის შემდეგ ანალიზი მის მონაცემებზე გაიხსნება.</p>'+
+    (P.li?'<ul class="princ">'+P.li.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+PW.priceHtml(id)+
+    (!u?'<p class="note">საჩუქრის საყიდლად გაიარე ავტორიზაცია.</p><button type="button" class="btn primary" data-bacct>შესვლა / რეგისტრაცია</button>':
+     PW.mode!=="live"?'<button type="button" class="btn primary" disabled>გადახდა მალე ჩაირთვება</button>':
+     '<div class="gform"><label>ვის ჩუქნი<input id="gTo" maxlength="40" autocomplete="off" placeholder="მაგ. ნინო"></label><label>შენი სახელი<input id="gFrom" maxlength="40" autocomplete="off" placeholder="მაგ. გიორგი"></label><label>მილოცვა <span class="muted">(არასავალდებულო)</span><textarea id="gMsg" maxlength="400" rows="3" placeholder="მაგ. გილოცავ ახალ წელს!"></textarea></label></div>'+
+     '<label class="amk"><input type="checkbox" id="buyOk"><span>ვეთანხმები, რომ საჩუქარი გადახდისთანავე აქტიურდება და შენაძენზე უარის თქმის უფლება აღარ მექნება. ასევე ვეთანხმები <a href="terms.html" target="_blank" rel="noopener">წესებსა</a> და <a href="refund.html" target="_blank" rel="noopener">თანხის დაბრუნების პოლიტიკას</a>.</span></label><button type="button" class="btn primary off" id="buyGo">გადახდა · '+PW.fmt(PW.price(id))+'</button><p class="note" id="buyMsg" aria-live="polite"></p>')+
+    (sent.length?'<details class="gsent"><summary>შენი ნაჩუქარი ('+sent.length+')</summary>'+sent.map(g=>'<div class="gsrow"><span>'+escH(g.to_name||"საჩუქარი")+' · „'+escH(TX("prod."+g.product_id+".t",(PW.P[g.product_id]||{}).t||""))+'“'+(g.claimed_by?' · მიღებულია':'')+'</span><button type="button" class="linkbtn" data-gcopy="'+g.code+'">ბმულის კოპირება</button></div>').join("")+'<p class="note gcmsg" aria-live="polite"></p></details>':'')+
+    '<p class="pwtrust"><span class="paylogos" aria-label="მიიღება VISA და Mastercard ბარათები"><img src="img/visa.svg" alt="VISA" width="48" height="31"><img src="img/mastercard.svg" alt="Mastercard" width="48" height="31"></span></p>';
+  $("buyBox").hidden=false;const f=el.querySelector("input:not([type=checkbox]),button:not([disabled])");if(f)f.focus();};
+PW.giftReady=function(code){const url=GIFT_URL(code);
+  $("buyBody").innerHTML='<h3 id="buyT">საჩუქარი მზადაა!</h3><p class="note">გაუგზავნე ეს ბმული ადამიანს, ვისაც ჩუქნი. ბმულის გახსნისას ის ანიმირებულ სასაჩუქრე ბარათს ნახავს. ბმული ყოველთვის გექნება აქვე, ღილაკში „აჩუქე“.</p>'+
+    '<div class="glink"><input readonly id="gLink" value="'+url+'" aria-label="საჩუქრის ბმული"><button type="button" class="btn primary" data-gcopy="'+code+'">კოპირება</button></div>'+
+    '<div class="row" style="justify-content:center"><button type="button" class="btn ghost" data-gshare="'+code+'">გაზიარება</button><a class="btn ghost" href="'+url+'" target="_blank" rel="noopener">ბარათის ნახვა</a></div><p class="note gcmsg" aria-live="polite"></p><button type="button" class="btn ghost" data-bclose>დახურვა</button>';
+  $("buyBox").hidden=false;};
+async function giftCopy(code,btn){const url=GIFT_URL(code),box=btn.closest("#buyBody")||document,m=box.querySelector(".gcmsg");
+  try{await navigator.clipboard.writeText(url);if(m)m.textContent="ბმული დაკოპირდა.";}catch(e){const i=$("gLink");if(i){i.select();}if(m)m.textContent=url;}}
+async function giftShare(code,btn){const url=GIFT_URL(code);try{if(navigator.share){await navigator.share({title:"საჩუქარი ციალისგან",text:"შენთვის საჩუქარი მაქვს ✨",url});return}}catch(e){if(e&&e.name==="AbortError")return}giftCopy(code,btn);}
+async function giftRedeem(btn){const code=btn.dataset.redeem,ks=(btn.dataset.keys||"").split(",").filter(Boolean),g=(PW.gifts||[]).find(x=>x.code===code),P=g&&PW.P[g.product_id],m=btn.parentElement.querySelector(".claimmsg");
+  if(!P||!ks.length)return;const pair=P.k==="pair"||P.k==="love";if(pair&&ks.length<2){m.textContent="ეს საჩუქარი წყვილის გვერდზე გაიხსნება.";return}
+  btn.disabled=true;m.textContent="";const {data,error}=await ACCT.sb.rpc("redeem_gift",{c:code,ck:pair?PW.pkey(ks):ks[0]});
+  if(!error&&data==="ok"){m.textContent="გაიხსნა!";await PW.loadOwned();return}btn.disabled=false;m.textContent=data==="used"?"ეს საჩუქარი უკვე გამოყენებულია.":"ვერ მოხერხდა. სცადე თავიდან.";}
+PW.giftPanel=function(feat,keys){const g=(PW.gifts||[]).find(x=>PW.P[x.product_id]&&PW.P[x.product_id].inc.includes(feat));if(!g)return"";const P=PW.P[g.product_id];
+  return '<div class="gpanel"><p><b>გაქვს საჩუქარი: „'+escH(TX("prod."+g.product_id+".t",P.t))+'“</b>'+(g.from_name?' · '+escH(g.from_name):'')+'. გახსენი ის ამ მონაცემებზე.</p><button type="button" class="btn primary" data-redeem="'+g.code+'" data-keys="'+keys.join(",")+'">გახსენი საჩუქრით</button><p class="note claimmsg" aria-live="polite"></p></div>';};
+function giftClose(){const v=$("giftView");if(v)v.remove();document.body.classList.remove("gvopen");try{const q=new URLSearchParams(location.search);if(q.has("gift")){q.delete("gift");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash);}}catch(e){}}
+async function giftAccept(code,btn){const msg=$("gvMsg");if(!ACCT.user){try{localStorage.setItem("zw_gift",code);}catch(e){}giftClose();window.ACCT_OPEN&&window.ACCT_OPEN();return}
+  if(btn)btn.disabled=true;const {data,error}=await ACCT.sb.rpc("accept_gift",{c:code});
+  if(error||data!=="ok"){if(btn)btn.disabled=false;if(msg)msg.textContent=data==="taken"?"ეს საჩუქარი უკვე სხვამ მიიღო.":"ვერ მოხერხდა. სცადე თავიდან.";return}
+  try{localStorage.removeItem("zw_gift");}catch(e){}await PW.loadOwned();const g=(PW.gifts||[]).find(x=>x.code===code),P=g&&PW.P[g.product_id];giftClose();
+  if(!P)return;const pair=P.k==="pair"||P.k==="love";location.hash="#"+PW.PG[P.inc[0]];
+  $("buyBody").innerHTML='<h3 id="buyT">საჩუქარი მიღებულია!</h3><p class="note">'+(pair?'შეიყვანე შენი და პარტნიორის დაბადების მონაცემები, დააჭირე შედეგის ნახვას და ანალიზის ბლოკში აირჩიე „გახსენი საჩუქრით“.':'შეიყვანე დაბადების მონაცემები და ანალიზის ბლოკში დააჭირე „გახსენი საჩუქრით“. საჩუქარს სხვა ადამიანისთვისაც გახსნი: აირჩიე „სხვისთვის“.')+'</p><button type="button" class="btn primary" data-bclose>გასაგებია</button>';$("buyBox").hidden=false;}
+window.__giftPending=function(){let c=null;try{c=localStorage.getItem("zw_gift");}catch(e){}if(c&&ACCT.user){try{localStorage.removeItem("zw_gift");}catch(e){}giftAccept(c);}};
+async function giftView(code){let n=0;while(!ACCT.sb&&n++<40)await new Promise(r=>setTimeout(r,250));if(!ACCT.sb)return;
+  const {data:g}=await ACCT.sb.rpc("get_gift",{c:code});const P=g&&PW.P[g.product_id],t=P?TX("prod."+g.product_id+".t",P.t):"";
+  let act;if(!g||!P)act='<p>საჩუქარი ვერ მოიძებნა. შეამოწმე ბმული.</p>';
+  else if(!g.paid)act='<p>საჩუქარი ჯერ არ არის გააქტიურებული. სცადე ცოტა ხანში.</p>';
+  else if(g.claimed&&!g.mine)act='<p>ეს საჩუქარი უკვე მიღებულია.</p>';
+  else if(g.mine&&g.redeemed)act='<p>ეს საჩუქარი უკვე გამოიყენე.</p><a class="btn primary" href="#'+PW.PG[P.inc[0]]+'" data-gvclose>ანალიზის ნახვა</a>';
+  else if(g.buyer&&!g.claimed)act='<p class="note">ასე დაინახავს ბარათს ის, ვისაც ჩუქნი.</p><button type="button" class="btn ghost" data-gvclose>დახურვა</button>';
+  else act='<button type="button" class="btn primary big" id="gvAccept">საჩუქრის მიღება</button><p class="note" id="gvMsg" aria-live="polite">'+(ACCT.user?'':'მისაღებად გაიარე უფასო რეგისტრაცია.')+'</p>';
+  const card='<div class="gvcard" role="document"><div class="gvlogo">✦ ციალი</div><p class="gvsub">საჩუქარი შენთვის'+(g&&g.to_name?', '+escH(g.to_name):'')+'</p>'+(t?'<h2 class="gvprod" id="gvT">„'+escH(t)+'“</h2>':'<h2 class="gvprod" id="gvT">საჩუქარი</h2>')+
+    (g&&g.from_name?'<p class="gvfrom">საჩუქარს გიგზავნის: <b>'+escH(g.from_name)+'</b></p>':'')+(g&&g.message?'<blockquote class="gvmsg">'+escH(g.message)+'</blockquote>':'')+
+    (P&&P.li?'<ul class="gvli">'+P.li.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+act+'</div>';
+  const v=document.createElement("div");v.id="giftView";v.className="gv";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-labelledby","gvT");
+  v.innerHTML='<div class="gvsky" aria-hidden="true">'+Array.from({length:46},()=>'<span style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;animation-delay:'+(Math.random()*3).toFixed(2)+'s;'+(Math.random()<.3?'width:4px;height:4px':'')+'"></span>').join("")+'</div>'+
+    '<button type="button" class="gvx" data-gvclose aria-label="დახურვა">×</button>'+
+    '<div class="gvstage"><button type="button" class="gvenv" id="gvEnv" aria-label="კონვერტის გახსნა"><span class="gvback"></span><span class="gvpeek">✦</span><span class="gvfront"></span><span class="gvflap"></span><span class="gvseal">✦</span></button><p class="gvhint">შეეხე კონვერტს</p></div>'+
+    '<div class="gvreveal" hidden><div class="gvburst" aria-hidden="true">'+Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2,r=120+Math.random()*90;return '<span style="--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r)+'px;animation-delay:'+(Math.random()*.15).toFixed(2)+'s"></span>';}).join("")+'</div>'+card+'</div>';
+  document.body.appendChild(v);document.body.classList.add("gvopen");
+  const reveal=()=>{const env=$("gvEnv");if(!env||env.classList.contains("open"))return;env.classList.add("open");
+    const rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;setTimeout(()=>{v.querySelector(".gvstage").hidden=true;v.querySelector(".gvreveal").hidden=false;const b=v.querySelector(".gvreveal .btn");if(b)b.focus();},rm?0:1300);};
+  $("gvEnv").addEventListener("click",reveal);$("gvEnv").focus();
+  v.addEventListener("click",e=>{if(e.target.closest("[data-gvclose]"))giftClose();const a=e.target.closest("#gvAccept");if(a)giftAccept(code,a);});
+  v.addEventListener("keydown",e=>{if(e.key==="Escape")giftClose();});}
+document.addEventListener("click",e=>{const gb=e.target.closest("[data-giftbuy]");if(gb){PW.giftOpen(gb.dataset.giftbuy);return}
+  const rd=e.target.closest("[data-redeem]");if(rd){giftRedeem(rd);return}
+  const gc=e.target.closest("[data-gcopy]");if(gc){giftCopy(gc.dataset.gcopy,gc);return}
+  const gs=e.target.closest("[data-gshare]");if(gs){giftShare(gs.dataset.gshare,gs);return}});
+try{const gq=new URLSearchParams(location.search).get("gift");if(gq&&/^[a-z0-9]{6,20}$/.test(gq))setTimeout(()=>giftView(gq),300);}catch(e){}
 $("qGo").addEventListener("click",runRect);
 $("qRes").addEventListener("change",e=>{const t=e.target;if(t.name==="tbSide"||t.name==="tbLook"){TB[t.name==="tbSide"?"side":"look"]=t.value;
     const top=$("tbBox").getBoundingClientRect().top;runRect();const nb=$("tbBox");if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-top);return;}

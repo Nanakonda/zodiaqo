@@ -54,11 +54,20 @@ async function create(req: Request) {
   }
   const body = await req.json().catch(() => ({}));
   const pid = String(body.product_id ?? "");
-  const ck = String(body.chart_key ?? "");
+  const gift = body.gift && typeof body.gift === "object" ? body.gift : null;
+  const code = gift ? [...crypto.getRandomValues(new Uint8Array(10))].map((b) => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join("") : "";
+  const ck = gift ? "gift:" + code : String(body.chart_key ?? "");
   const back = /^[a-z_]{1,20}$/.test(String(body.back ?? "")) ? String(body.back) : "";
   if (!ck || ck.length > 300) return json({ error: "chart" }, 400);
   const { data: prod } = await db.from("products").select("id,title,price,active").eq("id", pid).maybeSingle();
   if (!prod || !prod.active) return json({ error: "product" }, 400);
+  if (gift) {
+    const clean = (v: unknown, n: number) => String(v ?? "").replace(/[<>]/g, "").trim().slice(0, n);
+    const { error: ge } = await db.from("gifts").insert({
+      code, buyer: user.id, product_id: pid, from_name: clean(gift.from, 40), to_name: clean(gift.to, 40), message: clean(gift.msg, 400),
+    });
+    if (ge) return json({ error: "db" }, 500);
+  }
   const { data: pos } = await db.from("promos").select("id,pct,starts_at,ends_at,active,product_id");
   const now = Date.now();
   const live = (p: any) => p && p.active && Date.parse(p.starts_at) <= now && Date.parse(p.ends_at) > now;
@@ -103,7 +112,7 @@ async function create(req: Request) {
     await db.from("purchases").delete().eq("id", order_id).eq("status", "pending");
     return json({ error: "flitt", code: out.error_code ?? null }, 502);
   }
-  return json({ url: out.checkout_url, order: order_id });
+  return json({ url: out.checkout_url, order: order_id, ...(gift ? { code } : {}) });
 }
 
 // verify a Flitt result (callback or return) and mark the purchase paid

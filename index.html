@@ -7293,7 +7293,8 @@ function runSyn(){
   const first=$("sRes").firstElementChild;if(first)first.id="s-sum";
   const chK=[PW.key(a),PW.key(b)];let chH="";try{chH=PW.has("child",chK)?childYears(A,B):'<div class="panel chlock"><h3 class="ph3">ბავშვის ყოლის ხელსაყრელი პერიოდები</h3><p>როდის არის ორივესთვის ერთდროულად ხელსაყრელი დრო ოჯახის გაფართოებისთვის. ეს ანალიზი პაკეტში „ჩვენ ორნი“ შედის.</p><button type="button" class="btn primary" data-buy="love" data-keys="'+chK.join(",")+'">გახსენი „ჩვენ ორნით“</button></div>';}catch(e){console.error(e);}
   first.insertAdjacentHTML("afterend",'<div id="s-mar">'+marriageChance(A,B,asp)+'</div><div id="s-child">'+chH+'</div>');
-  $("sRes").insertAdjacentHTML("afterbegin",'<nav class="toc" aria-label="შედეგის ნაწილები">'+[["s-sum","საერთო ქულა"],["s-mar","დაოჯახება"],["s-child","შვილი"],["s-pos","პლანეტები"],["s-asp","კავშირები"]].concat(X.toc.slice(1)).map(([id,t])=>'<button type="button" class="chip" data-t="'+id+'">'+t+'</button>').join("")+'</nav>');PW.gate($("sRes"),"compat",[PW.key(a),PW.key(b)],{keep:1});
+  {const sa=$("s-asp");if(sa)$("sRes").appendChild(sa);}
+  $("sRes").insertAdjacentHTML("afterbegin",'<nav class="toc" aria-label="შედეგის ნაწილები">'+[["s-sum","საერთო ქულა"],["s-mar","დაოჯახება"],["s-child","შვილი"],["s-pos","პლანეტები"]].concat(X.toc.slice(1),[["s-asp","კავშირები"]]).map(([id,t])=>'<button type="button" class="chip" data-t="'+id+'">'+t+'</button>').join("")+'</nav>');PW.gate($("sRes"),"compat",[PW.key(a),PW.key(b)],{keep:1});
 }
 $("sGo").addEventListener("click",runSyn);
 $("sRes").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b&&$(b.dataset.t))$(b.dataset.t).scrollIntoView({behavior:"smooth",block:"start"});});

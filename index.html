@@ -850,7 +850,7 @@ svg.pwblur{filter:blur(6px)}
 @media (max-width:600px){.prpromo.ny b{font-size:1.2rem}.prpromo.ny span{font-size:.85rem}}
 .prc.deal{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose),0 18px 50px color-mix(in srgb,var(--rose) 30%,transparent)}
 .prc.deal .prstar{display:none}
-.prc.deal .prbadge{background:var(--rose);color:var(--accent-ink);border-color:var(--rose)}
+
 .prdeal{position:absolute;top:-22px;right:-14px;width:78px;height:78px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--rose) 55%,#fff),var(--rose) 70%);color:var(--accent-ink);font-weight:800;font-size:1.45rem;line-height:1;transform:rotate(12deg);box-shadow:0 8px 24px color-mix(in srgb,var(--rose) 45%,transparent);z-index:2}
 .prdeal small{font-size:.55rem;font-weight:700;margin-top:3px}
 .prc.deal .pwprice s{font-size:1.35rem;text-decoration-color:var(--rose);text-decoration-thickness:2px}
@@ -1842,11 +1842,11 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     const days=PW.promo?Math.max(1,Math.ceil((PW.promo.ends-Date.now())/864e5)):0;
     pro.innerHTML=PW.promo?'<div class="prpromo"><b>გახსნის ფასები: ყველაფერი −'+PW.promo.pct+'%</b><span>შეთავაზება '+days+' დღეში მთავრდება</span></div>':"";
     const card=(id,cls,badge)=>{const P=PW.P[id],pg=PW.PG[P.inc[0]],sum=P.li?PW.sumOf(id)+(P.xs||0):0;
-      return '<article class="prc '+(cls||"")+(PW.pp[id]?' deal':'')+'">'+(PW.pp[id]?'<span class="prdeal" aria-hidden="true">−'+PW.pp[id].pct+'%<small>ფასდაკლება</small></span>':'')+(badge?'<span class="prbadge">'+badge+'</span>':'')+(id==="full"?'<span class="prstar" aria-hidden="true">✦</span>':'')+'<h3 data-tx="prod.'+id+'.t">'+TX("prod."+id+".t",P.t)+'</h3>'+(P.sub?'<p class="prsub" data-tx="prod.'+id+'.s">'+TX("prod."+id+".s",P.sub)+'</p>':'')+'<p data-tx="prod.'+id+'.d">'+TX("prod."+id+".d",P.d)+'</p>'+
+      return '<article class="prc '+(cls||"")+(PW.pp[id]?' deal':'')+'">'+(PW.pp[id]?'<span class="prdeal" aria-hidden="true">−'+PW.pp[id].pct+'%</span>':'')+(badge?'<span class="prbadge">'+badge+'</span>':'')+(id==="full"?'<span class="prstar" aria-hidden="true">✦</span>':'')+'<h3 data-tx="prod.'+id+'.t">'+TX("prod."+id+".t",P.t)+'</h3>'+(P.sub?'<p class="prsub" data-tx="prod.'+id+'.s">'+TX("prod."+id+".s",P.sub)+'</p>':'')+'<p data-tx="prod.'+id+'.d">'+TX("prod."+id+".d",P.d)+'</p>'+
         (P.gift?PW.giftHtml(id):P.li?'<ul class="princ">'+P.li.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+
         (sum?'<p class="prsave">ცალ-ცალკე <s>'+PW.fmt(sum)+'</s> · დაზოგავ '+PW.fmt(sum-PW.price(id))+' ('+Math.round((1-PW.price(id)/sum)*100)+'%)</p>':'')+PW.priceHtml(id)+
         '<a class="btn primary" href="#'+pg+'">'+'ანალიზის დაწყება'+'</a></article>';};
-    top.innerHTML=card("self","pop")+card("plan","pop")+card("love","pop",TX("prod.badge.love","ყველაზე პოპულარული"))+card("full","best",PW.pp.full?"საახალწლო შეთავაზება":TX("prod.badge.best","მაქსიმალური სარგებელი"));
+    top.innerHTML=card("self","pop")+card("plan","pop")+card("love","pop",TX("prod.badge.love","ყველაზე პოპულარული"))+card("full","best",TX("prod.badge.best","მაქსიმალური სარგებელი"));
     if(!PW.promo&&PW.pp.full){const e=new Date(PW.pp.full.ends-1+4*36e5),GM=["იანვრის","თებერვლის","მარტის","აპრილის","მაისის","ივნისის","ივლისის","აგვისტოს","სექტემბრის","ოქტომბრის","ნოემბრის","დეკემბრის"];pro.innerHTML='<div class="prpromo ny"><b>საახალწლო შეთავაზება: „სრული ციალი“ −'+PW.pp.full.pct+'%</b><span>მოქმედებს '+e.getUTCDate()+' '+GM[e.getUTCMonth()]+' ჩათვლით · დარჩა '+Math.max(1,Math.ceil((PW.pp.full.ends-Date.now())/864e5))+' დღე</span></div>';}
     grid.innerHTML=["asc_natal","year","marriage","trials","career"].map(id=>card(id)).join("");}
 };

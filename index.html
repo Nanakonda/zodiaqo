@@ -245,6 +245,13 @@ svg.foc .seg.on path{fill-opacity:.9}
 /* hero (legacy names) */
 .sun-now{font-family:var(--body);font-size:.9rem;color:var(--muted);border-left:2px solid var(--accent);padding-left:12px}
 .sun-now b{color:var(--fg);font-weight:500}
+.skytoday{margin-top:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent);max-width:58ch;display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+.skytoday:empty{display:none}
+.skytoday h3{margin:0;font-family:var(--display);font-size:1rem;text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.03em;color:var(--accent)}
+.skytoday p{margin:0;line-height:1.55}
+.skymeta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.85rem}
+.skyrx{list-style:none;margin:0;padding:8px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:.86rem;line-height:1.5}
+.skyrx b{color:var(--fg);font-weight:600}.skyrx .rxend{color:var(--muted)}.skyrx li>span:last-child{color:var(--muted)}
 .wheel{width:100%;max-width:470px;justify-self:center;aspect-ratio:1;filter:drop-shadow(0 18px 40px color-mix(in srgb, var(--accent) 16%, transparent))}
 .wheel svg{width:100%;height:100%;display:block}
 .seg{cursor:pointer;transition:opacity .2s}
@@ -1271,6 +1278,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
           <a data-tx="home.4" class="btn ghost big" href="#ascendant">დაბადების დრო არ იცი?</a>
         </div>
         <p class="sun-now" id="sunNow"></p>
+        <div class="skytoday" id="skyToday" aria-live="polite"></div>
       </div>
       <div class="sim">
         <div class="wheel" id="wheel"></div>
@@ -2217,6 +2225,39 @@ const nowPs=positions(today);
 const lon=nowPs[0].lon;
 const sunIdx=sIdx(lon);
 $("sunNow").innerHTML="დღეს, "+today.getDate()+" "+MONTHS[today.getMonth()]+", მზე <b>"+LOC[sunIdx]+"ა</b> · "+deg(lon)+" "+gl(S[sunIdx])+(HAS?" · მთვარე <b>"+LOC[sIdx(nowPs[1].lon)]+"ა</b>":"");
+/* today's sky: daily tip from the Moon's sign and phase, plus current retrogrades */
+(function(){const box=$("skyToday");if(!box||!HAS)return;
+  const MT=["დღე სწრაფ გადაწყვეტილებებს უწყობს ხელს. ენერგია მოძრაობას მოახმარე, ემოციურ რეაქციებში კი ნუ იჩქარებ.",
+    "კარგი დღეა სიმშვიდისთვის, გემრიელი საჭმლისა და ფინანსების მოსაწესრიგებლად. დიდ ცვლილებებს ხვალისთვის გადადე.",
+    "დღე საუბრებისა და ახალი ინფორმაციისაა. დაურეკე ვინმეს, ვისაც დიდი ხანია არ ესაუბრე.",
+    "ემოციები უფრო მძაფრად იგრძნობა. დრო დაუთმე ოჯახს, სახლს და საკუთარ თავზე ზრუნვას.",
+    "დღე თავის გამოხატვას უწყობს ხელს. გააკეთე რამე, რაც გაგახარებს, და სხვებსაც უთხარი თბილი სიტყვა.",
+    "კარგი დღეა საქმეების დასალაგებლად და ჯანმრთელობაზე ზრუნვისთვის. წვრილმანებზე ზედმეტად ნუ ინერვიულებ.",
+    "დღე ურთიერთობებსა და ჰარმონიას ეძღვნება. კომპრომისი დღეს უფრო იოლად მოიძებნება.",
+    "გრძნობები ღრმავდება. კარგი დღეა გულწრფელი საუბრისთვის, ეჭვებს კი ნუ აჰყვები.",
+    "დღე ოპტიმიზმსა და თავგადასავალს უწყობს ხელს. ისწავლე რამე ახალი ან დაგეგმე მოგზაურობა.",
+    "კარგი დღეა სერიოზული საქმეებისა და გრძელვადიანი გეგმებისთვის. დისციპლინა დღეს შედეგს მოგიტანს.",
+    "დღე მეგობრებსა და ახალ იდეებს უწყობს ხელს. სცადე რამე ჩვეულისგან განსხვავებული.",
+    "ინტუიცია ძლიერია. დრო დაუთმე დასვენებას, მუსიკას ან შემოქმედებას და მკაცრ ვადებს მოერიდე."];
+  const PH=[["ახალმთვარე","კარგი დროა ახალი განზრახვების ჩასაფიქრებლად."],["მზარდი ნამგალი","დაიწყე ის, რაც ჩაიფიქრე, პატარა ნაბიჯებით."],["პირველი მეოთხედი","შეიძლება დაბრკოლებები გამოჩნდეს, ნუ დანებდები."],["მზარდი მთვარე","დახვეწე და გააუმჯობესე დაწყებული საქმეები."],["სავსემთვარე","ემოციები პიკზეა, კარგი დროა შედეგების შესაჯამებლად."],["კლებადი მთვარე","გაუზიარე სხვებს, რაც ისწავლე, და მადლიერება გამოხატე."],["ბოლო მეოთხედი","კარგი დროა ზედმეტისგან გასათავისუფლებლად."],["კლებადი ნამგალი","დაისვენე და ძალები ახალი ციკლისთვის მოიკრიბე."]];
+  const RT={Mercury:"გადაამოწმე შეტყობინებები, ხელშეკრულებები და ტექნიკა. კარგი დროა ძველ საქმეებთან დასაბრუნებლად.",
+    Venus:"ურთიერთობებსა და ფინანსებში ძველი თემები ბრუნდება. დიდ შენაძენებს ნუ აჩქარებ.",
+    Mars:"ახალი ბრძოლების დაწყებას ჯობს, დაწყებული საქმეები დაასრულო.",
+    Jupiter:"ზრდა შინაგანია: გადახედე შენს მიზნებსა და რწმენებს.",
+    Saturn:"პასუხისმგებლობებსა და საზღვრებს გადახედვა სჭირდება.",
+    Uranus:"ცვლილების სურვილი შიგნიდან მწიფდება.",
+    Neptune:"ილუზიები იფანტება და უკეთ ჩანს, რა არის რეალური.",
+    Pluto:"ღრმა შინაგანი ცვლილებების პერიოდია."};
+  const MDAT=["იანვარს","თებერვალს","მარტს","აპრილს","მაისს","ივნისს","ივლისს","აგვისტოს","სექტემბერს","ოქტომბერს","ნოემბერს","დეკემბერს"];
+  const sun=nowPs[0].lon,moon=nowPs[1].lon,el=norm(moon-sun),ph=Math.floor(((el+22.5)%360)/45),ill=Math.round((1-Math.cos(el*rad))/2*100),ms=sIdx(moon);
+  const retro=nowPs.filter(p=>p.retro&&RT[p.k]);
+  box.innerHTML='<h3>დღის რჩევა</h3><p>'+MT[ms]+' '+PH[ph][1]+'</p>'+
+    '<p class="skymeta"><span>'+gl(S[ms])+' მთვარე '+LOC[ms]+'ა</span><span>'+PH[ph][0]+' · '+ill+'%</span></p>'+
+    (retro.length?'<ul class="skyrx">'+retro.map(p=>'<li data-k="'+p.k+'"><b><span class="glyph">'+p.g+VS+'</span> '+p.ka+' რეტროგრადულია</b><span class="rxend"></span><br><span>'+RT[p.k]+'</span></li>').join("")+'</ul>':'<p class="skymeta"><span>ამჟამად არცერთი პლანეტა არ არის რეტროგრადული.</span></p>');
+  setTimeout(()=>{retro.forEach(p=>{let end=null;for(let i=1;i<=400;i++){const d=new Date(today.getTime()+i*864e5),a=lonOf(p.k,d),b=lonOf(p.k,new Date(d.getTime()+864e5));if(a==null||b==null)break;let dl=norm(b)-norm(a);if(dl>180)dl-=360;if(dl<-180)dl+=360;if(dl>=0){end=d;break}}
+    const li=box.querySelector('li[data-k="'+p.k+'"] .rxend');if(li&&end)li.textContent=" · მთავრდება "+end.getDate()+" "+MDAT[end.getMonth()]+(end.getFullYear()!==today.getFullYear()?" ("+end.getFullYear()+")":"");});},60);
+})();
+
 function signOf(m,d){
   for(let i=0;i<12;i++){const s=S[i];
     if(s.f[0]===m&&d>=s.f[1])return i;

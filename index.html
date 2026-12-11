@@ -1737,7 +1737,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
     const c=el.cloneNode(true);c.removeAttribute("id");c.querySelectorAll(".resbar,.pwall,.pwmini,button,.toc,nav").forEach(n=>n.remove());c.querySelectorAll("details").forEach(d=>{const x=document.createElement("div"),sm=d.querySelector("summary");if(sm){const h=document.createElement("h4");h.className="lh4";h.textContent=sm.textContent;x.appendChild(h);sm.remove();}while(d.firstChild)x.appendChild(d.firstChild);d.replaceWith(x);});w.appendChild(c);
     w.style.cssText="position:absolute;left:-12000px;top:0";document.body.appendChild(w);
     try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;PW.paginate(w);}catch(e){console.error(e);}
-    w.remove();w.style.cssText="";
+    w.remove();w.style.position="";w.style.left="";w.style.top="";
     const sc=/iP(hone|ad|od)/.test(navigator.userAgent)?1:1.5,bg=getComputedStyle(document.body).backgroundColor||"#1e1029";
     return await html2pdf().set({margin:0,image:{type:"jpeg",quality:.9},html2canvas:{scale:sc,backgroundColor:bg,useCORS:true,logging:false},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css"]}}).from(w).outputPdf("blob");},
   /* push blocks that would be cut by an A4 page edge onto the next page */

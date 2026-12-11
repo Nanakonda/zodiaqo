@@ -59,9 +59,10 @@ async function create(req: Request) {
   if (!ck || ck.length > 300) return json({ error: "chart" }, 400);
   const { data: prod } = await db.from("products").select("id,title,price,active").eq("id", pid).maybeSingle();
   if (!prod || !prod.active) return json({ error: "product" }, 400);
-  const { data: po } = await db.from("promos").select("pct,starts_at,ends_at,active").eq("id", "launch").maybeSingle();
+  const { data: pos } = await db.from("promos").select("id,pct,starts_at,ends_at,active,product_id");
   const now = Date.now();
-  const promo = po && po.active && Date.parse(po.starts_at) <= now && Date.parse(po.ends_at) > now ? po : null;
+  const live = (p: any) => p && p.active && Date.parse(p.starts_at) <= now && Date.parse(p.ends_at) > now;
+  const promo = (pos ?? []).find((p: any) => p.product_id === pid && live(p)) ?? (pos ?? []).find((p: any) => p.id === "launch" && !p.product_id && live(p)) ?? null;
   const price = Math.round(priceOf(+prod.price, promo) * 100) / 100;
   const amount = Math.round(price * 100); // tetri
 

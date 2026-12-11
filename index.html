@@ -1754,10 +1754,14 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
         if(par===stop){par.style.marginBottom="0";return cl}node=cl;par=cl.parentElement;}
       return node;};
     const push=(el,target)=>{for(let k=0;k<3;k++){const d=Math.ceil(target-bx(el).t);if(Math.abs(d)<1)break;el.style.marginTop=((parseFloat(getComputedStyle(el).marginTop)||0)+d)+"px";}};
-    [...w.querySelectorAll(SEL)].forEach(el=>{if(!el.isConnected)return;const r=bx(el);if(!r.h||r.h>PH*.8)return;
-      const pg=Math.floor(r.t/PH),lim=(pg+1)*PH-M,hd=/^H[2-4]$/.test(el.tagName);
-      if(!(hd?(r.b+90>lim&&r.t<lim+M):(r.b>lim&&r.t<(pg+1)*PH)))return;
-      const piece=split(el);if(!piece||piece===w)return;push(piece,(pg+1)*PH+M);});
+    const done=new WeakSet();
+    const fix=n=>{for(const c of [...n.children]){const cs=getComputedStyle(c);if(cs.display==="none"||cs.display==="inline"||cs.position==="absolute")continue;
+        const r=bx(c);if(!r.h)continue;const pg=Math.floor(r.t/PH),end=(pg+1)*PH,hd=/^H[2-5]$/.test(c.tagName);
+        const bad=hd?(r.t<end&&r.b+90>end-M):(r.t<end&&r.b>end-M&&r.t>pg*PH+M-2);if(!bad)continue;
+        if(r.h>PH*.45&&c.children.length&&fix(c))return true;if(done.has(c)||r.h>PH*.85)continue;
+        done.add(c);const piece=split(c);if(!piece||piece===w)continue;push(piece,end+M);return true;}
+      return false;};
+    for(let k=0;k<600&&fix(w);k++);
     /* stretch the last page so its background reaches the bottom edge */
     const H=w.offsetHeight,n=Math.max(1,Math.ceil((H-2)/PH)),extra=n*PH-H-2;if(extra>0)w.style.paddingBottom=((parseFloat(getComputedStyle(w).paddingBottom)||0)+extra)+"px";},
   TEASE:{

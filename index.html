@@ -843,7 +843,11 @@ svg.pwblur{filter:blur(6px)}
 .prpromo{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;align-items:baseline;padding:12px 18px;border-radius:14px;background:color-mix(in srgb,var(--rose) 18%,transparent);border:1px solid color-mix(in srgb,var(--rose) 50%,transparent);margin-bottom:18px}
 .prpromo span{color:var(--muted);font-size:.9rem}
 .prpromo.ny{background:linear-gradient(100deg,var(--rose),color-mix(in srgb,var(--rose) 45%,var(--accent)) 55%,var(--accent));border:0;padding:16px 22px;box-shadow:0 12px 36px color-mix(in srgb,var(--rose) 28%,transparent)}
-.prpromo.ny b{color:var(--accent-ink);font-size:1.15rem}.prpromo.ny span{color:var(--accent-ink);opacity:.85;font-weight:600}
+.prpromo.ny{padding:20px 24px;gap:6px 18px}
+.prpromo.ny b,.prpromo.ny span{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.03em;color:var(--accent-ink)}
+.prpromo.ny b{font-size:1.55rem;line-height:1.25}.prpromo.ny span{font-size:1rem;opacity:.9}
+.prdeal small{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1}
+@media (max-width:600px){.prpromo.ny b{font-size:1.2rem}.prpromo.ny span{font-size:.85rem}}
 .prc.deal{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose),0 18px 50px color-mix(in srgb,var(--rose) 30%,transparent)}
 .prc.deal .prstar{display:none}
 .prc.deal .prbadge{background:var(--rose);color:var(--accent-ink);border-color:var(--rose)}

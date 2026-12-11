@@ -1827,7 +1827,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
         (P.gift?PW.giftHtml(id):P.li?'<ul class="princ">'+P.li.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+
         (sum?'<p class="prsave">ცალ-ცალკე <s>'+PW.fmt(sum)+'</s> · დაზოგავ '+PW.fmt(sum-PW.price(id))+' ('+Math.round((1-PW.price(id)/sum)*100)+'%)</p>':'')+PW.priceHtml(id)+
         '<a class="btn primary" href="#'+pg+'">'+'ანალიზის დაწყება'+'</a></article>';};
-    top.innerHTML=card("self","pop",TX("prod.badge.self","პირადი რუკა"))+card("plan","pop",TX("prod.badge.plan","მომავლის გეგმა"))+card("love","pop",TX("prod.badge.love","ყველაზე პოპულარული"))+card("full","best",TX("prod.badge.best","მაქსიმალური სარგებელი"));
+    top.innerHTML=card("self","pop")+card("plan","pop")+card("love","pop",TX("prod.badge.love","ყველაზე პოპულარული"))+card("full","best",TX("prod.badge.best","მაქსიმალური სარგებელი"));
     grid.innerHTML=["compat","asc_natal","year","marriage","trials","career"].map(id=>card(id)).join("");}
 };
 PW.buyOpen=function(id,keys){const P=PW.P[id];if(!P)return;if(P.k==="love"&&keys&&keys.length<2)keys=null;PW.ctx={id,keys};const el=$("buyBody");

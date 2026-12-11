@@ -842,7 +842,7 @@ svg.pwblur{filter:blur(6px)}
 .princ{margin:0;padding-left:1.1em;color:var(--muted);font-size:.92rem}.princ li{margin:2px 0}
 .prpromo{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;align-items:baseline;padding:12px 18px;border-radius:14px;background:color-mix(in srgb,var(--rose) 18%,transparent);border:1px solid color-mix(in srgb,var(--rose) 50%,transparent);margin-bottom:18px}
 .prpromo span{color:var(--muted);font-size:.9rem}
-.prpromo.ny{background:transparent;border:1.5px solid color-mix(in srgb,var(--accent) 70%,transparent);padding:16px 22px;box-shadow:none}
+.prpromo.ny{background:linear-gradient(135deg,color-mix(in srgb,var(--rose) 16%,transparent),color-mix(in srgb,var(--accent) 12%,transparent));border:1.5px solid color-mix(in srgb,var(--accent) 70%,transparent);padding:16px 22px;box-shadow:none}
 .prpromo.ny{padding:16px 28px;gap:6px 18px;width:fit-content;max-width:100%;box-sizing:border-box;margin-left:auto;margin-right:auto;flex-direction:column;align-items:center;text-align:center}
 .prpromo.ny b,.prpromo.ny span{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.03em;color:var(--accent-ink)}
 .prpromo.ny b{font-size:1.55rem;line-height:1.25}.prpromo.ny span{font-size:1rem;opacity:.9}
@@ -1855,7 +1855,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
         (sum?'<p class="prsave">ცალ-ცალკე <s>'+PW.fmt(sum)+'</s> · დაზოგავ '+PW.fmt(sum-PW.price(id))+' ('+Math.round((1-PW.price(id)/sum)*100)+'%)</p>':'')+PW.priceHtml(id)+
         '<a class="btn primary" href="#'+pg+'">'+'ანალიზის დაწყება'+'</a></article>';};
     top.innerHTML=card("self","pop")+card("plan","pop")+card("love","pop",TX("prod.badge.love","ყველაზე პოპულარული"))+card("full","best",TX("prod.badge.best","მაქსიმალური სარგებელი"));
-    if(!PW.promo&&PW.pp.full){const e=new Date(PW.pp.full.ends-1+4*36e5),GM=["იანვრის","თებერვლის","მარტის","აპრილის","მაისის","ივნისის","ივლისის","აგვისტოს","სექტემბრის","ოქტომბრის","ნოემბრის","დეკემბრის"];pro.innerHTML='<div class="prpromo ny"><b>საახალწლო შეთავაზება: „სრული ციალი“ −'+PW.pp.full.pct+'%</b><span>მოქმედებს '+e.getUTCDate()+' '+GM[e.getUTCMonth()]+' ჩათვლით</span><span class="nycdl">ფასდაკლების დასრულებამდე დარჩა</span><div class="nycd" role="timer" aria-label="ფასდაკლების დასრულებამდე დარჩენილი დრო" data-end="'+PW.pp.full.ends+'"></div></div>';nyTick();}
+    if(!PW.promo&&PW.pp.full){const e=new Date(PW.pp.full.ends-1+4*36e5),GM=["იანვრის","თებერვლის","მარტის","აპრილის","მაისის","ივნისის","ივლისის","აგვისტოს","სექტემბრის","ოქტომბრის","ნოემბრის","დეკემბრის"];pro.innerHTML='<div class="prpromo ny"><b>საახალწლო შეთავაზება: „სრული ციალი“ −'+PW.pp.full.pct+'%</b><span class="nycdl">ფასდაკლების დასრულებამდე დარჩა</span><div class="nycd" role="timer" aria-label="ფასდაკლების დასრულებამდე დარჩენილი დრო" data-end="'+PW.pp.full.ends+'"></div></div>';nyTick();}
     grid.innerHTML=["asc_natal","year","marriage","trials","career"].map(id=>card(id)).join("");}
 };
 PW.buyOpen=function(id,keys){const P=PW.P[id];if(!P)return;if(P.k==="love"&&keys&&keys.length<2)keys=null;PW.ctx={id,keys};const el=$("buyBody");

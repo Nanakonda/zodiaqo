@@ -399,6 +399,7 @@ tr:last-child td{border-bottom:0}
 select:disabled{opacity:.45}
 .prec{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pill{flex-direction:row;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--fg);font-size:.88rem;cursor:pointer}
+.aonl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.9rem}.aond{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:8px;box-shadow:0 0 8px #4ade80}td.aon{color:#4ade80;white-space:nowrap}
 .pill:has(input:checked){border-color:var(--accent);color:var(--accent)}
 .pill input{accent-color:var(--accent);margin:0}
 .combo{position:relative}
@@ -8941,6 +8942,26 @@ const admDT=(t,y)=>{if(!t)return"—";const p={};new Intl.DateTimeFormat("en-GB"
 const admDay=t=>{const d=new Date(t);return d.toLocaleDateString("en-CA",{timeZone:"Asia/Tbilisi"});};
 async function admCheck(){if(!ACCT.sb||!ACCT.user){ADM.ok=false;return false}
   const {data,error}=await ACCT.sb.rpc("is_admin");ADM.ok=!error&&data===true;if(ADM.ok){try{localStorage.setItem("zw_noclar","1")}catch(e){}}return ADM.ok;}
+/* live activity: anonymous presence count (no identity) + last-seen for signed-in users */
+const LIVE={ch:null,n:0,users:0,pages:{},last:0};
+function livePage(){return (location.hash||"#home").slice(1).split(/[?&]/)[0].slice(0,24)||"home";}
+function liveTouch(force){if(!ACCT.sb||!ACCT.user||document.hidden)return;const t=Date.now();if(!force&&t-LIVE.last<20000)return;LIVE.last=t;ACCT.sb.rpc("touch_seen",{pg:livePage()}).then(()=>{},()=>{});}
+function liveTrack(){if(LIVE.ch&&LIVE.ok)LIVE.ch.track({p:livePage(),u:!!ACCT.user}).catch(()=>{});}
+(function liveInit(n){if(!ACCT.sb){if((n||0)<60)setTimeout(()=>liveInit((n||0)+1),500);return}
+  try{const key=Math.random().toString(36).slice(2,12);LIVE.ch=ACCT.sb.channel("tsiali-online",{config:{presence:{key}}});
+    LIVE.ch.on("presence",{event:"sync"},()=>{const st=LIVE.ch.presenceState(),ks=Object.keys(st);LIVE.n=ks.length;LIVE.users=0;LIVE.pages={};ks.forEach(k=>{const m=st[k][0]||{};if(m.u)LIVE.users++;LIVE.pages[m.p||"home"]=(LIVE.pages[m.p||"home"]||0)+1;});if(window.ADM&&ADM.liveDraw)ADM.liveDraw();});
+    LIVE.ch.subscribe(s=>{if(s==="SUBSCRIBED"){LIVE.ok=true;liveTrack();}});}catch(e){}
+  liveTouch(true);setInterval(()=>liveTouch(false),60000);
+  addEventListener("hashchange",()=>{liveTrack();liveTouch(false);});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)liveTouch(false);});
+})(0);
+function admSeenTxt(em){const s=(ADM.seen||{})[(em||"").toLowerCase()];if(!s)return "—";const ago=Date.now()-Date.parse(s.last_seen);return ago<180000?"● ახლა საიტზეა":admDT(s.last_seen,true);}
+async function admLiveLoad(){if(!ACCT.sb)return;const {data,error}=await ACCT.sb.rpc("admin_seen");if(!error&&data){ADM.seen={};data.forEach(r=>{ADM.seen[(r.email||"").toLowerCase()]=r;});ADM.online=data.filter(r=>Date.now()-Date.parse(r.last_seen)<180000);}if(ADM.drawU)ADM.drawU();ADM.liveDraw();}
+ADM.liveDraw=function(){const b=$("admLiveB");if(!b)return;const on=ADM.online||[],PN={home:"მთავარი",pricing:"ფასები",natal:"ნატალური რუკა",ascendant:"ასცენდენტი",compat:"წყვილის ანალიზი",career:"კარიერა",marriage:"დაოჯახება",year:"წლის პროგნოზი",trials:"გამოწვევები",admin:"ადმინ პანელი",account:"ანგარიში"};
+  const pg=Object.entries(LIVE.pages).sort((a,b)=>b[1]-a[1]).map(([k,v])=>(PN[k]||k)+": "+v).join(" · ");
+  b.innerHTML='<div class="akpis">'+'<div class="akpi"><small>ვიზიტორი ახლა</small><b>'+(LIVE.ok?LIVE.n:"—")+'</b><span>'+(LIVE.ok?LIVE.users+" შესული, "+(LIVE.n-LIVE.users)+" სტუმარი":"კავშირი მყარდება…")+'</span></div>'+'<div class="akpi"><small>შესული ბოლო 3 წუთში</small><b>'+on.length+'</b><span>ელფოსტები ქვემოთ</span></div></div>'+
+    (pg?'<p class="note">გვერდები: '+escH(pg)+'</p>':'')+(on.length?'<ul class="aonl">'+on.map(r=>'<li><span class="aond"></span>'+escH(r.email)+' <span class="muted">· '+escH(PN[r.page]||r.page||"")+'</span></li>').join("")+'</ul>':'<p class="aempty">ამ წუთას შესული მომხმარებელი არ არის.</p>')+
+    '<p class="note">რიცხვი ითვლის ყველა ღია ჩანართს, შენი ჩათვლით. შესული მომხმარებლის აქტივობა ახლდება წუთში ერთხელ.</p>';};
 async function admOpen(){const el=$("admBody");if(!el)return;
   if(!ACCT.sb){ADM.tries=(ADM.tries||0)+1;el.innerHTML='<div class="panel"><p class="muted">'+(ADM.tries>15?'ადმინ პანელი ვერ ჩაიტვირთა. განაახლე გვერდი.':'ადმინ პანელი იტვირთება…')+'</p></div>';if(ADM.tries<=15)setTimeout(admOpen,800);return}
   if(!ACCT.user){el.innerHTML='<div class="panel admgate"><h3>ადმინ პანელი</h3><p class="muted">გასაგრძელებლად შედი ადმინისტრატორის ანგარიშით.</p><button type="button" class="btn primary" id="admLogin">შესვლა</button></div>';$("admLogin").addEventListener("click",acctOpen);return}
@@ -8977,23 +8998,24 @@ async function admOpen(){const el=$("admBody");if(!el)return;
     '<p class="note">ჩართვისას საიტზე ყველა ფასი გადახაზული გამოჩნდება, ფასდაკლებული ფასით და დარჩენილი დღეებით.</p>':'<p class="aempty">ფასდაკლების ჩანაწერი ვერ მოიძებნა.</p>';
   const prodHtml='<form id="admProd" class="aprod"><div class="tbl"><table><thead><tr><th>ანალიზი</th><th>ფასი, ₾</th><th>ჩანს საიტზე</th></tr></thead><tbody>'+pr.data.map(p=>'<tr><td>'+p.title+'</td><td><input type="number" step="0.10" min="0.5" name="p_'+p.id+'" value="'+(+p.price).toFixed(2)+'"></td><td><input type="checkbox" name="a_'+p.id+'"'+(p.active?' checked':'')+' aria-label="'+p.title+' ჩანს საიტზე"></td></tr>').join("")+'</tbody></table></div><div class="row"><button type="submit" class="btn primary">ფასების შენახვა</button><span class="note" aria-live="polite"></span></div></form>';
   const nTx=Object.keys(TXT.o).length;
-  el.innerHTML='<section class="panel" id="admRev"><h3 class="ph3">შეფასებები</h3><p class="muted">იტვირთება…</p></section><section class="panel atx"><h3 class="ph3" style="margin:0">საიტის ტექსტები</h3><p>'+(nTx?'ჩასწორებულია '+nTx+' ტექსტი. ':'')+'ჩართე რედაქტირების რეჟიმი, გადადი საჭირო გვერდზე და დააჭირე ტექსტს, რომლის შეცვლაც გინდა.</p><button type="button" class="btn primary" id="admTx">რედაქტირების რეჟიმის ჩართვა</button></section>'+
+  el.innerHTML='<section class="panel" id="admLive"><h3 class="ph3">ახლა საიტზე</h3><div id="admLiveB"><p class="muted">იტვირთება…</p></div></section><section class="panel" id="admRev"><h3 class="ph3">შეფასებები</h3><p class="muted">იტვირთება…</p></section><section class="panel atx"><h3 class="ph3" style="margin:0">საიტის ტექსტები</h3><p>'+(nTx?'ჩასწორებულია '+nTx+' ტექსტი. ':'')+'ჩართე რედაქტირების რეჟიმი, გადადი საჭირო გვერდზე და დააჭირე ტექსტს, რომლის შეცვლაც გინდა.</p><button type="button" class="btn primary" id="admTx">რედაქტირების რეჟიმის ჩართვა</button></section>'+
     '<div class="akpis">'+kpi("შემოსავალი დღეს",PW.fmt(sum(todayP)),todayP.length+" გაყიდვა")+kpi("ბოლო 7 დღე",PW.fmt(sum(since(7))),since(7).length+" გაყიდვა")+kpi("ბოლო 30 დღე",PW.fmt(sum(since(30))),since(30).length+" გაყიდვა")+kpi("სულ",PW.fmt(sum(paid)),paid.length+" გაყიდვა")+'</div>'+
     '<div class="akpis">'+kpi("მომხმარებლები",O.users_total,"+"+O.users_7d+" ბოლო 7 დღეში")+kpi("მყიდველები",O.buyers,O.users_total?Math.round(O.buyers/O.users_total*100)+"% მომხმარებლებიდან":"")+kpi("საშუალო ჩეკი",paid.length?PW.fmt(sum(paid)/paid.length):"—")+kpi("შენახული ადამიანები",O.people_saved,"პარტნიორები და ახლობლები")+'</div>'+
     '<div class="agrid"><section class="panel"><h3 class="ph3">შემოსავალი ბოლო 30 დღეში</h3>'+chart+'</section><section class="panel"><h3 class="ph3">რა იყიდება ყველაზე მეტად</h3>'+topHtml+'</section></div>'+
     '<section class="panel"><h3 class="ph3">ბოლო შესყიდვები</h3>'+recHtml+'</section>'+
     '<section class="panel"><div class="ahrow"><h3 class="ph3">რეგისტრირებული მომხმარებლები <span class="acount">'+U.length+'</span></h3><div class="row"><label class="pill"><input type="checkbox" id="admMk"> მხოლოდ სიახლეებზე თანხმობით ('+U.filter(u=>u.marketing).length+')</label><button type="button" class="btn ghost" id="admCopy">თანხმობიანი ელფოსტების კოპირება</button><input type="search" id="admQ" placeholder="ძებნა ელფოსტით…" aria-label="მომხმარებლის ძებნა ელფოსტით"></div></div><p class="note" id="admCopyN" aria-live="polite"></p>'+
-      (U.length?'<div class="tbl ausers"><table><thead><tr><th>ელფოსტა</th><th>რეგისტრაცია</th><th>ბოლო შესვლა</th><th>როგორ</th><th>სიახლეები</th><th>შენახული ადამიანები</th><th>შესყიდვები</th></tr></thead><tbody id="admU"></tbody></table></div>':'<p class="aempty">ჯერ არავინ დარეგისტრირებულა.</p>')+'</section>'+
+      (U.length?'<div class="tbl ausers"><table><thead><tr><th>ელფოსტა</th><th>აქტივობა</th><th>რეგისტრაცია</th><th>ბოლო შესვლა</th><th>როგორ</th><th>სიახლეები</th><th>შენახული ადამიანები</th><th>შესყიდვები</th></tr></thead><tbody id="admU"></tbody></table></div>':'<p class="aempty">ჯერ არავინ დარეგისტრირებულა.</p>')+'</section>'+
     '<div class="agrid"><section class="panel"><h3 class="ph3">ფასები</h3>'+prodHtml+'</section><section class="panel"><h3 class="ph3">გახსნის ფასდაკლება</h3>'+promoHtml+'</section></div>'+
     '<p class="note">ახალი რეგისტრაციები ბოლო 30 დღეში: '+Object.values(sgn).reduce((a,b)=>a+b,0)+'. მონაცემები განახლდება გვერდის ხელახლა გახსნისას. <button type="button" class="linkbtn" id="admRe">ახლავე განახლება</button></p>';
   el.querySelectorAll("td.aem").forEach((td,i)=>{td.textContent=rec[i].email||"";});
   const fd=t=>admDT(t,true);
   const drawU=()=>{const tb=$("admU");if(!tb)return;const q=$("admQ").value.trim().toLowerCase(),om=$("admMk").checked;tb.innerHTML="";U.filter(u=>(!q||(u.email||"").toLowerCase().includes(q))&&(!om||u.marketing)).forEach(u=>{const tr=document.createElement("tr");
-    [u.email||"—",fd(u.created_at),fd(u.last_sign_in_at),u.provider==="google"?"Google":"ელფოსტა"+(u.confirmed?"":" (დაუდასტურებელი)"),u.marketing?"✓ თანახმაა":"—",String(u.people),u.buys?u.buys+" · "+PW.fmt(u.spent):"—"].forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===1||i===2)td.className="num";tr.appendChild(td);});tb.appendChild(tr);});};
+    [u.email||"—",admSeenTxt(u.email),fd(u.created_at),fd(u.last_sign_in_at),u.provider==="google"?"Google":"ელფოსტა"+(u.confirmed?"":" (დაუდასტურებელი)"),u.marketing?"✓ თანახმაა":"—",String(u.people),u.buys?u.buys+" · "+PW.fmt(u.spent):"—"].forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===2||i===3)td.className="num";if(i===1&&v.indexOf("●")===0)td.className="aon";tr.appendChild(td);});tb.appendChild(tr);});};
   if($("admU")){drawU();$("admQ").addEventListener("input",drawU);$("admMk").addEventListener("change",drawU);
   $("admCopy").addEventListener("click",()=>{const list=U.filter(u=>u.marketing&&u.email).map(u=>u.email).join(", ");const n=$("admCopyN");
     if(!list){n.textContent="სიახლეებზე თანხმობით ჯერ არავინაა.";return}
     navigator.clipboard.writeText(list).then(()=>{n.textContent=U.filter(u=>u.marketing).length+" ელფოსტა დაკოპირდა.";},()=>{n.textContent=list;});});}
+  ADM.drawU=drawU;admLiveLoad();clearInterval(ADM.liveT);ADM.liveT=setInterval(()=>{if(location.hash==="#admin")admLiveLoad();},30000);
   $("admRe").addEventListener("click",admOpen);
   $("admTx").addEventListener("click",()=>{txEdit(true);location.hash="home";scrollTo(0,0);});
   $("admProd").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,msg=f.querySelector(".note"),b=f.querySelector("button");b.disabled=true;msg.textContent="ინახება…";

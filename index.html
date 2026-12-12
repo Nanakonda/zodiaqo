@@ -268,6 +268,10 @@ svg.foc .seg.on path{fill-opacity:.9}
 @media (min-width:761px){#homePromo .prpromo.hpromo{flex-wrap:nowrap;gap:14px 18px}#homePromo .hpromo>b{flex:0 1 auto;min-width:0;font-size:.98rem}#homePromo .hpromo .nycdl,#homePromo .hpromo .hpgo{white-space:nowrap;flex:none}#homePromo .hpromo .nycd{flex:none}}
 @media (max-width:560px){#homePromo .prpromo.hpromo{flex-direction:column;gap:8px;padding:14px}}
 .tools.hot{align-items:stretch}
+#homePromo:not(:empty){display:block;margin:8px 0 40px}
+#homePromo .prpromo.hpbox{display:flex;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:26px 24px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+#homePromo .prpromo.hpbox:hover{border-color:var(--accent);transform:translateY(-1px)}
+#homePromo .hpbtn{margin-top:14px;pointer-events:none}
 html body .nycd b{font-variant-numeric:tabular-nums!important;font-feature-settings:"tnum" 1,"case" 1!important}
 @media (max-width:560px){html body .nycd small{font-size:.7rem;letter-spacing:0;opacity:.9}#homePromo .hpromo2 .nycd small{font-size:.7rem;opacity:.9}}
 #homePromo:not(:empty){display:flex;justify-content:center}
@@ -1310,7 +1314,6 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
 
   <canvas id="sky" aria-hidden="true"></canvas>
   <section class="sec page home" data-page="home" id="home">
-    <div id="homePromo"></div>
     <div class="hero">
       <div class="hero-text">
         <h1 data-tx="home.1">შენი სრული ნატალური რუკა — <em>უფასოდ</em></h1>
@@ -1325,6 +1328,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
         <div class="wheel" id="wheel"></div>
       </div>
     </div>
+    <div id="homePromo"></div>
     <div class="skytoday" id="skyToday"></div>
 
     <div class="sec-head"><h2 data-tx="home.50">ყველაზე მოთხოვნადი ანალიზები</h2></div>
@@ -1995,7 +1999,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
         (sum?'<p class="prsave">ცალ-ცალკე <s>'+PW.fmt(sum)+'</s> · დაზოგავ '+PW.fmt(sum-PW.price(id))+' ('+Math.round((1-PW.price(id)/sum)*100)+'%)</p>':'')+PW.priceHtml(id)+
         '<a class="btn primary" href="#'+pg+'">'+'ანალიზის დაწყება'+'</a><button type="button" class="btn ghost prgift" data-giftbuy="'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5.5-1.5S9.5 7 12 7zm0 0c1.5-3 5-3.5 5.5-1.5S14.5 7 12 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>აჩუქე სხვას</button></article>';};
     top.innerHTML='<div class="prtop3">'+card("self","pop")+card("plan","pop")+card("love","pop",TX("prod.badge.love","ყველაზე პოპულარული"))+'</div>'+card("full","best",TX("prod.badge.best","მაქსიმალური სარგებელი"));
-    if(!PW.promo&&PW.pp.full){const e=new Date(PW.pp.full.ends-1+4*36e5),GM=["იანვრის","თებერვლის","მარტის","აპრილის","მაისის","ივნისის","ივლისის","აგვისტოს","სექტემბრის","ოქტომბრის","ნოემბრის","დეკემბრის"];pro.innerHTML='<div class="prpromo ny"><b>საახალწლო შეთავაზება: „სრული ციალი“ −'+PW.pp.full.pct+'%</b><span class="nycdl">ფასდაკლების დასრულებამდე დარჩა</span><div class="nycd" role="timer" aria-label="ფასდაკლების დასრულებამდე დარჩენილი დრო" data-end="'+PW.pp.full.ends+'"></div></div>';const hp=$("homePromo");if(hp)hp.innerHTML='<a class="hpromo2" href="#pricing"><b class="hp2t">საახალწლო შეთავაზება: „სრული ციალი“ <em>— −'+PW.pp.full.pct+'%</em></b><div class="hp2r"><span class="hp2l">დასრულებამდე დარჩა</span><div class="nycd" role="timer" aria-label="ფასდაკლების დასრულებამდე დარჩენილი დრო" data-end="'+PW.pp.full.ends+'"></div><span class="hp2go">ნახე შეთავაზება</span></div></a>';nyTick();}else{const hp=$("homePromo");if(hp)hp.innerHTML="";}
+    if(!PW.promo&&PW.pp.full){const e=new Date(PW.pp.full.ends-1+4*36e5),GM=["იანვრის","თებერვლის","მარტის","აპრილის","მაისის","ივნისის","ივლისის","აგვისტოს","სექტემბრის","ოქტომბრის","ნოემბრის","დეკემბრის"];pro.innerHTML='<div class="prpromo ny"><b>საახალწლო შეთავაზება: „სრული ციალი“ −'+PW.pp.full.pct+'%</b><span class="nycdl">ფასდაკლების დასრულებამდე დარჩა</span><div class="nycd" role="timer" aria-label="ფასდაკლების დასრულებამდე დარჩენილი დრო" data-end="'+PW.pp.full.ends+'"></div></div>';const hp=$("homePromo");if(hp)hp.innerHTML='<a class="prpromo ny hpbox" href="#pricing"><b>საახალწლო შეთავაზება: „სრული ციალი“ −'+PW.pp.full.pct+'%</b><span class="nycdl">ფასდაკლების დასრულებამდე დარჩა</span><div class="nycd" role="timer" aria-label="ფასდაკლების დასრულებამდე დარჩენილი დრო" data-end="'+PW.pp.full.ends+'"></div><span class="btn primary hpbtn">ნახე შეთავაზება</span></a>';nyTick();}else{const hp=$("homePromo");if(hp)hp.innerHTML="";}
     grid.innerHTML=["asc_natal","year","marriage","trials","career"].map(id=>card(id)).join("");}
 };
 PW.buyOpen=function(id,keys){const P=PW.P[id];if(!P)return;if(P.k==="love"&&keys&&keys.length<2)keys=null;PW.ctx={id,keys};const el=$("buyBody");

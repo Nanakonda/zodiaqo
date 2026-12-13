@@ -274,7 +274,8 @@ svg.foc .seg.on path{fill-opacity:.9}
 .patcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:22px 20px 18px;min-height:150px;border-radius:16px;border:1px solid var(--line);background:radial-gradient(420px 200px at 100% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 70%),var(--surface);color:var(--fg);cursor:pointer;font:inherit;transition:border-color .2s,transform .2s}
 .patcard:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));transform:translateY(-2px)}
 .patcard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.patcard small,.patcard i,.patcard b{text-transform:none}
+.patcard small,.patcard i{text-transform:none;font-feature-settings:normal;letter-spacing:0;font-family:inherit}
+.patcard{text-transform:none;font-feature-settings:normal}
 .patcard b{text-transform:uppercase}
 .patcard small{color:var(--muted);font-size:.85rem;margin-top:18px}
 .patcard b{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.03em;font-size:1.3rem;line-height:1.25;color:var(--accent)}

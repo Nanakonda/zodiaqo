@@ -1779,7 +1779,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
       <h2 data-tx="pricing.1">აირჩიე შენი ანალიზი</h2>
       <p data-tx="pricing.2" class="lead">საბაზისო მონაცემების ნახვა <b class="hlfree">უფასოა</b>. სრული ანალიზის შეძენისას კი ერთჯერადი გადახდით იღებ მყისიერ და სამუდამო წვდომას — ყოველგვარი ყოველთვიური გამოწერის გარეშე.</p>
     </div>
-        <div class="prgiftnote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5.5-1.5S9.5 7 12 7zm0 0c1.5-3 5-3.5 5.5-1.5S14.5 7 12 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><p><b>აჩუქე „ციალი“.</b> ნებისმიერი პაკეტი შეგიძლია საჩუქრად გაუგზავნო ანიმირებული ბარათით: დააჭირე „აჩუქე სხვას“.</p></div>
+        <div class="prgiftnote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5.5-1.5S9.5 7 12 7zm0 0c1.5-3 5-3.5 5.5-1.5S14.5 7 12 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><p><b>„ციალი“ საჩუქრად.</b> ნებისმიერი პაკეტი შეგიძლია ახლობელს გაუგზავნო ანიმაციური სასაჩუქრე ბარათით. სასურველ პაკეტზე დააჭირე ღილაკს „აჩუქე სხვას“.</p></div>
         <div class="prtop" id="prTop"></div>
     <h3 data-tx="pricing.9">ცალკეული ანალიზები</h3>
     <div class="prgrid" id="prGrid"></div>
@@ -7336,7 +7336,7 @@ setTimeout(()=>{try{if($("sbU"))$("aoHint").hidden=!$("sbU").checked;
 const GIFT_URL=c=>location.origin+location.pathname+"?gift="+encodeURIComponent(c);
 PW.giftOpen=function(id){const P=PW.P[id];if(!P)return;PW.ctx={id,keys:null,gift:true};const u=window.ACCT_USER&&window.ACCT_USER(),el=$("buyBody"),t=TX("prod."+id+".t",P.t);
   const sent=(PW.sent||[]).filter(g=>PW.owned.some(o=>o.chart_key==="gift:"+g.code));
-  el.innerHTML='<h3 id="buyT">აჩუქე „'+t+'“</h3><p class="note">მიმღები მიიღებს ბმულს ანიმირებული სასაჩუქრე ბარათით. ბარათის გახსნის შემდეგ ანალიზი მის მონაცემებზე გაიხსნება.</p>'+
+  el.innerHTML='<h3 id="buyT">აჩუქე „'+t+'“</h3><p class="note">მიმღებს მიუვა ბმული ანიმაციური სასაჩუქრე ბარათით. ბარათის გახსნის შემდეგ ანალიზი მის მონაცემებზე გაიხსნება.</p>'+
     (P.li?'<ul class="princ">'+P.li.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+PW.priceHtml(id)+
     (!u?'<p class="note">საჩუქრის საყიდლად გაიარე ავტორიზაცია.</p><button type="button" class="btn primary" data-bacct>შესვლა / რეგისტრაცია</button>':
      (PW.mode!=="live"||PAY_PAUSED)?'<button type="button" class="btn primary" disabled>გადახდა მალე ჩაირთვება</button>':
@@ -7346,7 +7346,7 @@ PW.giftOpen=function(id){const P=PW.P[id];if(!P)return;PW.ctx={id,keys:null,gift
     '<p class="pwtrust"><span class="paylogos" aria-label="მიიღება VISA და Mastercard ბარათები"><img src="img/visa.svg" alt="VISA" width="48" height="31"><img src="img/mastercard.svg" alt="Mastercard" width="48" height="31"></span></p>';
   $("buyBox").hidden=false;const f=el.querySelector("input:not([type=checkbox]),button:not([disabled])");if(f)f.focus();};
 PW.giftReady=function(code){const url=GIFT_URL(code);
-  $("buyBody").innerHTML='<h3 id="buyT">საჩუქარი მზადაა!</h3><p class="note">გაუგზავნე ეს ბმული ადამიანს, ვისაც ჩუქნი. ბმულის გახსნისას ის ანიმირებულ სასაჩუქრე ბარათს ნახავს. ბმული ყოველთვის გექნება აქვე, ღილაკში „აჩუქე“.</p>'+
+  $("buyBody").innerHTML='<h3 id="buyT">საჩუქარი მზადაა!</h3><p class="note">გაუგზავნე ეს ბმული ადამიანს, ვისაც ჩუქნი. ბმულის გახსნისას ის ანიმაციურ სასაჩუქრე ბარათს ნახავს. ბმული ყოველთვის გექნება აქვე, ღილაკში „აჩუქე“.</p>'+
     '<div class="glink"><input readonly id="gLink" value="'+url+'" aria-label="საჩუქრის ბმული"><button type="button" class="btn primary" data-gcopy="'+code+'">კოპირება</button></div>'+
     '<div class="row" style="justify-content:center"><button type="button" class="btn ghost" data-gshare="'+code+'">გაზიარება</button><a class="btn ghost" href="'+url+'" target="_blank" rel="noopener">ბარათის ნახვა</a></div><p class="note gcmsg" aria-live="polite"></p><button type="button" class="btn ghost" data-bclose>დახურვა</button>';
   $("buyBox").hidden=false;};

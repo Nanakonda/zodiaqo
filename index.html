@@ -2309,7 +2309,7 @@ const today=new Date();
 const nowPs=positions(today);
 const lon=nowPs[0].lon;
 const sunIdx=sIdx(lon);
-$("sunNow").innerHTML="დღეს, "+today.getDate()+" "+MONTHS[today.getMonth()]+", მზე <b>"+LOC[sunIdx]+"ა</b> · "+deg(lon)+" "+gl(S[sunIdx])+(HAS?" · მთვარე <b>"+LOC[sIdx(nowPs[1].lon)]+"ა</b>":"");
+$("sunNow").innerHTML="დღეს "+today.getDate()+" "+MONTHS[today.getMonth()]+"ა. მზე <b>"+LOC[sunIdx]+"ა</b> ("+gl(S[sunIdx])+" "+deg(lon)+")"+(HAS?", მთვარე კი <b>"+LOC[sIdx(nowPs[1].lon)]+"ა</b>":"")+".";
 /* today's sky: daily tip from the Moon's sign and phase, plus current retrogrades */
 window.skyRender=function(now){const box=$("skyToday");if(!box||!HAS)return;const today=now||new Date(),nowPs=positions(today),dayN=Math.floor((today.getTime()-today.getTimezoneOffset()*6e4)/864e5);
   const MT=["დღე სწრაფ გადაწყვეტილებებს უწყობს ხელს. ენერგია ფიზიკურ აქტივობას მოახმარე, ემოციურ გადაწყვეტილებებს კი ნუ იჩქარებ.",

@@ -274,6 +274,8 @@ svg.foc .seg.on path{fill-opacity:.9}
 .patcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:22px 20px 18px;min-height:150px;border-radius:16px;border:1px solid var(--line);background:radial-gradient(420px 200px at 100% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 70%),var(--surface);color:var(--fg);cursor:pointer;font:inherit;transition:border-color .2s,transform .2s}
 .patcard:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));transform:translateY(-2px)}
 .patcard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.patcard small,.patcard i,.patcard b{text-transform:none}
+.patcard b{text-transform:uppercase}
 .patcard small{color:var(--muted);font-size:.85rem;margin-top:18px}
 .patcard b{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.03em;font-size:1.3rem;line-height:1.25;color:var(--accent)}
 .patcard i{font-style:normal;margin-top:auto;padding-top:10px;font-size:.8rem;color:var(--muted)}
@@ -9009,14 +9011,14 @@ window.patRender=function(ps,f){const box=$("patBox"),gr=$("patGrid");if(!box||!
   const key=PW.key(f),cards=[];window.__patKey=key;
   ["moon","venus"].forEach(pk=>{const p=ps.find(x=>x.k===PAT_PL[pk].k);if(!p)return;const si=sIdx(p.lon),d=PAT[pk][si];if(!d)return;cards.push({pk,si,d});});
   if(!cards.length){box.hidden=true;return}
-  gr.innerHTML=cards.map(c=>'<button type="button" class="patcard" data-pat="'+c.pk+':'+c.si+'"><span class="patchip" aria-hidden="true">'+PAT_PL[c.pk].g+VS+' '+S[c.si]+VS+'</span><small>'+PAT_PL[c.pk].n+' '+PAT_LOC[c.si]+'</small><b>'+c.d.t+'</b><i>'+(c.d.st?'შეჯამება და სრული ისტორია':'შეჯამება')+'</i></button>').join("");
+  gr.innerHTML=cards.map(c=>'<button type="button" class="patcard" data-pat="'+c.pk+':'+c.si+'"><span class="patchip" aria-hidden="true">'+PAT_PL[c.pk].g+VS+' '+S[c.si].g+VS+'</span><small>'+PAT_PL[c.pk].n+' '+PAT_LOC[c.si]+'</small><b>'+c.d.t+'</b><i>'+(c.d.st?'შეჯამება და სრული ისტორია':'შეჯამება')+'</i></button>').join("");
   box.hidden=false;};
 function patOpen(pk,si){const d=PAT[pk][si];if(!d)return;const key=window.__patKey,own=PW.has("pattern",[key]);
   let v=$("patView");if(!v){v=document.createElement("div");v.id="patView";v.className="patv";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-labelledby","patT");document.body.appendChild(v);
     v.addEventListener("click",e=>{if(e.target===v||e.target.closest("[data-patx]"))patClose();const s=e.target.closest("[data-patgo]");if(s)patStory(+s.dataset.patgo);const b=e.target.closest("[data-patbuy]");if(b){patClose();PW.buyOpen(b.dataset.patbuy,[window.__patKey]);}});
     v.addEventListener("keydown",e=>{if(e.key==="Escape")patClose();if(v.dataset.mode==="story"){if(e.key==="ArrowRight")patStep(1);if(e.key==="ArrowLeft")patStep(-1);}});}
   v.dataset.pk=pk;v.dataset.si=si;v.dataset.mode="sum";
-  const head='<button type="button" class="patx" data-patx aria-label="დახურვა">×</button><div class="pathd"><small>'+PAT_PL[pk].n+' '+PAT_LOC[si]+'</small><h3 id="patT">'+d.t+'</h3><span class="patchip" aria-hidden="true">'+PAT_PL[pk].g+VS+' '+S[si]+VS+'</span></div>';
+  const head='<button type="button" class="patx" data-patx aria-label="დახურვა">×</button><div class="pathd"><small>'+PAT_PL[pk].n+' '+PAT_LOC[si]+'</small><h3 id="patT">'+d.t+'</h3><span class="patchip" aria-hidden="true">'+PAT_PL[pk].g+VS+' '+S[si].g+VS+'</span></div>';
   const foot=d.st?(own?'<button type="button" class="btn primary" data-patgo="0">სრული ისტორია · '+d.st.length+' ნაწილი</button>':
       '<div class="patlock"><p><b>სრული ისტორია</b>: '+d.st.length+' ნაწილი იმაზე, საიდან მოდის ეს თვისება, როგორ ვლინდება და რა გზა გაქვს წინ.</p><div class="row"><button type="button" class="btn primary" data-patbuy="self">გახსენი „შენი თავით“</button><button type="button" class="btn ghost" data-patbuy="full">„სრული ციალი“</button></div></div>')
     :'<p class="note patsoon">ამ თემის სრული ისტორია მალე დაემატება.</p>';

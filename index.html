@@ -9193,12 +9193,13 @@ window.addEventListener("hashchange",()=>{if(TXT.edit){txClose();const pg=locati
 })();
 </script>
 <div class="ckbar" id="ckBar" role="region" aria-label="ქუქი-ფაილები" hidden>
-  <p>საიტის გასაუმჯობესებლად ვიყენებთ ქუქი-ფაილებს და ანონიმურ სტატისტიკას (Microsoft Clarity). <a href="privacy.html" target="_blank" rel="noopener">დაწვრილებით</a></p>
+  <p>საიტის გასაუმჯობესებლად ვიყენებთ ქუქი-ფაილებს და ანონიმურ სტატისტიკას (Microsoft Clarity, Google). <a href="privacy.html" target="_blank" rel="noopener">დაწვრილებით</a></p>
   <div class="ckbtns"><button type="button" class="btn ghost" data-ck="n">უარი</button><button type="button" class="btn primary" data-ck="y">ვეთანხმები</button></div>
 </div>
 <script>
 (function(){const K="zw_ck";let v=null,adm=null;try{v=localStorage.getItem(K);adm=localStorage.getItem("zw_noclar");}catch(e){}
-  function load(){if(adm||window.clarity)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zr22f9bi1b");}
+  function gtm(){if(window.__gtm)return;window.__gtm=1;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});const t=document.createElement("script");t.async=true;t.src="https://www.googletagmanager.com/gtm.js?id=GTM-MZLNZ9BK";document.head.appendChild(t);}
+  function load(){if(adm)return;gtm();if(window.clarity)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zr22f9bi1b");}
   const bar=document.getElementById("ckBar");
   if(v==="y")load();else if(v!=="n"&&bar)bar.hidden=false;
   if(bar)bar.addEventListener("click",e=>{const b=e.target.closest("[data-ck]");if(!b)return;try{localStorage.setItem(K,b.dataset.ck);}catch(x){}bar.hidden=true;if(b.dataset.ck==="y")load();});

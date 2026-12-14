@@ -8246,7 +8246,7 @@ function buildMarriage(){const el=$("mrRes");if(!el)return;const b=lifeBase();if
   if(now>A0&&now<A1)svg+='<line x1="'+x(now)+'" x2="'+x(now)+'" y1="0" y2="'+Hh+'" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/><text x="'+(x(now)+4)+'" y="11" font-size="11" fill="var(--accent)">ახლა</text>';
   svg+='</svg>';
   const sat7=an&&H(P("Saturn").lon)===7,late=[sat7&&"სატურნი მე-⁠7 სახლში",sep(P("Saturn").lon,ven)<=6&&"სატურნი ვენერასთან",sIdx(ven)===9&&"ვენერა თხის რქაში"].filter(Boolean),
-    early=[an&&[1,5,7].includes(H(ven))&&"ვენერა "+hLoc(H(ven)),an&&H(P("Jupiter").lon)===7&&"იუპიტერი მე-⁠7 სახლში",["Venus","Jupiter"].includes(r7)&&"მე-⁠7 სახლს „კეთილი“ პლანეტა მართავს"].filter(Boolean);
+    early=[an&&[1,5,7].includes(H(ven))&&"ვენერა "+hLoc(H(ven)),an&&H(P("Jupiter").lon)===7&&"იუპიტერი მე-⁠7 სახლში",["Venus","Jupiter"].includes(r7)&&"მე-⁠7 სახლს ხელსაყრელი პლანეტა მართავს"].filter(Boolean);
   const p7=an?b.ps.filter(p=>H(p.lon)===7):[];
   el.innerHTML='<div class="panel"><h3 class="ph3">ყველაზე სავარაუდო პერიოდები</h3><p class="note">სვეტები აჩვენებს, ყოველ წელს „ქორწინების“ რამდენი ნიშანი ემთხვევა ერთმანეთს. ოქროსფერი სვეტები ყველაზე ძლიერ წლებს აღნიშნავს.</p><div class="tlwrap">'+svg+'</div>'+
     '<p class="note tipnote">პროგნოზი მოიცავს შენი ცხოვრების პერიოდს 16-დან 56 წლამდე (გავლილი წლების ჩათვლით) და ეფუძნება მხოლოდ შენს რუკას. <a href="#compat">წყვილის ანალიზში</a> კი ჩანს მხოლოდ ორივესთვის ერთდროულად ხელსაყრელი წლები, რის გამოც თარიღები შეიძლება განსხვავდებოდეს.</p>'+
@@ -8256,7 +8256,7 @@ function buildMarriage(){const el=$("mrRes");if(!el)return;const b=lifeBase();if
    '<p><b>ვენერა '+LOC[sIdx(ven)]+'.</b> '+RT.Venus[sIdx(ven)]+'</p>'+
    (an?'<p><b>მე-⁠7 სახლი '+LOC[sIdx(an.cusps[6])]+'.</b> '+P7[sIdx(an.cusps[6])]+'</p>'+p7.map(p=>'<p><b>'+p.ka+' მე-⁠7 სახლში.</b> '+(PHS[p.k]?PHS[p.k][6]:'')+'</p>').join("")+
      '<p><b>სად შეიძლება გაიცნო პარტნიორი:</b> მე-⁠7 სახლის მმართველი, '+P(r7).ka+', '+hLoc(H(r7l))+'ა: ეს მიუთითებს, რომ შეიძლება გაიცნო '+MEET[H(r7l)-1]+'.</p>':'')+
-   (late.length||early.length?'<p><b>ადრე თუ გვიან?</b> '+(late.length?'გვიანი ან გააზრებული ქორწინებისკენ მიუთითებს: '+late.join(", ")+'. ':'')+(early.length?'ადრეული ან ადვილი დაოჯახებისკენ მიუთითებს: '+early.join(", ")+'.':'')+'</p>':'')+
+   (late.length||early.length?'<p><b>ადრე თუ გვიან?</b> '+(early.length&&late.length?'შენს რუკაში ორივე ტენდენცია იკვეთება: ერთი მხრივ, ადრეული დაოჯახების ხელშემწყობი ნიშნები ('+early.join(", ")+'), მეორე მხრივ კი — დროში გამოცდილი და გააზრებული არჩევანის მოთხოვნილება ('+late.join(", ")+').':early.length?'შენს რუკაში ადრეული და ბუნებრივად განვითარებული დაოჯახების ნიშნები იკვეთება ('+early.join(", ")+').':'შენს რუკაში შედარებით გვიანი, თუმცა ღრმად გააზრებული და მყარი ქორწინების ნიშნები ჩანს ('+late.join(", ")+').')+'</p>':'')+
    '<p class="note">წლები ასტროლოგიის ტრადიციულ მეთოდებს ეყრდნობა. ისინი ხელსაყრელ პერიოდებს აჩვენებს და არა იმას, რაც აუცილებლად მოხდება.</p></div>';}
 /* ---------- destiny matrix: 22 arcana ---------- */
 const MXA={

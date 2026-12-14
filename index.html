@@ -1857,7 +1857,7 @@ function txInit(){
 /* mode: "off" = everything open (until card payments are connected), "preview" = locks shown (?pw=1), "live" = payments on */
 const PW_LIVE=true;
 /* temporary: card payments paused until the Flitt account is switched to live */
-const PAY_PAUSED=true;
+const PAY_PAUSED=false;
 const PW={mode:"off",owned:[],promo:null,ctx:null,
   P:{
     asc_natal:{t:"ასცენდენტის დადგენა",k:"single",p:14.90,inc:["asc"],pop:true,d:"დაბადების დრო არ იცი? ციალი გამოთვლის, დაახლოებით რომელ საათზე დაიბადე და რომელია შენი ასცენდენტი."},

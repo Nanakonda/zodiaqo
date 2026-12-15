@@ -7,7 +7,7 @@
 <meta name="description" content="ციალი, ასტროლოგია ქართულად: ასცენდენტის დადგენა დაბადების დროის გარეშე, კარმული კავშირები, ნატალური რუკა და წყვილის ანალიზი.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
-<body><title>ციალი</title>
+<body data-clarity-unmask="true"><title>ციალი</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1346,8 +1346,8 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
     <div class="row"><button type="button" class="btn primary" id="txSave">შენახვა</button><button type="button" class="btn ghost" id="txReset">საწყისზე დაბრუნება</button><button type="button" class="linkbtn" id="txCancel">გაუქმება</button></div>
     <p class="note" id="txMsg" aria-live="polite"></p>
   </div>
-  <div id="buyBox" class="acctov" data-clarity-mask="true" hidden><div class="panel acctp" role="dialog" aria-modal="true" aria-labelledby="buyT"><button type="button" class="acctx" id="buyX" aria-label="დახურვა">×</button><div id="buyBody"></div></div></div>
-  <div id="acctBox" class="acctov" data-clarity-mask="true" hidden><div class="panel acctp" role="dialog" aria-modal="true" aria-labelledby="acctT"><button type="button" class="acctx" id="acctX" aria-label="დახურვა">×</button><div id="acctBody"></div></div></div>
+  <div id="buyBox" class="acctov" hidden><div class="panel acctp" role="dialog" aria-modal="true" aria-labelledby="buyT"><button type="button" class="acctx" id="buyX" aria-label="დახურვა">×</button><div id="buyBody"></div></div></div>
+  <div id="acctBox" class="acctov" hidden><div class="panel acctp" role="dialog" aria-modal="true" aria-labelledby="acctT"><button type="button" class="acctx" id="acctX" aria-label="დახურვა">×</button><div id="acctBody"></div></div></div>
 
   <canvas id="sky" aria-hidden="true"></canvas>
   <section class="sec page home" data-page="home" id="home">
@@ -1403,7 +1403,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
     <div class="sec-head revhead"><h2 data-tx="home.60">რას ამბობენ „ციალზე“</h2></div>
     <div class="revs" id="revList"></div>
     <div class="revcta"><p class="muted" id="revEmpty" data-tx="home.61">იყავი პირველი, ვინც „ციალს“ შეაფასებს.</p><button type="button" class="btn ghost" id="revAdd"><span data-tx="home.62">დატოვე შეფასება</span></button></div>
-    <form class="panel revform" id="revForm" data-clarity-mask="true" hidden>
+    <form class="panel revform" id="revForm" hidden>
       <h3 class="ph3" data-tx="home.63">შენი შეფასება</h3>
       <div class="revstars" role="radiogroup" aria-label="შეფასება 1-დან 5-მდე"><label><input type="radio" name="rating" value="5" checked><span aria-hidden="true">★</span><i class="sr">5</i></label><label><input type="radio" name="rating" value="4"><span aria-hidden="true">★</span><i class="sr">4</i></label><label><input type="radio" name="rating" value="3"><span aria-hidden="true">★</span><i class="sr">3</i></label><label><input type="radio" name="rating" value="2"><span aria-hidden="true">★</span><i class="sr">2</i></label><label><input type="radio" name="rating" value="1"><span aria-hidden="true">★</span><i class="sr">1</i></label></div>
       <label class="fl">სახელი<input type="text" name="name" maxlength="40" required placeholder="მაგ. ნინო"></label>
@@ -1431,7 +1431,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
       <div class="main">
     <div class="panel natal">
       <div class="natal-left">
-        <div class="bslot"><div id="bformBox" data-clarity-mask="true">
+        <div class="bslot"><div id="bformBox">
         <div class="ascwho"><span class="flabel">ვისთვის არის ანალიზი?</span><div class="prec" role="radiogroup" aria-label="ვისთვის არის ანალიზი"><label class="pill"><input type="radio" name="ascwho" value="me" checked> ჩემთვის</label><label class="pill"><input type="radio" name="ascwho" value="other"> სხვისთვის</label></div></div>
         <div class="ascother" id="aoBox" hidden><div class="frow"><label class="flabel" for="aoName">მისი სახელი</label><div class="fctl"><input id="aoName" class="nmin" type="text" maxlength="24" autocomplete="off" placeholder="მაგ. გიორგი"></div></div><div id="aoPick"></div><p class="note">შეიყვანე იმ ადამიანის მონაცემები, ვისთვისაც ანალიზს ხსნი (მაგ. პარტნიორის, მეგობრის ან ოჯახის წევრის). შენი მონაცემები არ შეიცვლება. ასცენდენტის კითხვარში კითხვებს მასზე უპასუხე, ხოლო თუ რამე არ იცი, მონიშნე „არ ვიცი“.</p><div class="aosave"><button type="button" class="btn ghost" id="aoSaveBtn" hidden>შეინახე ეს ადამიანი</button><span class="note" id="aoSaveMsg" aria-live="polite"></span></div></div>
         <div class="bform">
@@ -1808,7 +1808,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
     <span class="flinks"><a data-tx="ftr.3" href="https://tsiali.com/terms.html" target="_blank" rel="noopener">წესები და პირობები</a> · <a data-tx="ftr.4" href="https://tsiali.com/privacy.html" target="_blank" rel="noopener">კონფიდენციალურობის პოლიტიკა</a> · <a data-tx="ftr.5" href="https://tsiali.com/refund.html" target="_blank" rel="noopener">თანხის დაბრუნება</a></span>
   </footer>
   <div class="chatfab" id="chatFab">
-    <div class="chatpop" id="chatPop" data-clarity-mask="true" hidden>
+    <div class="chatpop" id="chatPop" hidden>
       <p data-tx="chat.t">მოგვწერე და გიპასუხებთ</p>
       <button type="button" class="btn primary" id="chatOpen">აქვე მოგვწერე</button>
       <form id="chatForm" class="chatform" hidden novalidate>
@@ -7379,7 +7379,7 @@ async function giftView(code){let n=0;while(!ACCT.sb&&n++<40)await new Promise(r
   const card='<div class="gvcard" role="document"><div class="gvlogo">✦ ციალი</div><p class="gvsub">საჩუქარი შენთვის'+(g&&g.to_name?', '+escH(g.to_name):'')+'</p>'+(t?'<h2 class="gvprod" id="gvT">„'+escH(t)+'“</h2>':'<h2 class="gvprod" id="gvT">საჩუქარი</h2>')+
     (g&&g.from_name?'<p class="gvfrom">საჩუქარს გიგზავნის: <b>'+escH(g.from_name)+'</b></p>':'')+(g&&g.message?'<blockquote class="gvmsg">'+escH(g.message)+'</blockquote>':'')+
     (P&&P.li?'<ul class="gvli">'+P.li.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+act+'</div>';
-  const v=document.createElement("div");v.id="giftView";v.className="gv";v.setAttribute("data-clarity-mask","true");v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-labelledby","gvT");
+  const v=document.createElement("div");v.id="giftView";v.className="gv";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-labelledby","gvT");
   v.innerHTML='<div class="gvsky" aria-hidden="true">'+Array.from({length:46},()=>'<span style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;animation-delay:'+(Math.random()*3).toFixed(2)+'s;'+(Math.random()<.3?'width:4px;height:4px':'')+'"></span>').join("")+'</div>'+
     '<button type="button" class="gvx" data-gvclose aria-label="დახურვა">×</button>'+
     '<div class="gvstage"><button type="button" class="gvenv" id="gvEnv" aria-label="კონვერტის გახსნა"><span class="gvback"></span><span class="gvpeek">✦</span><span class="gvfront"></span><span class="gvflap"></span><span class="gvseal">✦</span></button><p class="gvhint">შეეხე კონვერტს</p></div>'+
@@ -9194,7 +9194,7 @@ window.addEventListener("hashchange",()=>{if(TXT.edit){txClose();const pg=locati
 })();
 </script>
 <div class="ckbar" id="ckBar" role="region" aria-label="ქუქი-ფაილები" hidden>
-  <p>საიტის გასაუმჯობესებლად ვიყენებთ ქუქი-ფაილებს და ანონიმურ სტატისტიკას (Microsoft Clarity, Google). <a href="privacy.html" target="_blank" rel="noopener">დაწვრილებით</a></p>
+  <p>საიტის გასაუმჯობესებლად ვიყენებთ ქუქი-ფაილებს, სტატისტიკასა და სესიების ჩანაწერებს (Microsoft Clarity, Google). <a href="privacy.html" target="_blank" rel="noopener">დაწვრილებით</a></p>
   <div class="ckbtns"><button type="button" class="btn ghost" data-ck="n">უარი</button><button type="button" class="btn primary" data-ck="y">ვეთანხმები</button></div>
 </div>
 <script>

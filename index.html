@@ -153,7 +153,17 @@ html,body{overflow-x:clip}
 .prwel{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:18px 20px;margin:6px 0 22px;border:1px dashed color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .prwel b{color:var(--accent);font-size:1.05rem}.prwel .btn{margin-top:6px}.prwelg{margin:0 0 30px}.prwelg[hidden]{display:none!important}
 .welp{align-items:center;text-align:center}.welp h3{color:var(--accent);font-size:1.6rem}.welp p{max-width:34ch}.welico{color:var(--accent);font-size:1.6rem;line-height:1}
-.welp .nycd,.prwel .nycd{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.welp .nycd span,.prwel .nycd span{display:flex;align-items:baseline;gap:3px;padding:5px 10px;border-radius:9px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line)}.welp .nycd b,.prwel .nycd b{color:var(--accent);font-size:1rem}.welp .nycd small,.prwel .nycd small{font-size:.62rem;opacity:.75}#prWel{scroll-margin-top:20px}.prwel>span{color:var(--muted);font-size:.9rem;max-width:56ch}
+.welp .nycd,.prwel .nycd{display:flex;gap:8px;justify-content:center;margin:2px 0 0}
+.welp .nycd span,.prwel .nycd span{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:8px 6px 6px;border-radius:12px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line)}
+.welp .nycd b,.prwel .nycd b{font-size:1.6rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:0}
+.welp .nycd small,.prwel .nycd small{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;font-size:.6rem;color:var(--fg);opacity:.8;margin-top:4px;letter-spacing:.04em}
+@media (max-width:600px){.welp .nycd span,.prwel .nycd span{min-width:52px;flex:none}.welp .nycd b,.prwel .nycd b{font-size:1.3rem}}
+.welp{max-width:430px;padding:34px 30px 30px;gap:0}
+.welp .welico{margin-bottom:8px}.welp h3{margin:0 0 14px;font-size:1.75rem}
+.welp .welmsg{max-width:32ch;font-size:1.05rem;line-height:1.65;text-wrap:balance;margin:0 0 22px}
+.welp .welmsg strong{color:var(--accent);font-weight:600;white-space:nowrap}
+.welp .wellbl{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.04em;font-size:.72rem;color:var(--muted);margin:0 0 8px}
+.welp [data-welgo]{margin-top:24px;min-width:220px}#prWel{scroll-margin-top:20px}.prwel>span{color:var(--muted);font-size:.9rem;max-width:56ch}
 a.hpromo{text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}
 a.hpromo:hover{transform:translateY(-2px);border-color:var(--accent)}
 a.hpromo .hpgo{font-style:normal;margin-top:10px;font-size:.88rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
@@ -1355,7 +1365,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
     <div class="row"><button type="button" class="btn primary" id="txSave">შენახვა</button><button type="button" class="btn ghost" id="txReset">საწყისზე დაბრუნება</button><button type="button" class="linkbtn" id="txCancel">გაუქმება</button></div>
     <p class="note" id="txMsg" aria-live="polite"></p>
   </div>
-  <div id="welBox" class="acctov" hidden><div class="panel acctp welp" role="dialog" aria-modal="true" aria-labelledby="welT"><button type="button" class="acctx" data-welx aria-label="დახურვა">×</button><span class="welico" aria-hidden="true">✦</span><h3 id="welT">გილოცავ!</h3><p>შენ, როგორც ციალის ახალ მომხმარებელს, ცალკეულ პროდუქტებზე 20%-იანი ფასდაკლება გაქვს.</p><span class="muted">შეთავაზების დასრულებამდე დარჩა</span><div class="nycd" id="welCd" role="timer" aria-label="შეთავაზების დასრულებამდე დარჩენილი დრო"></div><button type="button" class="btn primary big" data-welgo>ნახე შეთავაზება</button></div></div>
+  <div id="welBox" class="acctov" hidden><div class="panel acctp welp" role="dialog" aria-modal="true" aria-labelledby="welT"><button type="button" class="acctx" data-welx aria-label="დახურვა">×</button><span class="welico" aria-hidden="true">✦</span><h3 id="welT">გილოცავ!</h3><p class="welmsg">შენ, როგორც ციალის ახალ მომხმარებელს, ცალკეულ პროდუქტებზე <strong>20%-იანი ფასდაკლება</strong> გაქვს.</p><span class="wellbl">შეთავაზების დასრულებამდე დარჩა</span><div class="nycd" id="welCd" role="timer" aria-label="შეთავაზების დასრულებამდე დარჩენილი დრო"></div><button type="button" class="btn primary big" data-welgo>ნახე შეთავაზება</button></div></div>
   <div id="buyBox" class="acctov" hidden><div class="panel acctp" role="dialog" aria-modal="true" aria-labelledby="buyT"><button type="button" class="acctx" id="buyX" aria-label="დახურვა">×</button><div id="buyBody"></div></div></div>
   <div id="acctBox" class="acctov" hidden><div class="panel acctp" role="dialog" aria-modal="true" aria-labelledby="acctT"><button type="button" class="acctx" id="acctX" aria-label="დახურვა">×</button><div id="acctBody"></div></div></div>
 

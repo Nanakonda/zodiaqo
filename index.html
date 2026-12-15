@@ -152,7 +152,8 @@ html,body{overflow-x:clip}
 #homePromo.hpwait:empty{min-height:260px;margin:8px 0 40px}
 .prwel{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:18px 20px;margin:6px 0 22px;border:1px dashed color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .prwel b{color:var(--accent);font-size:1.05rem}.prwel .btn{margin-top:6px}.prwelg{margin:0 0 30px}.prwelg[hidden]{display:none!important}
-.welp{align-items:center;text-align:center}.welp h3{color:var(--accent);font-size:1.6rem}.welp p{max-width:34ch}.welico{color:var(--accent);font-size:1.6rem;line-height:1}.prwel>span{color:var(--muted);font-size:.9rem;max-width:56ch}
+.welp{align-items:center;text-align:center}.welp h3{color:var(--accent);font-size:1.6rem}.welp p{max-width:34ch}.welico{color:var(--accent);font-size:1.6rem;line-height:1}
+.welp .nycd,.prwel .nycd{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.welp .nycd span,.prwel .nycd span{display:flex;align-items:baseline;gap:3px;padding:5px 10px;border-radius:9px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line)}.welp .nycd b,.prwel .nycd b{color:var(--accent);font-size:1rem}.welp .nycd small,.prwel .nycd small{font-size:.62rem;opacity:.75}#prWel{scroll-margin-top:20px}.prwel>span{color:var(--muted);font-size:.9rem;max-width:56ch}
 a.hpromo{text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}
 a.hpromo:hover{transform:translateY(-2px);border-color:var(--accent)}
 a.hpromo .hpgo{font-style:normal;margin-top:10px;font-size:.88rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
@@ -9075,7 +9076,7 @@ function patStep(dl){const v=$("patView"),d=PAT[v.dataset.pk][+v.dataset.si],i=(
 document.addEventListener("click",e=>{const c=e.target.closest("[data-pat]");if(c){const [pk,si]=c.dataset.pat.split(":");patOpen(pk,+si);}});
 window.prFlash=function(){let n=0;const go=()=>{const c=document.querySelector(".prc .prstar"),k=c&&c.closest(".prc");if(!k||!k.offsetParent){if(++n<40)return setTimeout(go,100);return;}k.scrollIntoView({behavior:"smooth",block:"center"});k.classList.remove("prflash");setTimeout(()=>{void k.offsetWidth;k.classList.add("prflash");setTimeout(()=>k.classList.remove("prflash"),2700);},650);};go();};document.addEventListener("click",e=>{const t=e.target.closest(".prgo,#homePromo a.hpbox");if(!t)return;if(t.tagName==="A"){e.preventDefault();if(location.hash!=="#pricing")location.hash="#pricing";}prFlash();});
 document.addEventListener("click",e=>{if(e.target.closest("[data-wacct]"))try{acctOpen();}catch(_){}});
-function welShow(scroll){PW.welOpen=1;let n=0;const go=()=>{const g=$("prWelG");if(!g||!$("prWel").offsetParent){if(++n<40)return setTimeout(go,100);return;}g.hidden=false;const b=document.querySelector("[data-welshow]");if(b){b.setAttribute("aria-expanded","true");b.textContent="შეთავაზების დამალვა";}if(scroll)g.scrollIntoView({behavior:"smooth",block:"start"});};go();}
+function welShow(scroll){PW.welOpen=1;let n=0;const go=()=>{const g=$("prWelG");if(!g||!$("prWel").offsetParent){if(++n<40)return setTimeout(go,100);return;}g.hidden=false;const b=document.querySelector("[data-welshow]");if(b){b.setAttribute("aria-expanded","true");b.textContent="შეთავაზების დამალვა";}if(scroll)$("prWel").scrollIntoView({behavior:"smooth",block:"start"});};go();}
 document.addEventListener("click",e=>{const wb=$("welBox");
   if(e.target.closest("[data-welgo]")){wb.hidden=true;if(location.hash!=="#pricing")location.hash="#pricing";welShow(1);return;}
   if(e.target.closest("[data-welx]")||e.target===wb){wb.hidden=true;return;}

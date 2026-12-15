@@ -8876,6 +8876,14 @@ function renderAcctBox(msg){const el=$("acctBody");
   if(!ACCT.sb){el.innerHTML='<h3 id="acctT">შესვლა</h3><p class="note">შესვლა ახლა მიუწვდომელია. სცადე მოგვიანებით.</p>';return}
   if(ACCT.recovery){el.innerHTML='<h3 id="acctT">ახალი პაროლი</h3><form id="acctNP" style="display:flex;flex-direction:column;gap:10px"><label class="flabel" for="acctP1">ახალი პაროლი</label><input type="password" id="acctP1" required minlength="8" autocomplete="new-password"><label class="flabel" for="acctP2">გაიმეორე პაროლი</label><input type="password" id="acctP2" required minlength="8" autocomplete="new-password"><button type="submit" class="primary">პაროლის შენახვა</button></form><p class="note" id="acctMsg" aria-live="polite">'+(msg||'')+'</p>';
     $("acctNP").addEventListener("submit",acctNewPass);return}
+  if(!ACCT.user&&ACCT.mode==="code"&&ACCT.codeEmail){
+    el.innerHTML='<h3 id="acctT">ელფოსტის დადასტურება</h3><p class="note">კოდი გამოგიგზავნეთ ელფოსტაზე <b class="acm"></b>. ჩაწერე ის აქ და ანგარიში მზად იქნება.</p>'+
+    '<form id="acctCF" style="display:flex;flex-direction:column;gap:10px"><label class="flabel" for="acctC">კოდი წერილიდან</label><input type="text" id="acctC" required inputmode="numeric" pattern="[0-9 ]{6,12}" maxlength="12" autocomplete="one-time-code" placeholder="123456" style="font-size:1.35rem;letter-spacing:.25em;text-align:center"><button type="submit" class="primary">დადასტურება</button>'+
+    '<button type="button" class="linkbtn" id="acctRs">კოდი არ მოსულა? გამომიგზავნე თავიდან</button><button type="button" class="linkbtn" data-m="reg">სხვა ელფოსტით რეგისტრაცია</button></form>'+
+    '<p class="note" id="acctMsg" aria-live="polite">'+(msg||'თუ წერილი არ ჩანს, შეამოწმე სპამის საქაღალდე.')+'</p>';
+    el.querySelector(".acm").textContent=ACCT.codeEmail;
+    el.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{ACCT.mode=b.dataset.m;renderAcctBox();}));
+    $("acctCF").addEventListener("submit",acctVerifyCode);$("acctRs").addEventListener("click",acctResend);setTimeout(()=>{const c=$("acctC");if(c)c.focus();},50);return}
   if(!ACCT.user){const reg=ACCT.mode==="reg",fg=ACCT.mode==="forgot";
     el.innerHTML='<h3 id="acctT">'+(fg?'პაროლის აღდგენა':reg?'რეგისტრაცია':'შესვლა')+'</h3>'+
     (fg?'':'<div class="atabs" role="tablist"><button type="button" role="tab" aria-selected="'+!reg+'" data-m="in">შესვლა</button><button type="button" role="tab" aria-selected="'+reg+'" data-m="reg">რეგისტრაცია</button></div>'+
@@ -8923,9 +8931,10 @@ function renderAcctBox(msg){const el=$("acctBody");
 const acctBack=()=>{try{sessionStorage.setItem("zw_back",location.hash||"");}catch(e){}return location.origin+location.pathname;};
 async function acctGoogle(){try{const m=$("acctMk");if(m&&m.checked)localStorage.setItem("tsiali_mk","1");}catch(e){}const {error}=await ACCT.sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:acctBack()}});
   if(error)renderAcctBox("Google-ით შესვლა ჯერ არ არის ჩართული. სცადე ელფოსტით.");}
-const AERR=e=>!e?"":e.status===429?"ძალიან ბევრი მცდელობა დაფიქსირდა. სცადე რამდენიმე წუთში.":/invalid login|invalid_credentials/i.test(e.message||e.code||"")?"ელფოსტა ან პაროლი არასწორია.":/not confirmed/i.test(e.message||"")?"ელფოსტა ჯერ არ არის დადასტურებული. გახსენი წერილი და დააჭირე ბმულს.":/already registered|already exists/i.test(e.message||"")?"ამ ელფოსტით ანგარიში უკვე არსებობს. შედი ან აღადგინე პაროლი.":/password/i.test(e.message||"")?"პაროლი ძალიან სუსტია. გამოიყენე მინიმუმ 8 სიმბოლო, ასოები და ციფრები.":"ვერ მოხერხდა. სცადე თავიდან.";
+const AERR=e=>!e?"":e.status===429?"ძალიან ბევრი მცდელობა დაფიქსირდა. სცადე რამდენიმე წუთში.":/invalid login|invalid_credentials/i.test(e.message||e.code||"")?"ელფოსტა ან პაროლი არასწორია.":/not confirmed/i.test(e.message||"")?"ელფოსტა ჯერ არ არის დადასტურებული. ჩაწერე წერილში მოსული კოდი.":/already registered|already exists/i.test(e.message||"")?"ამ ელფოსტით ანგარიში უკვე არსებობს. შედი ან აღადგინე პაროლი.":/password/i.test(e.message||"")?"პაროლი ძალიან სუსტია. გამოიყენე მინიმუმ 8 სიმბოლო, ასოები და ციფრები.":"ვერ მოხერხდა. სცადე თავიდან.";
 async function acctSignIn(e){e.preventDefault();const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;
   const {error}=await ACCT.sb.auth.signInWithPassword({email:$("acctE").value.trim(),password:$("acctP").value});btn.disabled=false;
+  if(error&&/not confirmed/i.test(error.message||error.code||"")){ACCT.codeEmail=$("acctE").value.trim();ACCT.mode="code";renderAcctBox("ელფოსტა ჯერ არ არის დადასტურებული. ჩაწერე წერილში მოსული კოდი. თუ წერილი ვერ იპოვე, დააჭირე „გამომიგზავნე თავიდან“.");return}
   if(error){$("acctMsg").textContent=AERR(error);return}ACCT.mode="in";acctClose();}
 async function acctSignUp(e){e.preventDefault();const em=$("acctE").value.trim(),p1=$("acctP").value,p2=$("acctP2").value;
   if(p1!==p2){$("acctMsg").textContent="პაროლები არ ემთხვევა.";$("acctP2").focus();return}
@@ -8935,7 +8944,16 @@ async function acctSignUp(e){e.preventDefault();const em=$("acctE").value.trim()
   if(error){$("acctMsg").textContent=AERR(error);return}
   if(data&&data.user&&data.user.identities&&!data.user.identities.length){$("acctMsg").textContent=AERR({message:"already registered"});return}
   if(data&&data.session){ACCT.mode="in";acctClose();return}
-  ACCT.mode="in";renderAcctBox("თითქმის მზადაა: "+em+"-ზე დადასტურების წერილი გამოგიგზავნეთ. გახსენი და დააჭირე ბმულს. თუ წერილი არ ჩანს, შეამოწმე სპამის საქაღალდე.");$("acctE").value=em;}
+  ACCT.codeEmail=em;ACCT.mode="code";renderAcctBox();}
+async function acctVerifyCode(e){e.preventDefault();const t=$("acctC").value.replace(/\D/g,""),btn=e.target.querySelector("button[type=submit]");
+  if(t.length<6){$("acctMsg").textContent="ჩაწერე წერილში მოსული კოდი სრულად.";return}
+  btn.disabled=true;const {data,error}=await ACCT.sb.auth.verifyOtp({email:ACCT.codeEmail,token:t,type:"signup"});btn.disabled=false;
+  if(error||!data||!data.session){$("acctMsg").textContent=error&&error.status===429?AERR(error):"კოდი არასწორია ან ვადა გაუვიდა. გადაამოწმე ან მოითხოვე ახალი კოდი.";return}
+  ACCT.mode="in";ACCT.codeEmail="";acctClose();}
+async function acctResend(){const b=$("acctRs");b.disabled=true;
+  const {error}=await ACCT.sb.auth.resend({type:"signup",email:ACCT.codeEmail,options:{emailRedirectTo:acctBack()}});
+  $("acctMsg").textContent=error?(error.status===429?"ახალი კოდის მოთხოვნა ერთ წუთში შეგეძლება.":"ვერ გაიგზავნა. სცადე ცოტა ხანში."):"ახალი კოდი გაიგზავნა. გამოიყენე უახლესი წერილი.";
+  setTimeout(()=>{if($("acctRs"))$("acctRs").disabled=false;},error?15000:60000);}
 async function acctForgot(e){e.preventDefault();const em=$("acctE").value.trim(),btn=e.target.querySelector("button[type=submit]");btn.disabled=true;
   const {error}=await ACCT.sb.auth.resetPasswordForEmail(em,{redirectTo:acctBack()});btn.disabled=false;
   $("acctMsg").textContent=error?AERR(error):"ბმული გაიგზავნა "+em+"-ზე. გახსენი წერილი ამავე ბრაუზერში.";}
@@ -9186,10 +9204,11 @@ window.addEventListener("hashchange",()=>{if(TXT.edit){txClose();const pg=locati
     sb.auth.onAuthStateChange((ev,session)=>{const u=session?session.user:null,was=ACCT.user&&ACCT.user.id,first=!window.ACCT_READY;ACCT.user=u;window.ACCT_READY=true;renderAcctBtn();if(first||(!!u)!==(!!was))setTimeout(route,0);
       if(ev==="PASSWORD_RECOVERY"){ACCT.recovery=true;setTimeout(acctOpen,200);}
       if(u&&was!==u.id)setTimeout(acctLoad,0);if(!u){ACCT.self=null;ACCT.people=[];PW.owned=[];PW.admin=false;ADM.ok=false;if(TXT.edit)txEdit(false);if(location.hash==="#admin")admOpen();renderPick();if(was&&PW.mode!=="off")PW.refresh();}});
-    const qs=new URLSearchParams(location.search);await sb.auth.getSession();
+    const qs=new URLSearchParams(location.search);const gs=(await sb.auth.getSession()).data;
     if(qs.has("code")||qs.has("error")||qs.has("error_description")){let back="";try{back=sessionStorage.getItem("zw_back")||"";sessionStorage.removeItem("zw_back");}catch(e){}
       history.replaceState(null,"",location.pathname+(back||location.hash));if(back)route();
-      if(qs.has("error_description"))setTimeout(()=>{acctOpen();renderAcctBox("შესვლა ვერ მოხერხდა: ბმული შეიძლება ვადაგასული იყოს. სცადე თავიდან.");},300);}
+      if(qs.has("error_description"))setTimeout(()=>{acctOpen();renderAcctBox("შესვლა ვერ მოხერხდა: ბმული შეიძლება ვადაგასული იყოს. სცადე თავიდან.");},300);
+      else if(qs.has("code")&&!(gs&&gs.session))setTimeout(()=>{ACCT.mode="in";acctOpen();renderAcctBox("ბმული სხვა ბრაუზერში გაიხსნა, ამიტომ შესვლა აქ ვერ დასრულდა. თუ ელფოსტა ახლახან დაადასტურე, ის უკვე დადასტურებულია: შედი ელფოსტითა და პაროლით.");},300);}
   }catch(e){$("acctBtn").hidden=true;}};
   document.head.appendChild(s);
 })();

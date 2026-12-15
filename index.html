@@ -149,6 +149,7 @@ html,body{overflow-x:clip}
 .navprice{display:inline-flex;align-items:center;font-size:.9rem;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;white-space:nowrap}
 .navprice:hover,.navprice.on,.navprice[aria-current]{background:var(--surface2)}
 #homePromo:not(:empty){margin:4px 0 30px}
+#homePromo.hpwait:empty{min-height:260px;margin:8px 0 40px}
 a.hpromo{text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}
 a.hpromo:hover{transform:translateY(-2px);border-color:var(--accent)}
 a.hpromo .hpgo{font-style:normal;margin-top:10px;font-size:.88rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
@@ -1369,7 +1370,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
         <div class="wheel" id="wheel"></div>
       </div>
     </div>
-    <div id="homePromo"></div>
+    <div id="homePromo" class="hpwait"></div>
     <div class="skytoday" id="skyToday"></div>
 
     <div class="sec-head"><h2 data-tx="home.50">ყველაზე მოთხოვნადი ანალიზები</h2></div>
@@ -2027,7 +2028,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       pr.forEach(x=>{if(PW.P[x.id])PW.P[x.id].p=+x.price;});
       const now=Date.now(),live=x=>x&&x.active&&Date.parse(x.starts_at)<=now&&Date.parse(x.ends_at)>now;PW.pp={};po.forEach(x=>{if(!live(x))return;if(x.product_id)PW.pp[x.product_id]={pct:x.pct,ends:Date.parse(x.ends_at)};else if(x.id==="launch")PW.promo={pct:x.pct,ends:Date.parse(x.ends_at)};});
     }catch(e){}
-    PW.renderPricing();if(PW.mode!=="off")PW.refresh();},
+    PW.renderPricing();{const _h=$("homePromo");if(_h)_h.classList.remove("hpwait");}if(PW.mode!=="off")PW.refresh();},
   async loadOwned(){if(!ACCT.sb||!ACCT.user){PW.owned=[];PW.admin=false;PW.free=false;return}
     try{const r=await ACCT.sb.rpc("is_admin");PW.admin=r.data===true;}catch(e){PW.admin=false;}
     try{const r=await ACCT.sb.rpc("has_free_access");PW.free=r.data===true;}catch(e){PW.free=false;}

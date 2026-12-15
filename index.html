@@ -163,7 +163,14 @@ html,body{overflow-x:clip}
 .welp .welmsg{max-width:32ch;font-size:1.05rem;line-height:1.65;text-wrap:balance;margin:0 0 22px}
 .welp .welmsg strong{color:var(--accent);font-weight:600;white-space:nowrap}
 .welp .wellbl{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.04em;font-size:.72rem;color:var(--muted);margin:0 0 8px}
-.welp [data-welgo]{margin-top:24px;min-width:220px}#prWel{scroll-margin-top:20px}.prwel>span{color:var(--muted);font-size:.9rem;max-width:56ch}
+.welp [data-welgo]{margin-top:24px;min-width:220px}
+.welp.open{max-width:520px}
+.wellist{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:24px;text-align:left}
+.welrow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px 14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.welname{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;font-size:.78rem;letter-spacing:.03em;min-width:0}
+.welpr{white-space:nowrap}.welpr s{color:var(--muted);font-size:.85rem}.welpr b{color:var(--accent);font-size:1.15rem;margin-left:4px}
+.welrow .btn{padding:8px 16px;font-size:.8rem}
+@media (max-width:480px){.welrow{grid-template-columns:1fr auto}.welrow .btn{grid-column:1/-1}}#prWel{scroll-margin-top:20px}.prwel>span{color:var(--muted);font-size:.9rem;max-width:56ch}
 a.hpromo{text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}
 a.hpromo:hover{transform:translateY(-2px);border-color:var(--accent)}
 a.hpromo .hpgo{font-style:normal;margin-top:10px;font-size:.88rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
@@ -1365,7 +1372,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
     <div class="row"><button type="button" class="btn primary" id="txSave">შენახვა</button><button type="button" class="btn ghost" id="txReset">საწყისზე დაბრუნება</button><button type="button" class="linkbtn" id="txCancel">გაუქმება</button></div>
     <p class="note" id="txMsg" aria-live="polite"></p>
   </div>
-  <div id="welBox" class="acctov" hidden><div class="panel acctp welp" role="dialog" aria-modal="true" aria-labelledby="welT"><button type="button" class="acctx" data-welx aria-label="დახურვა">×</button><span class="welico" aria-hidden="true">✦</span><h3 id="welT">გილოცავ!</h3><p class="welmsg">შენ, როგორც ციალის ახალ მომხმარებელს, ცალკეულ პროდუქტებზე <strong>20%-იანი ფასდაკლება</strong> გაქვს.</p><span class="wellbl">შეთავაზების დასრულებამდე დარჩა</span><div class="nycd" id="welCd" role="timer" aria-label="შეთავაზების დასრულებამდე დარჩენილი დრო"></div><button type="button" class="btn primary big" data-welgo>ნახე შეთავაზება</button></div></div>
+  <div id="welBox" class="acctov" hidden><div class="panel acctp welp" role="dialog" aria-modal="true" aria-labelledby="welT"><button type="button" class="acctx" data-welx aria-label="დახურვა">×</button><span class="welico" aria-hidden="true">✦</span><h3 id="welT">გილოცავ!</h3><p class="welmsg">შენ, როგორც ციალის ახალ მომხმარებელს, ცალკეულ პროდუქტებზე <strong>20%-იანი ფასდაკლება</strong> გაქვს.</p><span class="wellbl">შეთავაზების დასრულებამდე დარჩა</span><div class="nycd" id="welCd" role="timer" aria-label="შეთავაზების დასრულებამდე დარჩენილი დრო"></div><button type="button" class="btn primary big" data-welgo aria-controls="welList" aria-expanded="false">ნახე შეთავაზება</button><div class="wellist" id="welList" hidden></div></div></div>
   <div id="buyBox" class="acctov" hidden><div class="panel acctp" role="dialog" aria-modal="true" aria-labelledby="buyT"><button type="button" class="acctx" id="buyX" aria-label="დახურვა">×</button><div id="buyBody"></div></div></div>
   <div id="acctBox" class="acctov" hidden><div class="panel acctp" role="dialog" aria-modal="true" aria-labelledby="acctT"><button type="button" class="acctx" id="acctX" aria-label="დახურვა">×</button><div id="acctBody"></div></div></div>
 
@@ -9088,7 +9095,8 @@ window.prFlash=function(){let n=0;const go=()=>{const c=document.querySelector("
 document.addEventListener("click",e=>{if(e.target.closest("[data-wacct]"))try{acctOpen();}catch(_){}});
 function welShow(scroll){PW.welOpen=1;let n=0;const go=()=>{const g=$("prWelG");if(!g||!$("prWel").offsetParent){if(++n<40)return setTimeout(go,100);return;}g.hidden=false;const b=document.querySelector("[data-welshow]");if(b){b.setAttribute("aria-expanded","true");b.textContent="შეთავაზების დამალვა";}if(scroll)$("prWel").scrollIntoView({behavior:"smooth",block:"start"});};go();}
 document.addEventListener("click",e=>{const wb=$("welBox");
-  if(e.target.closest("[data-welgo]")){wb.hidden=true;if(location.hash!=="#pricing")location.hash="#pricing";welShow(1);return;}
+  const wg=e.target.closest("[data-welgo]");if(wg){const L=$("welList");L.innerHTML=PW.WEL.map(id=>{const P=PW.P[id];return '<div class="welrow"><span class="welname">'+TX("prod."+id+".t",P.t)+'</span><span class="welpr"><s>'+PW.fmt(P.p)+'</s> <b>'+PW.fmt(PW.price(id))+'</b></span><a class="btn primary" href="#'+PW.PG[P.inc[0]]+'" data-welbuy>შეძენა</a></div>';}).join("");L.hidden=false;wg.hidden=true;wb.querySelector(".welp").classList.add("open");return;}
+  if(e.target.closest("[data-welbuy]")){wb.hidden=true;return;}
   if(e.target.closest("[data-welx]")||e.target===wb){wb.hidden=true;return;}
   const t=e.target.closest("[data-welshow]");if(t){if(PW.welOpen){PW.welOpen=0;const g=$("prWelG");if(g)g.hidden=true;t.setAttribute("aria-expanded","false");t.textContent="ნახე შეთავაზება";}else welShow(1);}});
 document.addEventListener("keydown",e=>{const wb=$("welBox");if(e.key==="Escape"&&wb&&!wb.hidden)wb.hidden=true;});

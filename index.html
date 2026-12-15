@@ -1938,15 +1938,18 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       return {url,text:"ჩვენი თავსებადობა „ციალზე“"+(sc?" "+sc.textContent+"-ია":"")+(vd?" ("+vd.textContent+")":"")+". ნახე დეტალები:"};}
     return {url,text:"ნახე, რა გვაკავშირებს კარმულად. ჩვენი კარმული კავშირები „ციალზე“:"};},
   async pdf(el,feat){const L=u=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
-    if(!window.html2pdf){await L("https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js");await L("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");await L("https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.min.js");}
+    if(!window.html2canvas)await L("https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js");if(!window.jspdf)await L("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
     const pg=document.querySelector(".page:not([hidden])"),h=pg&&pg.querySelector("h2"),w=document.createElement("div");w.className="pdfwrap";
     w.innerHTML='<div class="pdfhead"><b>✦ ციალი</b><span>tsiali.com</span></div><h2 class="pdft">'+escH(h?h.textContent:"")+'</h2>';
     const c=el.cloneNode(true);c.removeAttribute("id");c.querySelectorAll(".resbar,.pwall,.pwmini,button,.toc,nav").forEach(n=>n.remove());c.querySelectorAll("details").forEach(d=>{const x=document.createElement("div"),sm=d.querySelector("summary");if(sm){const h=document.createElement("h4");h.className="lh4";h.textContent=sm.textContent;x.appendChild(h);sm.remove();}while(d.firstChild)x.appendChild(d.firstChild);d.replaceWith(x);});w.appendChild(c);
     w.style.cssText="position:absolute;left:-12000px;top:0";document.body.appendChild(w);
     try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;PW.paginate(w);}catch(e){console.error(e);}
-    w.remove();w.style.position="";w.style.left="";w.style.top="";
     const sc=/iP(hone|ad|od)/.test(navigator.userAgent)?1:1.5,bg=getComputedStyle(document.body).backgroundColor||"#1e1029";
-    return await html2pdf().set({margin:0,image:{type:"jpeg",quality:.9},html2canvas:{scale:sc,backgroundColor:bg,useCORS:true,logging:false},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css"]}}).from(w).outputPdf("blob");},
+    /* render once, then cut into exact A4 slices: no cut-off last page, no blank trailing page */
+    let cv;try{cv=await html2canvas(w,{scale:sc,backgroundColor:bg,useCORS:true,logging:false,scrollX:0,scrollY:0,windowWidth:w.offsetWidth,width:w.offsetWidth,height:w.offsetHeight});}finally{w.remove();}
+    const pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait"}),W=cv.width,P=Math.round(W*297/210),n=Math.max(1,Math.ceil((cv.height-6*sc)/P));
+    for(let i=0;i<n;i++){const pc=document.createElement("canvas");pc.width=W;pc.height=P;const x=pc.getContext("2d");x.fillStyle=bg;x.fillRect(0,0,W,P);const sh=Math.min(P,cv.height-i*P);if(sh>0)x.drawImage(cv,0,i*P,W,sh,0,0,W,sh);if(i)pdf.addPage();pdf.addImage(pc.toDataURL("image/jpeg",.9),"JPEG",0,0,210,297);}
+    return pdf.output("blob");},
   /* push blocks that would be cut by an A4 page edge onto the next page */
   paginate(w){const PH=w.offsetWidth*297/210,M=30,T=()=>w.getBoundingClientRect().top;
     const SEL=".pdfhead,.chart,.fcard,.lev,.cmpc,.cat,.b3,.smyr,.yrev,.yrnote,.cats,.bar,tr,li,p,h2,h3,h4,.tlwrap,.chbars,svg,canvas,img,.yrthemes>div,.yrbest>div,.phases,.gyears,.smyears,.bornrow,.syn-score,.pwgift,.tbl,.smlist>li";

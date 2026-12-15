@@ -8931,7 +8931,7 @@ function renderAcctBox(msg){const el=$("acctBody");
 const acctBack=()=>{try{sessionStorage.setItem("zw_back",location.hash||"");}catch(e){}return location.origin+location.pathname;};
 async function acctGoogle(){try{const m=$("acctMk");if(m&&m.checked)localStorage.setItem("tsiali_mk","1");}catch(e){}const {error}=await ACCT.sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:acctBack()}});
   if(error)renderAcctBox("Google-ით შესვლა ჯერ არ არის ჩართული. სცადე ელფოსტით.");}
-const AERR=e=>!e?"":e.status===429?"ძალიან ბევრი მცდელობა დაფიქსირდა. სცადე რამდენიმე წუთში.":/invalid login|invalid_credentials/i.test(e.message||e.code||"")?"ელფოსტა ან პაროლი არასწორია.":/not confirmed/i.test(e.message||"")?"ელფოსტა ჯერ არ არის დადასტურებული. ჩაწერე წერილში მოსული კოდი.":/already registered|already exists/i.test(e.message||"")?"ამ ელფოსტით ანგარიში უკვე არსებობს. შედი ან აღადგინე პაროლი.":/password/i.test(e.message||"")?"პაროლი ძალიან სუსტია. გამოიყენე მინიმუმ 8 სიმბოლო, ასოები და ციფრები.":"ვერ მოხერხდა. სცადე თავიდან.";
+const AERR=e=>!e?"":(e.status>=500||e.status===0||/fetch|network|timeout/i.test((e.message||"")+(e.name||"")))?"სერვერზე ახლა ტექნიკური სამუშაოები მიმდინარეობს. სცადე ცოტა ხანში. შენი მონაცემები საიტზე შენახული დარჩება.":e.status===429?"ძალიან ბევრი მცდელობა დაფიქსირდა. სცადე რამდენიმე წუთში.":/invalid login|invalid_credentials/i.test(e.message||e.code||"")?"ელფოსტა ან პაროლი არასწორია.":/not confirmed/i.test(e.message||"")?"ელფოსტა ჯერ არ არის დადასტურებული. ჩაწერე წერილში მოსული კოდი.":/already registered|already exists/i.test(e.message||"")?"ამ ელფოსტით ანგარიში უკვე არსებობს. შედი ან აღადგინე პაროლი.":/password/i.test(e.message||"")?"პაროლი ძალიან სუსტია. გამოიყენე მინიმუმ 8 სიმბოლო, ასოები და ციფრები.":"ვერ მოხერხდა. სცადე თავიდან.";
 async function acctSignIn(e){e.preventDefault();const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;
   const {error}=await ACCT.sb.auth.signInWithPassword({email:$("acctE").value.trim(),password:$("acctP").value});btn.disabled=false;
   if(error&&/not confirmed/i.test(error.message||error.code||"")){ACCT.codeEmail=$("acctE").value.trim();ACCT.mode="code";renderAcctBox("ელფოსტა ჯერ არ არის დადასტურებული. ჩაწერე წერილში მოსული კოდი. თუ წერილი ვერ იპოვე, დააჭირე „გამომიგზავნე თავიდან“.");return}
@@ -8948,7 +8948,7 @@ async function acctSignUp(e){e.preventDefault();const em=$("acctE").value.trim()
 async function acctVerifyCode(e){e.preventDefault();const t=$("acctC").value.replace(/\D/g,""),btn=e.target.querySelector("button[type=submit]");
   if(t.length<6){$("acctMsg").textContent="ჩაწერე წერილში მოსული კოდი სრულად.";return}
   btn.disabled=true;const {data,error}=await ACCT.sb.auth.verifyOtp({email:ACCT.codeEmail,token:t,type:"signup"});btn.disabled=false;
-  if(error||!data||!data.session){$("acctMsg").textContent=error&&error.status===429?AERR(error):"კოდი არასწორია ან ვადა გაუვიდა. გადაამოწმე ან მოითხოვე ახალი კოდი.";return}
+  if(error||!data||!data.session){$("acctMsg").textContent=error&&(error.status===429||error.status>=500||error.status===0||/fetch|network|timeout/i.test((error.message||"")+(error.name||"")))?AERR(error):"კოდი არასწორია ან ვადა გაუვიდა. გადაამოწმე ან მოითხოვე ახალი კოდი.";return}
   ACCT.mode="in";ACCT.codeEmail="";acctClose();}
 async function acctResend(){const b=$("acctRs");b.disabled=true;
   const {error}=await ACCT.sb.auth.resend({type:"signup",email:ACCT.codeEmail,options:{emailRedirectTo:acctBack()}});

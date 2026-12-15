@@ -37,6 +37,8 @@ export async function sign(params: Record<string, unknown>, secret = SECRET) {
   return sha1([secret, ...vals].join("|"));
 }
 
+const WELCOME = ["asc_natal", "year", "marriage", "trials", "career"];
+
 // same formula as the site (PW.price)
 function priceOf(p: number, promo: { pct: number } | null) {
   if (!promo) return p;
@@ -72,7 +74,18 @@ async function create(req: Request) {
   const now = Date.now();
   const live = (p: any) => p && p.active && Date.parse(p.starts_at) <= now && Date.parse(p.ends_at) > now;
   const promo = (pos ?? []).find((p: any) => p.product_id === pid && live(p)) ?? (pos ?? []).find((p: any) => p.id === "launch" && !p.product_id && live(p)) ?? null;
-  const price = Math.round(priceOf(+prod.price, promo) * 100) / 100;
+  let price = Math.round(priceOf(+prod.price, promo) * 100) / 100;
+  // welcome offer: -20% on single analyses within 48h of signup, until the first paid purchase
+  if (WELCOME.includes(pid) && !(promo && promo.product_id === pid)) {
+    const ca = Date.parse(String(user.created_at ?? ""));
+    if (ca && now < ca + 48 * 3600 * 1000) {
+      const { count } = await db.from("purchases").select("id", { count: "exact", head: true }).eq("user_id", user.id).eq("status", "paid");
+      if (!count) {
+        const wp = Math.floor(+prod.price * 0.8 * 10 + 1e-9) / 10;
+        if (wp < price) price = wp;
+      }
+    }
+  }
   const amount = Math.round(price * 100); // tetri
 
   const { data: row, error } = await db

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /rest/
 
 Sitemap: https://tsiali.com/sitemap.xml

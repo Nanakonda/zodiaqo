@@ -6865,7 +6865,8 @@ $("chatForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.t
   b.disabled=false;
   if(ok){f.elements.body.value="";m.className="note ok";m.textContent="მივიღეთ! პასუხს ელფოსტაზე მოგწერთ.";}
   else{m.className="note err";m.textContent="ვერ გაიგზავნა. სცადე ცოტა ხანში ან მოგვწერე: info.tsiali@gmail.com";}});
-$("nGo").addEventListener("click",()=>{const f=readForm();if(f.err){$("nNote").textContent=f.err;return}window.FORM_OK=true;buildNatal(false);try{meSave();}catch(e){}setTimeout(()=>{const t=$("rpTitle");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});},120);});
+$("nGo").addEventListener("click",()=>{const f=readForm();if(f.err){$("nNote").textContent=f.err;return}const b=$("nGo"),sp=b.querySelector("span"),lab=sp.textContent;if(b.disabled)return;b.disabled=true;b.setAttribute("aria-busy","true");sp.textContent="ითვლება…";
+  requestAnimationFrame(()=>setTimeout(()=>{try{window.FORM_OK=true;buildNatal(false);try{meSave();}catch(e){}}finally{b.disabled=false;b.removeAttribute("aria-busy");sp.textContent=lab;}setTimeout(()=>{const t=$("rpTitle");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});},120);},0));});
 const HSINFO={P:"<b>პლაციდუსი</b> ყველაზე გავრცელებული სისტემაა. საზღვრები იმის მიხედვით ითვლება, რამდენ დროს ანდომებს ეკლიპტიკის თითოეული წერტილი ჰორიზონტიდან ცის შუაგულამდე ასვლას, ამიტომ სახლები სხვადასხვა ზომისაა.",E:"<b>თანაბარ სახლებში</b> თითოეული სახლი ზუსტად 30°-ია და ასცენდენტიდან იწყება. მარტივი სისტემაა და ჩრდილოეთ განედებზეც კარგად მუშაობს.",W:"<b>მთელი ნიშნების</b> სისტემაში ასცენდენტის ნიშანი მთლიანად 1-⁠ლი სახლია, მომდევნო ნიშანი მე-⁠2 და ა.შ. ეს ყველაზე ძველი სისტემაა, დღეს ელინისტურ და ვედურ ასტროლოგიაში გამოიყენება."};
 $("hsInfo").innerHTML=HSINFO.P;
 $("nHs").addEventListener("change",()=>{HSYS=$("nHs").value;$("hsInfo").innerHTML=HSINFO[HSYS];document.querySelectorAll(".hsname").forEach(e=>e.textContent=HSNAME[HSYS]);buildNatal(false);});

@@ -153,8 +153,9 @@ html,body{overflow-x:clip}
 .tools.hot{margin-bottom:34px}
 .hslwrap{position:relative;margin-bottom:34px}
 .hslbtn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 50%,var(--line));background:var(--surface2);color:var(--accent);font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.hslbtn.prev{left:-22px}.hslbtn.next{right:-22px}.hslbtn:hover{border-color:var(--accent)}.hslbtn[disabled]{opacity:0;pointer-events:none}
-.hsl{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:6px 2px 14px;scrollbar-width:thin;min-height:330px;overscroll-behavior-x:contain}
+.hslbtn.prev{left:-22px}.hslbtn.next{right:-22px}.hslbtn:hover{border-color:var(--accent)}.hslbtn.off{opacity:0;pointer-events:none}
+.hsldots{display:flex;justify-content:center;gap:8px;margin-top:4px}.hsldot{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:color-mix(in srgb,var(--fg) 25%,transparent);cursor:pointer;transition:background .2s,width .2s}.hsldot.on{width:22px;border-radius:5px;background:var(--accent)}
+.hsl{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:6px 2px 14px;scrollbar-width:thin;min-height:330px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
 .hslc{position:relative;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:22px 20px 20px;border-radius:16px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface));min-width:0}
 .hslc.best{border-color:var(--accent)}
 .hslc h3{margin:6px 0 0;font-size:1rem}.hslc .prsub{margin:0;color:var(--accent);font-size:.85rem}
@@ -1437,7 +1438,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
     <div class="skytoday" id="skyToday"></div>
 
     <div class="sec-head"><h2 data-tx="home.50b">აირჩიე შენი ანალიზი</h2></div>
-    <div class="hslwrap"><button type="button" class="hslbtn prev" data-hsl="-1" aria-label="წინა ანალიზები">‹</button><div class="hsl" id="homeSlider" role="region" aria-label="ანალიზები და ფასები" tabindex="0"></div><button type="button" class="hslbtn next" data-hsl="1" aria-label="შემდეგი ანალიზები">›</button></div>
+    <div class="hslwrap"><button type="button" class="hslbtn prev" data-hsl="-1" aria-label="წინა ანალიზები">‹</button><div class="hsl" id="homeSlider" role="region" aria-label="ანალიზები და ფასები" tabindex="0"></div><button type="button" class="hslbtn next" data-hsl="1" aria-label="შემდეგი ანალიზები">›</button><div class="hsldots" id="hslDots"></div></div>
 
     <div class="usps">
       <article class="usp">
@@ -2125,7 +2126,16 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   renderHome(){const el=$("homeSlider");if(!el)return;const on=PW.mode!=="off";PW._wg=1;
     try{el.innerHTML=PW.HSL.filter(id=>PW.isAct(id)).map(id=>{const P=PW.P[id],d=on&&(PW.pp[id]||PW.wel(id));
       return '<article class="hslc'+(id==="full"?' best':'')+'">'+(d?'<span class="prdeal" aria-hidden="true">−'+d.pct+'%</span>':'')+'<span class="ti glyph" aria-hidden="true">'+PW.HGL[id]+'</span><h3>'+TX("prod."+id+".t",P.t)+'</h3>'+(P.sub?'<p class="prsub">'+TX("prod."+id+".s",P.sub)+'</p>':'')+'<p class="hsld">'+TX("prod."+id+".d",P.d)+'</p>'+(on?PW.priceHtml(id):'')+'<a class="btn primary" href="#'+PW.PG[P.inc[0]]+'">'+(on?'შეძენა':'ნახე')+'</a></article>';}).join("");}finally{PW._wg=0;}PW.hslUpd();}
-  ,hslUpd(){const t=$("homeSlider");if(!t)return;const w=t.parentNode,a=w.querySelector(".prev"),b=w.querySelector(".next");if(a)a.disabled=t.scrollLeft<8;if(b)b.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-8;if(!t.__hs){t.__hs=1;t.addEventListener("scroll",()=>PW.hslUpd(),{passive:true});}}
+  ,hslCards(){const t=$("homeSlider");return t?[...t.querySelectorAll(".hslc")]:[];},
+  hslPer(){const t=$("homeSlider"),c=PW.hslCards();if(!t||!c.length)return 1;return Math.max(1,Math.round((t.clientWidth+16)/(c[0].offsetWidth+16)));},
+  hslIdx(){const t=$("homeSlider"),c=PW.hslCards();if(!t||!c.length)return 0;const L=t.getBoundingClientRect().left;let best=0,bd=1e9;c.forEach((x,i)=>{const d=Math.abs(x.getBoundingClientRect().left-L);if(d<bd){bd=d;best=i;}});return best;},
+  hslTo(i){const t=$("homeSlider"),c=PW.hslCards();if(!t||!c.length)return;i=Math.max(0,Math.min(c.length-1,i));const x=t.scrollLeft+c[i].getBoundingClientRect().left-t.getBoundingClientRect().left,from=t.scrollLeft;
+    t.style.scrollSnapType="none";t.scrollTo({left:x,behavior:"smooth"});clearTimeout(t.__st);t.__st=setTimeout(()=>{if(Math.abs(t.scrollLeft-from)<2&&Math.abs(x-from)>2)t.scrollLeft=x;t.style.scrollSnapType="";PW.hslUpd();},650);},
+  hslGo(d){PW.hslTo(PW.hslIdx()+d*PW.hslPer());},
+  hslUpd(){const t=$("homeSlider");if(!t)return;const w=t.parentNode,a=w.querySelector(".prev"),b=w.querySelector(".next"),c=PW.hslCards(),per=PW.hslPer(),i=PW.hslIdx();
+    if(a)a.classList.toggle("off",t.scrollLeft<8);if(b)b.classList.toggle("off",t.scrollLeft+t.clientWidth>=t.scrollWidth-8);
+    const dots=$("hslDots");if(dots&&c.length){const n=Math.ceil(c.length/per),cur=Math.min(n-1,Math.round(i/per));if(dots.children.length!==n)dots.innerHTML=Array.from({length:n},(_,k)=>'<button type="button" class="hsldot" data-hsldot="'+(k*per)+'" aria-label="'+(k+1)+'-ე გვერდი"></button>').join("");[...dots.children].forEach((d,k)=>{d.dataset.hsldot=k*per;d.classList.toggle("on",k===cur);});}
+    if(!t.__hs){t.__hs=1;t.addEventListener("scroll",()=>{cancelAnimationFrame(t.__raf);t.__raf=requestAnimationFrame(()=>PW.hslUpd());},{passive:true});addEventListener("resize",()=>PW.hslUpd());addEventListener("hashchange",()=>setTimeout(()=>PW.hslUpd(),50));}}
   ,UPN:["year","career","marriage","trials","asc_natal","love"],
   upNatal(){const el=$("nUp");if(!el)return;const u=window.ACCT_USER&&ACCT_USER();
     if(!u||PW.mode==="off"||PW.free||PW.admin||(PW.owned||[]).some(o=>o.product_id==="full")){el.hidden=true;el.innerHTML="";return}
@@ -9154,7 +9164,7 @@ function patStory(i){const v=$("patView"),pk=v.dataset.pk,si=+v.dataset.si,d=PAT
 function patStep(dl){const v=$("patView"),d=PAT[v.dataset.pk][+v.dataset.si],i=(+v.dataset.i||0)+dl;if(!d||i<0||i>=d.st.length)return;patStory(i);}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-pat]");if(c){const [pk,si]=c.dataset.pat.split(":");patOpen(pk,+si);}});
 window.prFlash=function(){let n=0;const go=()=>{const c=document.querySelector(".prc .prstar"),k=c&&c.closest(".prc");if(!k||!k.offsetParent){if(++n<40)return setTimeout(go,100);return;}k.scrollIntoView({behavior:"smooth",block:"center"});k.classList.remove("prflash");setTimeout(()=>{void k.offsetWidth;k.classList.add("prflash");setTimeout(()=>k.classList.remove("prflash"),2700);},650);};go();};document.addEventListener("click",e=>{const t=e.target.closest(".prgo,#homePromo a.hpbox");if(!t)return;if(t.tagName==="A"){e.preventDefault();if(location.hash!=="#pricing")location.hash="#pricing";}prFlash();});
-document.addEventListener("click",e=>{if(e.target.closest("[data-wacct]"))try{acctOpen();}catch(_){}const hb=e.target.closest("[data-hsl]");if(hb){const t=$("homeSlider");if(t)t.scrollBy({left:+hb.dataset.hsl*(t.clientWidth+16),behavior:"smooth"});}});
+document.addEventListener("click",e=>{if(e.target.closest("[data-wacct]"))try{acctOpen();}catch(_){}const hb=e.target.closest("[data-hsl]");if(hb){e.preventDefault();PW.hslGo(+hb.dataset.hsl);}const hd=e.target.closest("[data-hsldot]");if(hd)PW.hslTo(+hd.dataset.hsldot);});
 function welShow(scroll){PW.welOpen=1;let n=0;const go=()=>{const g=$("prWelG");if(!g||!$("prWel").offsetParent){if(++n<40)return setTimeout(go,100);return;}g.hidden=false;const b=document.querySelector("[data-welshow]");if(b){b.setAttribute("aria-expanded","true");b.textContent="შეთავაზების დამალვა";}if(scroll)$("prWel").scrollIntoView({behavior:"smooth",block:"start"});};go();}
 document.addEventListener("click",e=>{const wb=$("welBox");
   const wg=e.target.closest("[data-welgo]");if(wg){const L=$("welList");L.innerHTML=PW.WEL.map(id=>{const P=PW.P[id];return '<div class="welrow"><span class="welname">'+TX("prod."+id+".t",P.t)+'</span><span class="welpr"><s>'+PW.fmt(P.p)+'</s> <b>'+PW.fmt(PW.price(id))+'</b></span><a class="btn primary" href="#'+PW.PG[P.inc[0]]+'" data-welbuy>შეძენა</a></div>';}).join("");L.hidden=false;wg.hidden=true;wb.querySelector(".welp").classList.add("open");return;}

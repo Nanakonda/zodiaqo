@@ -320,6 +320,9 @@ svg.foc .seg.on path{fill-opacity:.9}
 .patcard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .patcard small,.patcard i{text-transform:none;font-feature-settings:normal;letter-spacing:0;font-family:inherit}
 .patcard{text-transform:none;font-feature-settings:normal}
+.patopen{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 60%,var(--line));color:var(--accent);font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.04em;font-size:.72rem;transition:background .15s}
+.patcard:hover .patopen,.patcard:focus-visible .patopen{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.patcard b{margin-bottom:6px}
 .patcard b{text-transform:uppercase}
 .patcard small{color:var(--muted);font-size:.85rem;margin-top:18px}
 .patcard b{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.03em;font-size:1.3rem;line-height:1.25;color:var(--accent)}
@@ -9096,7 +9099,7 @@ window.patRender=function(ps,f){const box=$("patBox"),gr=$("patGrid");if(!box||!
   const key=PW.key(f),cards=[];window.__patKey=key;
   ["moon","venus"].forEach(pk=>{const p=ps.find(x=>x.k===PAT_PL[pk].k);if(!p)return;const si=sIdx(p.lon),d=PAT[pk][si];if(!d)return;cards.push({pk,si,d});});
   if(!cards.length){box.hidden=true;return}
-  gr.innerHTML=cards.map(c=>'<button type="button" class="patcard" data-pat="'+c.pk+':'+c.si+'"><span class="patchip" aria-hidden="true">'+PAT_PL[c.pk].g+VS+' '+S[c.si].g+VS+'</span><small>'+PAT_PL[c.pk].n+' '+PAT_LOC[c.si]+'</small><b>'+c.d.t+'</b></button>').join("");
+  gr.innerHTML=cards.map(c=>'<button type="button" class="patcard" data-pat="'+c.pk+':'+c.si+'"><span class="patchip" aria-hidden="true">'+PAT_PL[c.pk].g+VS+' '+S[c.si].g+VS+'</span><small>'+PAT_PL[c.pk].n+' '+PAT_LOC[c.si]+'</small><b>'+c.d.t+'</b><span class="patopen" aria-hidden="true">გახსენი ბარათი</span></button>').join("");
   box.hidden=false;};
 function patOpen(pk,si){const d=PAT[pk][si];if(!d)return;const key=window.__patKey,own=PW.has("pattern",[key]);
   let v=$("patView");if(!v){v=document.createElement("div");v.id="patView";v.className="patv";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-labelledby","patT");document.body.appendChild(v);

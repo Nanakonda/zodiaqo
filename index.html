@@ -158,12 +158,23 @@ html,body{overflow-x:clip}
 .hsl{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:6px 2px 14px;scrollbar-width:thin;min-height:330px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
 .hslc{position:relative;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:22px 20px 20px;border-radius:16px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface));min-width:0}
 .hslc.best{border-color:var(--accent)}
-.hslc.deal{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose),0 8px 20px color-mix(in srgb,var(--rose) 25%,transparent)}.hslc.deal .pwprice s{font-size:1.2rem;text-decoration-color:var(--rose);text-decoration-thickness:2px}.hslc.deal .pwprice b{font-size:2.2rem}
+.hslc.deal{border:1.5px solid color-mix(in srgb,var(--accent) 70%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--rose) 16%,var(--surface)),color-mix(in srgb,var(--accent) 12%,var(--surface)));box-shadow:none}
+.hslc.deal h3{color:var(--accent)}
+.hslc .prdeal{top:10px;right:10px;width:60px;height:60px;font-size:.92rem;letter-spacing:-.02em;white-space:nowrap;transform:rotate(10deg)}
+.hslc .hsldeco{position:absolute;top:8px;right:70px;width:110px;height:auto;color:var(--accent);opacity:.5;pointer-events:none}
+.hslc .hsldeco .tw{transform-box:fill-box;transform-origin:center;animation:hptw 3.2s ease-in-out infinite}.hslc .hsldeco .t2{animation-delay:-1.4s}
+.hslc .hslcd{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 2px}
+.hslc .hslcd .nycdl{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:.03em;font-size:.68rem;color:var(--fg);opacity:.9}
+.hslc .nycd{display:flex;gap:6px;justify-content:center}
+.hslc .nycd span{display:flex;flex-direction:column;align-items:center;min-width:46px;padding:6px 4px 5px;border-radius:10px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line)}
+.hslc .nycd b{font-size:1.15rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.hslc .nycd small{font-family:var(--display);text-transform:uppercase;font-feature-settings:"case" 1;font-size:.52rem;opacity:.8;margin-top:3px}
+@media (prefers-reduced-motion:reduce){.hslc .hsldeco .tw{animation:none}}.hslc.deal .pwprice s{font-size:1.2rem;text-decoration-color:var(--rose);text-decoration-thickness:2px}.hslc.deal .pwprice b{font-size:2.2rem}
 .hslc h3{margin:6px 0 0;font-size:1rem}.hslc .prsub{margin:0;color:var(--accent);font-size:.85rem}
 .hslc .hsld{margin:0;font-size:.9rem;line-height:1.5;color:var(--muted);flex:1}
 .hslc .pwprice{margin:6px 0 2px}.hslc .btn{text-align:center}
 .hslc .ti{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--surface2);color:var(--accent);font-size:1.25rem}
-.hslc .prdeal{top:12px;right:12px;width:50px;height:50px}
+
 @media (max-width:900px){.hsl{grid-auto-columns:calc((100% - 16px)/2)}}
 @media (max-width:600px){.hsl{grid-auto-columns:82%}.hslbtn{display:none}}
 #natal.nempty :is(#nBig3,#nInterp,.rpwrap,.techmore,.side,#nWarn){display:none!important}
@@ -2125,7 +2136,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   HGL:{asc_natal:"↑",year:"☉",marriage:"<svg viewBox=\"0 0 28 20\" width=\"26\" height=\"19\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"10\" cy=\"11\" r=\"7\"/><circle cx=\"18\" cy=\"11\" r=\"7\"/></g><path d=\"M8 3.2l2-2.2 2 2.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg>",trials:"♄︎",career:"♑︎",self:"☽︎",plan:"♃︎",love:"♀︎♂︎",full:"✦"},
   renderHome(){const el=$("homeSlider");if(!el)return;const on=PW.mode!=="off";PW._wg=1;
     try{el.innerHTML=PW.HSL.filter(id=>PW.isAct(id)).map(id=>{const P=PW.P[id],d=on&&(PW.pp[id]||PW.wel(id));
-      return '<article class="hslc'+(id==="full"?' best':'')+(d?' deal':'')+'">'+(d?'<span class="prdeal" aria-hidden="true">−'+d.pct+'%</span>':'')+'<span class="ti glyph" aria-hidden="true">'+PW.HGL[id]+'</span><h3>'+TX("prod."+id+".t",P.t)+'</h3>'+(P.sub?'<p class="prsub">'+TX("prod."+id+".s",P.sub)+'</p>':'')+'<p class="hsld">'+TX("prod."+id+".d",P.d)+'</p>'+(on?PW.priceHtml(id):'')+'<a class="btn primary" href="#'+PW.PG[P.inc[0]]+'">'+(on?'შეძენა':'ნახე')+'</a></article>';}).join("");}finally{PW._wg=0;}PW.hslUpd();}
+      return '<article class="hslc'+(id==="full"?' best':'')+(d?' deal':'')+'">'+(d?'<svg class=\"hsldeco\" viewBox=\"0 0 120 90\" aria-hidden=\"true\"><g fill=\"currentColor\"><path class=\"tw\" transform=\"translate(92 22) scale(1.1)\" d=\"M0,-9Q1.4,-1.4 9,0Q1.4,1.4 0,9Q-1.4,1.4 -9,0Q-1.4,-1.4 0,-9Z\"/><path class=\"tw t2\" transform=\"translate(60 58) scale(.7)\" d=\"M0,-9Q1.4,-1.4 9,0Q1.4,1.4 0,9Q-1.4,1.4 -9,0Q-1.4,-1.4 0,-9Z\"/><circle cx=\"30\" cy=\"20\" r=\"1.6\"/><circle cx=\"108\" cy=\"66\" r=\"1.4\"/><circle cx=\"18\" cy=\"70\" r=\"1.2\"/></g><path d=\"M30 20L60 58L92 22L108 66\" stroke=\"currentColor\" stroke-width=\".8\" fill=\"none\" opacity=\".45\"/></svg><span class="prdeal" aria-hidden="true">−'+d.pct+'%</span>':'')+'<span class="ti glyph" aria-hidden="true">'+PW.HGL[id]+'</span><h3>'+TX("prod."+id+".t",P.t)+'</h3>'+(P.sub?'<p class="prsub">'+TX("prod."+id+".s",P.sub)+'</p>':'')+'<p class="hsld">'+TX("prod."+id+".d",P.d)+'</p>'+(on?PW.priceHtml(id):'')+(d&&d.ends?'<div class="hslcd"><span class="nycdl">ფასდაკლების დასრულებამდე დარჩა</span><div class="nycd" role="timer" aria-label="ფასდაკლების დასრულებამდე დარჩენილი დრო" data-end="'+d.ends+'"></div></div>':'')+'<a class="btn primary" href="#'+PW.PG[P.inc[0]]+'">'+(on?'შეძენა':'ნახე')+'</a></article>';}).join("");}finally{PW._wg=0;}try{nyTick();}catch(e){}PW.hslUpd();}
   ,hslCards(){const t=$("homeSlider");return t?[...t.querySelectorAll(".hslc")]:[];},
   hslPer(){const t=$("homeSlider"),c=PW.hslCards();if(!t||!c.length)return 1;return Math.max(1,Math.round((t.clientWidth+16)/(c[0].offsetWidth+16)));},
   hslIdx(){const t=$("homeSlider"),c=PW.hslCards();if(!t||!c.length)return 0;const L=t.getBoundingClientRect().left;let best=0,bd=1e9;c.forEach((x,i)=>{const d=Math.abs(x.getBoundingClientRect().left-L);if(d<bd){bd=d;best=i;}});return best;},

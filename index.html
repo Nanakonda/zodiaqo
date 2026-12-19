@@ -1668,7 +1668,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
 
       <section class="step" id="st5">
         <h4><span class="sn">5</span> შედეგი</h4>
-        <label class="pill" style="align-self:flex-start"><input type="checkbox" id="tMode"> შეამოწმე სიზუსტე: ვიცი ჩემი ზუსტი დრო და მინდა ალგორითმი გამოვცადო</label>
+        <label class="pill" style="align-self:flex-start" hidden><input type="checkbox" id="tMode"> შეამოწმე სიზუსტე: ვიცი ჩემი ზუსტი დრო და მინდა ალგორითმი გამოვცადო</label>
         <div class="frow" id="tRow" hidden><span data-tx="ascendant.12" class="flabel">შენი დაბადების ზუსტი დრო (გამოთვლაში არ ვიყენებთ, მხოლოდ შედეგს ვადარებთ)</span><div class="fctl"><select id="tH" aria-label="საათი"></select><span class="unit">სთ</span><select id="tM" aria-label="წუთი"></select><span class="unit">წთ</span></div></div>
         <div class="row"><button type="button" class="primary" id="qGo">აჩვენე ჩემი ასცენდენტი</button><button type="button" id="qReset" class="qreset">ყველაფრის გასუფთავება</button><span class="note" id="qCount"></span></div>
         <div class="qres" id="qRes" aria-live="polite"></div>
@@ -7340,7 +7340,7 @@ function runRect(){
     if(p.v!=null){const ok=vAns.filter(q=>{const L=q.ang==="ASC"?p.asc:q.ang==="DSC"?norm(p.asc+180):q.ang==="MC"?p.mc:norm(p.mc+180);return (sep(L,q.L)<(6))===(q.a==="y");}).length;d.push("დაზუსტება "+ok+"/"+vAns.length);}
     return d.join(" · ");};
   let test="";
-  if($("tMode").checked){const am=+$("tH").value*60+ +$("tM").value,an=angles(toUTC(f.Y,f.M,f.D,am,f.pl).d,f.pl.lat,f.pl.lo),as=sIdx(an.asc);
+  if($("tMode").checked&&!$("tMode").closest("label").hidden){const am=+$("tH").value*60+ +$("tM").value,an=angles(toUTC(f.Y,f.M,f.D,am,f.pl).d,f.pl.lat,f.pl.lo),as=sIdx(an.asc);
     const rank=runs.findIndex(c=>c.s===as)+1,inR=am>=runs[0].from&&am<=runs[0].to,err=Math.abs(runs[0].best.m-am);
     const inWin=RW.pts.some(p=>Math.abs(p.m-am)<4),tpr=(RW.pts.find(p=>Math.abs(p.m-am)<4)||{}).pr;
     RW.test={v:1,day:new Date().toISOString().slice(0,10),win:RW.pts.length*4,nQ,nR:rAns.length,nE:E?E.valid.length:0,nCand:runs.length,rank:inWin?rank:0,hit1:inWin&&rank===1,inRange:inR,errMin:err,m:(nQ>=3?"T":"")+(rAns.length?"R":"")+(E&&E.valid.length?"E":""),

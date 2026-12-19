@@ -37,7 +37,7 @@ export async function sign(params: Record<string, unknown>, secret = SECRET) {
   return sha1([secret, ...vals].join("|"));
 }
 
-const WELCOME = ["asc_natal", "year", "marriage", "trials", "career"];
+const WELCOME = ["year", "marriage", "trials", "career"];
 
 // same formula as the site (PW.price)
 function priceOf(p: number, promo: { pct: number } | null) {

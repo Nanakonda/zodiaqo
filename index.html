@@ -197,6 +197,8 @@ html,body{overflow-x:clip}
 .prwel{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:18px 20px;margin:6px 0 22px;border:1px dashed color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .prwel b{color:var(--accent);font-size:1.05rem}.prwel .btn{margin-top:6px}.prwelg{margin:0 0 30px}.prwelg[hidden]{display:none!important}
 .welp{align-items:center;text-align:center}.welp h3{color:var(--accent);font-size:1.6rem}.welp p{max-width:34ch}.welico{color:var(--accent);font-size:1.6rem;line-height:1}
+.aoff,.aoff *,.ibusy .spin,.ibusy .sweep,.ibusy .glow,.ibusy .seg.cand path,.ibusy .tw,.ibusy .sw,.ibusy .livedot{animation-play-state:paused!important}
+@media (pointer:coarse){.seg.cand path{animation:none}.glow{animation:none}}
 .ascteaser .asccta{margin:8px 0 12px;font-size:.95rem;line-height:1.5}.ascteaser .ascbuy{font-size:1rem;padding:12px 22px}
 .welp .nycd,.prwel .nycd{display:flex;gap:8px;justify-content:center;margin:2px 0 0}
 .welp .nycd span,.prwel .nycd span{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:8px 6px 6px;border-radius:12px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line)}
@@ -8144,14 +8146,16 @@ $("kGo").addEventListener("click",runKarma);
   drawChart(wheelEl,positions(d0),{static:true,asc:an0.asc,mc:an0.mc,cusps:an0.cusps,hi:sIdx(an0.asc),label:"ცა თბილისის თავზე ახლა"});
   /* night sky across the whole site: slowly drifting, twinkling stars and an occasional shooting star */
   const cv=$("sky"),cx=cv.getContext("2d");
-  let W=0,H=0,stars=[],px=0,py=0,tx=0,ty=0,shoot=null,nextShot=performance.now()+4000+Math.random()*5000,lastT=0;
+  let W=0,H=0,stars=[],px=0,py=0,tx=0,ty=0,shoot=null,nextShot=performance.now()+4000+Math.random()*5000,lastT=0,pauseU=0;
+  const COARSE=matchMedia("(pointer:coarse)").matches,FI=COARSE?50:33,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const FG="246,231,216",GOLD="232,184,90",ROSE="227,155,143";
-  function size(){const dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  function size(){if(COARSE&&W&&Math.abs(innerWidth-W)<1&&Math.abs(innerHeight-H)<160)return;const dpr=Math.min(COARSE?1:2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
     stars=Array.from({length:Math.round(W*H/4200)},()=>{const r=Math.random();return {x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.3,z:Math.random()*.9+.1,ph:Math.random()*6.28,c:r<.06?GOLD:r<.1?ROSE:FG};});}
   function newShot(){const fromLeft=Math.random()<.5,x=W*(fromLeft?.1+Math.random()*.4:.5+Math.random()*.4),y=H*(.05+Math.random()*.3),ang=(fromLeft?1:-1)*(.35+Math.random()*.25),sp=W*.0004+.3;
     shoot={x,y,vx:Math.cos(ang)*sp*(fromLeft?1:-1)*(fromLeft?1:-1),vy:Math.abs(Math.sin(ang))*sp+.08,life:0,max:900+Math.random()*500,len:120+Math.random()*90};
     shoot.vx=(fromLeft?1:-1)*Math.abs(Math.cos(ang))*sp;}
   function frame(t){
+    if(lastT&&(t-lastT<FI||t<pauseU)){requestAnimationFrame(frame);return}
     const dt=Math.min(64,t-(lastT||t));lastT=t;
     if(!document.hidden){
       px+=(tx-px)*.04;py+=(ty-py)*.04;cx.clearRect(0,0,W,H);
@@ -8172,10 +8176,14 @@ $("kGo").addEventListener("click",runKarma);
       }
       cx.globalAlpha=1;
     }
-    requestAnimationFrame(frame);
+    if(!RM)requestAnimationFrame(frame);
   }
   addEventListener("resize",size);
   addEventListener("pointermove",e=>{tx=e.clientX/W-.5;ty=e.clientY/H-.5;},{passive:true});
+  const hold=()=>{pauseU=performance.now()+450;document.documentElement.classList.add("ibusy");clearTimeout(hold.t);hold.t=setTimeout(()=>document.documentElement.classList.remove("ibusy"),450);};
+  /* pause infinite SVG animations while offscreen: they restyle and repaint every frame */
+  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("aoff",!e.isIntersecting)),{rootMargin:"100px"}),seen=new WeakSet();
+    const scan=()=>document.querySelectorAll(".spin,.sweep,.glow,.seg.cand,.livedot").forEach(el=>{const s=el.closest("svg")||el;if(!seen.has(s)){seen.add(s);io.observe(s);}});scan();setInterval(scan,2000);}["pointerdown","keydown","touchstart"].forEach(ev=>addEventListener(ev,hold,{passive:true,capture:true}));
   size();requestAnimationFrame(frame);
 })();
 document.querySelectorAll(".sidebig").forEach(b=>b.addEventListener("click",()=>{const sd=b.closest(".side"),on=sd.classList.toggle("big");b.setAttribute("aria-pressed",String(on));b.textContent=on?"რუკის დაპატარავება":"რუკის გადიდება";}));

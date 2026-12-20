@@ -8176,7 +8176,7 @@ $("kGo").addEventListener("click",runKarma);
       }
       cx.globalAlpha=1;
     }
-    if(!RM)requestAnimationFrame(frame);
+    requestAnimationFrame(frame);
   }
   addEventListener("resize",size);
   addEventListener("pointermove",e=>{tx=e.clientX/W-.5;ty=e.clientY/H-.5;},{passive:true});

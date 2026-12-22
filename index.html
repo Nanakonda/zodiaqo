@@ -153,7 +153,7 @@ html,body{overflow-x:clip}
 .tools.hot{margin-bottom:34px}
 .hslwrap{position:relative;margin-bottom:34px}
 .hslbtn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 50%,var(--line));background:var(--surface2);color:var(--accent);font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.hslbtn.prev{left:-22px}.hslbtn.next{right:-22px}.hslbtn:hover{border-color:var(--accent)}.hslbtn.off{opacity:0;pointer-events:none}
+.hslbtn.prev{left:-14px}.hslbtn.next{right:-14px}@media (max-width:1240px){.hslbtn.prev{left:4px}.hslbtn.next{right:4px}}.hslbtn:hover{border-color:var(--accent)}.hslbtn.off{opacity:0;pointer-events:none}
 .hsldots{display:flex;justify-content:center;gap:8px;margin-top:4px}.hsldot{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:color-mix(in srgb,var(--fg) 25%,transparent);cursor:pointer;transition:background .2s,width .2s}.hsldot.on{width:22px;border-radius:5px;background:var(--accent)}
 .hsl{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:6px 2px 14px;scrollbar-width:thin;min-height:330px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
 .hslc{position:relative;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:22px 20px 20px;border-radius:16px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface));min-width:0}
@@ -2151,9 +2151,9 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       if(k<1)t.__an=requestAnimationFrame(step);else{t.scrollLeft=x;t.__tgt=null;requestAnimationFrame(()=>{t.style.scrollSnapType="";PW.hslUpd();});}};
     t.__an=requestAnimationFrame(step);},
   hslGo(d){const t=$("homeSlider");if(!t)return;const base=t.__tgt!=null?t.__tgt:PW.hslIdx(),per=PW.hslPer(),n=PW.hslCards().length;
-    let to=base+d*per;if(d>0&&to>n-per)to=n-per;PW.hslTo(to);},
+    const last=Math.max(0,n-per),cur=Math.min(base,last);let to=cur+d*per;if(d>0&&cur>=last-0.5)to=0;else if(d<0&&cur<=0.5)to=last;else to=Math.max(0,Math.min(last,to));PW.hslTo(to);},
   hslUpd(){const t=$("homeSlider");if(!t)return;const w=t.parentNode,a=w.querySelector(".prev"),b=w.querySelector(".next"),c=PW.hslCards(),per=PW.hslPer(),i=PW.hslIdx();
-    if(a)a.classList.toggle("off",t.scrollLeft<8);if(b)b.classList.toggle("off",t.scrollLeft+t.clientWidth>=t.scrollWidth-8);
+    const none=t.scrollWidth<=t.clientWidth+8;if(a)a.classList.toggle("off",none);if(b)b.classList.toggle("off",none);
     const dots=$("hslDots");if(dots&&c.length){const n=Math.ceil(c.length/per),cur=Math.min(n-1,Math.round(i/per));if(dots.children.length!==n)dots.innerHTML=Array.from({length:n},(_,k)=>'<button type="button" class="hsldot" data-hsldot="'+(k*per)+'" aria-label="'+(k+1)+'-ე გვერდი"></button>').join("");[...dots.children].forEach((d,k)=>{d.dataset.hsldot=k*per;d.classList.toggle("on",k===cur);});}
     if(!t.__hs){t.__hs=1;t.addEventListener("scroll",()=>{cancelAnimationFrame(t.__raf);t.__raf=requestAnimationFrame(()=>PW.hslUpd());},{passive:true});addEventListener("resize",()=>PW.hslUpd());try{new ResizeObserver(()=>PW.hslUpd()).observe(t);}catch(_){}addEventListener("hashchange",()=>setTimeout(()=>PW.hslUpd(),50));}}
   ,UPN:["year","career","marriage","trials","asc_natal","love"],
@@ -8180,7 +8180,7 @@ $("kGo").addEventListener("click",runKarma);
   }
   addEventListener("resize",size);
   addEventListener("pointermove",e=>{tx=e.clientX/W-.5;ty=e.clientY/H-.5;},{passive:true});
-  const hold=()=>{pauseU=performance.now()+450;document.documentElement.classList.add("ibusy");clearTimeout(hold.t);hold.t=setTimeout(()=>document.documentElement.classList.remove("ibusy"),450);};
+  const hold=()=>{pauseU=performance.now()+450;};
   /* pause infinite SVG animations while offscreen: they restyle and repaint every frame */
   if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("aoff",!e.isIntersecting)),{rootMargin:"100px"}),seen=new WeakSet();
     const scan=()=>document.querySelectorAll(".spin,.sweep,.glow,.seg.cand,.livedot").forEach(el=>{const s=el.closest("svg")||el;if(!seen.has(s)){seen.add(s);io.observe(s);}});scan();setInterval(scan,2000);}["pointerdown","keydown","touchstart"].forEach(ev=>addEventListener(ev,hold,{passive:true,capture:true}));

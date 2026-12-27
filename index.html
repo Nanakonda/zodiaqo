@@ -1976,13 +1976,14 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   welEnd(){const u=(window.ACCT_USER&&ACCT_USER());if(!u||!u.created_at||PW.free||!PW.owned||PW.owned.length)return 0;const e=Date.parse(u.created_at)+1728e5;return e>Date.now()?e:0;},
   wel(id){if(PW._nw||!PW.WEL.includes(id)||PW.pp[id])return null;const e=PW.welEnd();return e?{pct:20,ends:e,exact:1,wel:1}:null;},
   promoOf(id){return PW.pp[id]||PW.wel(id)||PW.promo||null},
-  /* personal discount (personal_discounts table): on top of the current price, same formula in the flitt function */
+  /* personal discount (personal_discounts table): percent added to the running promo (40+20=60), same formula in the flitt function */
   pd:{},
   pdOf(id){return PW.pd[id]&&!(PW.owned||[]).some(o=>o.product_id===id)?PW.pd[id]:0;},
-  price(id){const b=PW.price0(id),d=PW.pdOf(id);return d?Math.floor(b*(1-d/100)*10+1e-9)/10:b;},
+  pdTot(id){const w=PW.pp[id]||PW.promo;return Math.min(95,(w?w.pct:0)+PW.pdOf(id));},
+  price(id){const b=PW.price0(id);return PW.pdOf(id)?Math.min(b,Math.max(.9,Math.round(PW.P[id].p*(1-PW.pdTot(id)/100))-.1)):b;},
   pdBox(){document.querySelectorAll(".pdbox").forEach(n=>n.remove());if(PW.mode==="off")return;
     const id=Object.keys(PW.pd).find(x=>PW.P[x]&&PW.isAct(x)&&PW.pdOf(x));if(!id)return;const t=TX("prod."+id+".t",PW.P[id].t);
-    const html='<div class="pdbox"><small>მხოლოდ შენთვის</small><h3>შენი პირადი ფასდაკლება: „'+t+'“</h3>'+PW.priceHtml(id)+'<p class="note">ეს ფასი მხოლოდ შენს ანგარიშზე მოქმედებს'+(PW.promoOf(id)?' და მიმდინარე ფასდაკლებას ემატება':'')+'.</p><a class="btn primary" href="#'+PW.PG[PW.P[id].inc[0]]+'" data-want="'+id+'">შეძენა · '+PW.fmt(PW.price(id))+'</a></div>';
+    const html='<div class="pdbox"><small>მხოლოდ შენთვის</small><h3>შენი პირადი ფასდაკლება: „'+t+'“</h3>'+PW.priceHtml(id)+'<p class="note">ეს ფასი მხოლოდ შენს ანგარიშზე მოქმედებს'+(PW.pp[id]||PW.promo?': მიმდინარე ფასდაკლებას დამატებით '+PW.pdOf(id)+'% ემატება':'')+'.</p><a class="btn primary" href="#'+PW.PG[PW.P[id].inc[0]]+'" data-want="'+id+'">შეძენა · '+PW.fmt(PW.price(id))+'</a></div>';
     ["prPromo","homePromo"].forEach(i=>{const e=$(i);if(e)e.insertAdjacentHTML("beforebegin",html);});},
   price0(id){const p=PW.P[id].p,pr=PW.promoOf(id);if(!pr)return p;if(pr.exact)return Math.floor(p*(1-pr.pct/100)*10+1e-9)/10;return Math.max(.9,Math.round(p*(1-pr.pct/100))-.1);},
   sumOf(id){const inc=PW.P[id].inc,ids=[...new Set(inc.map(f=>PW.F2P[f]).filter(x=>PW.P[x]))].filter((x,_,a)=>!a.some(y=>y!==x&&PW.P[x].inc.every(f=>PW.P[y].inc.includes(f))));return ids.reduce((s,x)=>s+PW.P[x].p,0);},
@@ -1996,7 +1997,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       return keys.length===1&&o.chart_key===keys[0];});},
   GIFT:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 9h19v3.5h-19zM12 9v11.5M12 9c-1.6-3.4-5.6-4.2-5.6-1.6C6.4 9 12 9 12 9zm0 0c1.6-3.4 5.6-4.2 5.6-1.6C17.6 9 12 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
   giftHtml(id){const g=PW.P[id]&&PW.P[id].gift;if(!g)return"";return '<p class="pwgift">'+PW.GIFT+'<span>საჩუქრად: <b>'+PW.P[g].t+'</b> <span class="muted">(ღირებულება: '+PW.fmt(PW.P[g].p)+')</span></span></p>';},
-  priceHtml(id){const p=PW.P[id].p,np=PW.price(id),pr=PW.promoOf(id);return '<div class="pwprice">'+(pr?'<s>'+PW.fmt(p)+'</s> ':'')+(PW.pdOf(id)?'<s>'+PW.fmt(PW.price0(id))+'</s> ':'')+'<b>'+PW.fmt(np)+'</b>'+(PW.pdOf(id)?'<span class="pwtag">შენთვის დამატებით −'+PW.pdOf(id)+'%</span>':pr&&!PW.pp[id]&&!(pr.wel&&PW._wg)?'<span class="pwtag">−'+pr.pct+'% · '+(pr.wel?'ახალი მომხმარებლის ფასი':'გახსნის ფასი')+'</span>':'')+'</div>';},
+  priceHtml(id){const p=PW.P[id].p,np=PW.price(id),pr=PW.promoOf(id);return '<div class="pwprice">'+(pr?'<s>'+PW.fmt(p)+'</s> ':'')+(PW.pdOf(id)?'<s>'+PW.fmt(PW.price0(id))+'</s> ':'')+'<b>'+PW.fmt(np)+'</b>'+(PW.pdOf(id)?'<span class="pwtag">შენთვის სულ −'+PW.pdTot(id)+'%</span>':pr&&!PW.pp[id]&&!(pr.wel&&PW._wg)?'<span class="pwtag">−'+pr.pct+'% · '+(pr.wel?'ახალი მომხმარებლის ფასი':'გახსნის ფასი')+'</span>':'')+'</div>';},
   upHtml(feat){const up={marriage:"love",asc:"self",career:"self",trials:"plan",year:"plan"}[feat]||"full",sum=PW.sumOf(up)+(PW.P[up].xs||0);
     return '<button type="button" class="linkbtn pwup" data-buy="'+up+'">'+(up==="full"?'ან ყველაფერი ერთად':'ან უფრო მომგებიანად, პაკეტით')+': <u>„'+TX("prod."+up+".t",PW.P[up].t)+'“</u> <b>'+PW.fmt(PW.price(up))+'</b> <s class="muted">'+PW.fmt(sum)+'</s></button>';},
   LOCK:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',

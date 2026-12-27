@@ -788,7 +788,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:.85rem;color:
 .mebtn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:4px 12px;font:inherit;font-size:.82rem;cursor:pointer}
 .mebtn:hover{color:var(--fg)}
 .myasc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--accent);border-radius:14px;margin-bottom:16px}
-.myasc .glyph{font-size:1.6rem}
+.myasc .glyph{font-size:1.6rem}.ascknow{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:12px 0 16px;color:var(--muted);font-size:.92rem}.ascknow[hidden]{display:none}.knownote{color:var(--accent);margin:4px 0 10px}
 .acctbtn{border-radius:999px;padding:6px 16px;font-size:.9rem;border-color:var(--accent);color:var(--fg);background:transparent}
 .acctbtn.in{background:var(--surface2);border-color:var(--line)}
 .acctov{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:max(48px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
@@ -1621,7 +1621,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
     </div>
     <div class="panel rect" id="rect">
       
-      <div id="myAsc"></div>
+      <div id="myAsc"></div><div class="ascknow" data-for="myAsc" hidden><span>თუ დაბადების ზუსტი დრო იცი, კითხვარი არ გჭირდება.</span><button type="button" class="btn ghost" data-know>ვიცი ჩემი დაბადების დრო</button></div>
       <section class="step" id="st1">
         <h4><span class="sn">1</span> დროის შუალედი</h4>
         <p class="note" id="sunInfo"></p>
@@ -1673,7 +1673,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.tool:active{transform:sca
         <label class="pill" style="align-self:flex-start" hidden><input type="checkbox" id="tMode"> შეამოწმე სიზუსტე: ვიცი ჩემი ზუსტი დრო და მინდა ალგორითმი გამოვცადო</label>
         <div class="frow" id="tRow" hidden><span data-tx="ascendant.12" class="flabel">შენი დაბადების ზუსტი დრო (გამოთვლაში არ ვიყენებთ, მხოლოდ შედეგს ვადარებთ)</span><div class="fctl"><select id="tH" aria-label="საათი"></select><span class="unit">სთ</span><select id="tM" aria-label="წუთი"></select><span class="unit">წთ</span></div></div>
         <div class="row"><button type="button" class="primary" id="qGo">აჩვენე ჩემი ასცენდენტი</button><button type="button" id="qReset" class="qreset">ყველაფრის გასუფთავება</button><span class="note" id="qCount"></span></div>
-        <div class="qres" id="qRes" aria-live="polite"></div>
+        <div class="qres" id="qRes" aria-live="polite"></div><div class="ascknow" data-for="qRes" hidden><span>თუ დაბადების ზუსტი დრო იცი, კითხვარი არ გჭირდება.</span><button type="button" class="btn ghost" data-know>ვიცი ჩემი დაბადების დრო</button></div>
       </section>
 
       <p data-tx="ascendant.13" class="note">შედეგის სიზუსტე იმაზეა დამოკიდებული, რამდენად სწორად უპასუხებ კითხვებს და რამდენად ზუსტად ჩაწერ ცხოვრების მოვლენებს. ყველაზე სანდო წყარო მაინც დაბადების მოწმობა ან სამშობიაროს ჩანაწერია.</p>
@@ -9000,6 +9000,14 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);
+/* "I know my birth time": from the questionnaire result to the time fields of the natal chart */
+function ascKnowSync(){document.querySelectorAll(".ascknow").forEach(b=>{const t=$(b.dataset.for);b.hidden=!!window.ASCO||!t||!t.firstElementChild||t.firstElementChild.classList.contains("err");});}
+["myAsc","qRes"].forEach(id=>{const t=$(id);if(t)new MutationObserver(ascKnowSync).observe(t,{childList:true});});ascKnowSync();
+document.addEventListener("click",e=>{if(!e.target.closest("[data-know]"))return;precTouched=true;$("pExact").checked=true;updPrec();
+  const go=()=>{const row=$("bHour").closest(".frow");let n=$("knowNote");if(!n){n=document.createElement("p");n.id="knowNote";n.className="note knownote";n.setAttribute("role","status");row.after(n);}
+    n.textContent="აირჩიე შენი დაბადების საათი და წუთი და დააჭირე ღილაკს „ნახე ჩემი რუკა“.";row.scrollIntoView({block:"center"});$("bHour").focus({preventScroll:true});};
+  if(location.hash==="#natal")go();else{window.addEventListener("hashchange",()=>setTimeout(go,120),{once:true});location.hash="#natal";}});
+window.addEventListener("hashchange",()=>{const n=$("knowNote");if(n)n.remove();ascKnowSync();});
 txInit();PW.init();updWin();runRetro();route();
 
 /* ---------- accounts: Supabase auth + saved people (public site only) ---------- */

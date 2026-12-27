@@ -241,7 +241,7 @@ a.hpromo .hpgo{font-style:normal;margin-top:10px;font-size:.88rem;color:var(--ac
 .arev{display:flex;flex-direction:column;gap:10px}
 .arev .ri{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .arev .ri.pend{border-color:var(--accent)}
-.arev .ri p{margin:0}
+.arev .ri p{margin:0}.arev .ri small,.amsg{overflow-wrap:anywhere}.amsg{white-space:pre-wrap}.arev .ri .row{flex-wrap:wrap}.amore{margin-top:12px}
 .awall{max-width:620px;margin:40px auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:36px 28px}
 .awall .cta-row{justify-content:center}
 .tool:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -9234,7 +9234,7 @@ async function admOpen(){const el=$("admBody");if(!el)return;
     '<p class="note">ჩართვისას საიტზე ყველა ფასი გადახაზული გამოჩნდება, ფასდაკლებული ფასით და დარჩენილი დღეებით.</p>':'<p class="aempty">ფასდაკლების ჩანაწერი ვერ მოიძებნა.</p>';
   const prodHtml='<form id="admProd" class="aprod"><div class="tbl"><table><thead><tr><th>ანალიზი</th><th>ფასი, ₾</th><th>ჩანს საიტზე</th></tr></thead><tbody>'+pr.data.map(p=>'<tr><td>'+p.title+'</td><td><input type="number" step="0.10" min="0.5" name="p_'+p.id+'" value="'+(+p.price).toFixed(2)+'"></td><td><input type="checkbox" name="a_'+p.id+'"'+(p.active?' checked':'')+' aria-label="'+p.title+' ჩანს საიტზე"></td></tr>').join("")+'</tbody></table></div><div class="row"><button type="submit" class="btn primary">ფასების შენახვა</button><span class="note" aria-live="polite"></span></div></form>';
   const nTx=Object.keys(TXT.o).length;
-  el.innerHTML='<section class="panel" id="admLive"><h3 class="ph3">ახლა საიტზე</h3><div id="admLiveB"><p class="muted">იტვირთება…</p></div></section><section class="panel" id="admRev"><h3 class="ph3">შეფასებები</h3><p class="muted">იტვირთება…</p></section><section class="panel atx"><h3 class="ph3" style="margin:0">საიტის ტექსტები</h3><p>'+(nTx?'ჩასწორებულია '+nTx+' ტექსტი. ':'')+'ჩართე რედაქტირების რეჟიმი, გადადი საჭირო გვერდზე და დააჭირე ტექსტს, რომლის შეცვლაც გინდა.</p><button type="button" class="btn primary" id="admTx">რედაქტირების რეჟიმის ჩართვა</button></section>'+
+  el.innerHTML='<section class="panel" id="admLive"><h3 class="ph3">ახლა საიტზე</h3><div id="admLiveB"><p class="muted">იტვირთება…</p></div></section><section class="panel" id="admMsg"><h3 class="ph3">შეტყობინებები</h3><p class="muted">იტვირთება…</p></section><section class="panel" id="admRev"><h3 class="ph3">შეფასებები</h3><p class="muted">იტვირთება…</p></section><section class="panel atx"><h3 class="ph3" style="margin:0">საიტის ტექსტები</h3><p>'+(nTx?'ჩასწორებულია '+nTx+' ტექსტი. ':'')+'ჩართე რედაქტირების რეჟიმი, გადადი საჭირო გვერდზე და დააჭირე ტექსტს, რომლის შეცვლაც გინდა.</p><button type="button" class="btn primary" id="admTx">რედაქტირების რეჟიმის ჩართვა</button></section>'+
     '<div class="akpis">'+kpi("შემოსავალი დღეს",PW.fmt(sum(todayP)),todayP.length+" გაყიდვა")+kpi("ბოლო 7 დღე",PW.fmt(sum(since(7))),since(7).length+" გაყიდვა")+kpi("ბოლო 30 დღე",PW.fmt(sum(since(30))),since(30).length+" გაყიდვა")+kpi("სულ",PW.fmt(sum(paid)),paid.length+" გაყიდვა")+'</div>'+
     '<div class="akpis">'+kpi("მომხმარებლები",O.users_total,"+"+O.users_7d+" ბოლო 7 დღეში")+kpi("მყიდველები",O.buyers,O.users_total?Math.round(O.buyers/O.users_total*100)+"% მომხმარებლებიდან":"")+kpi("საშუალო ჩეკი",paid.length?PW.fmt(sum(paid)/paid.length):"—")+kpi("შენახული ადამიანები",O.people_saved,"პარტნიორები და ახლობლები")+'</div>'+
     '<div class="agrid"><section class="panel"><h3 class="ph3">შემოსავალი ბოლო 30 დღეში</h3>'+chart+'</section><section class="panel"><h3 class="ph3">რა იყიდება ყველაზე მეტად</h3>'+topHtml+'</section></div>'+
@@ -9266,9 +9266,26 @@ async function admOpen(){const el=$("admBody");if(!el)return;
     if(error){msg.textContent="ვერ შეინახა. სცადე თავიდან.";return}
     PW.promo=f.active.checked&&Date.parse(endsAt)>Date.now()?{pct,ends:Date.parse(endsAt)}:null;PW.renderPricing();
     msg.textContent=f.active.checked?"ფასდაკლება ჩართულია.":"ფასდაკლება გამორთულია.";});
-  admReviews();
+  admMsgs();admReviews();
 }
 window.ADM_OPEN=admOpen;
+/* ---------- contact messages (admin) ---------- */
+const MSG={all:false};
+async function admMsgs(){const el=$("admMsg");if(!el)return;
+  const {data,error}=await ACCT.sb.from("contact_messages").select("id,created_at,name,email,body,page,handled").order("created_at",{ascending:false}).limit(300);
+  if(error){el.innerHTML='<h3 class="ph3">შეტყობინებები</h3><p class="err">ვერ ჩაიტვირთა.</p>';return}
+  const PN={home:"მთავარი",pricing:"ფასები",natal:"ნატალური რუკა",ascendant:"ასცენდენტი",compat:"წყვილის ანალიზი",karmic:"კარმული კავშირები",career:"კარიერა",marriage:"დაოჯახება",year:"წლის პროგნოზი",trials:"გამოწვევები",account:"ანგარიში"};
+  const open=data.filter(r=>!r.handled),done=data.length-open.length,list=MSG.all?open.concat(data.filter(r=>r.handled)):open;
+  const mail=r=>"mailto:"+encodeURIComponent(r.email).replace(/%40/g,"@")+"?subject="+encodeURIComponent("ციალი: პასუხი შენს შეტყობინებაზე")+"&body="+encodeURIComponent("\n\n---\nშენი შეტყობინება:\n"+r.body.slice(0,800));
+  el.innerHTML='<h3 class="ph3">შეტყობინებები <span class="acount">'+(open.length?open.length+' უპასუხო':data.length)+'</span></h3>'+
+    (list.length?'<div class="arev">'+list.map(r=>'<div class="ri'+(r.handled?'':' pend')+'" data-id="'+escH(r.id)+'"><small><b>'+escH(r.name||"უსახელო")+'</b> · '+escH(r.email)+' · '+admDT(r.created_at)+' · '+escH(PN[r.page]||r.page||"—")+(r.handled?' · <span class="ok">ნაპასუხებია</span>':'')+'</small><p class="amsg">'+escH(r.body)+'</p><div class="row"><a class="btn '+(r.handled?'ghost':'primary')+'" href="'+escH(mail(r))+'">პასუხის მიწერა</a><button type="button" class="btn ghost" data-ms="'+(r.handled?'undo':'ok')+'">'+(r.handled?'უპასუხოდ მონიშვნა':'ნაპასუხებად მონიშვნა')+'</button><button type="button" class="btn ghost" data-ms="del">წაშლა</button></div></div>').join("")+'</div>':'<p class="aempty">'+(data.length?'უპასუხო შეტყობინება არ არის.':'შეტყობინებები ჯერ არ არის.')+'</p>')+
+    (done?'<button type="button" class="linkbtn amore" data-ms="all">'+(MSG.all?'ნაპასუხების დამალვა':'ნაპასუხების ჩვენება ('+done+')')+'</button>':'');
+  el.onclick=async e=>{const b=e.target.closest("[data-ms]");if(!b)return;const a=b.dataset.ms;
+    if(a==="all"){MSG.all=!MSG.all;admMsgs();return}
+    const id=b.closest(".ri").dataset.id;
+    if(a==="del"&&!b.dataset.sure){b.dataset.sure=1;b.textContent="დაადასტურე წაშლა";return}
+    b.disabled=true;const q=ACCT.sb.from("contact_messages");const {error}=a==="del"?await q.delete().eq("id",id):await q.update({handled:a==="ok"}).eq("id",id);
+    if(error){b.disabled=false;b.textContent="ვერ მოხერხდა";return}admMsgs();};}
 /* ---------- reviews ---------- */
 const REV={};
 async function revLoad(){if(!ACCT.sb){REV.t=(REV.t||0)+1;if(REV.t<20)setTimeout(revLoad,700);return}

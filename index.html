@@ -241,7 +241,7 @@ a.hpromo .hpgo{font-style:normal;margin-top:10px;font-size:.88rem;color:var(--ac
 .arev{display:flex;flex-direction:column;gap:10px}
 .arev .ri{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .arev .ri.pend{border-color:var(--accent)}
-.arev .ri p{margin:0}.arev .ri small,.amsg{overflow-wrap:anywhere}.amsg{white-space:pre-wrap}.pwwant{width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:16px;margin:10px 0;border:1px solid var(--accent);border-radius:14px;background:var(--surface2)}.pwwant p{margin:0}.pwwant .btn{margin:0 auto!important}.arev .ri .row{flex-wrap:wrap}.amore{margin-top:12px}
+.arev .ri p{margin:0}.arev .ri small,.amsg{overflow-wrap:anywhere}.amsg{white-space:pre-wrap}.pwwant{width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:16px;margin:10px 0;border:1px solid var(--accent);border-radius:14px;background:var(--surface2)}.pwwant p{margin:0}.pdbox{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:22px 18px;margin:16px 0;border:1.5px solid var(--accent);border-radius:18px;background:var(--surface2)}.pdbox small{color:var(--accent);font-weight:600}.pdbox h3,.pdbox p{margin:0}.pdbox .btn{margin:0 auto!important}.pdbox .pwprice,.pwwant .pwprice{justify-content:center;flex-wrap:wrap}.pwwant .btn{margin:0 auto!important}.arev .ri .row{flex-wrap:wrap}.amore{margin-top:12px}
 .awall{max-width:620px;margin:40px auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:36px 28px}
 .awall .cta-row{justify-content:center}
 .tool:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -1976,7 +1976,15 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
   welEnd(){const u=(window.ACCT_USER&&ACCT_USER());if(!u||!u.created_at||PW.free||!PW.owned||PW.owned.length)return 0;const e=Date.parse(u.created_at)+1728e5;return e>Date.now()?e:0;},
   wel(id){if(PW._nw||!PW.WEL.includes(id)||PW.pp[id])return null;const e=PW.welEnd();return e?{pct:20,ends:e,exact:1,wel:1}:null;},
   promoOf(id){return PW.pp[id]||PW.wel(id)||PW.promo||null},
-  price(id){const p=PW.P[id].p,pr=PW.promoOf(id);if(!pr)return p;if(pr.exact)return Math.floor(p*(1-pr.pct/100)*10+1e-9)/10;return Math.max(.9,Math.round(p*(1-pr.pct/100))-.1);},
+  /* personal discount (personal_discounts table): on top of the current price, same formula in the flitt function */
+  pd:{},
+  pdOf(id){return PW.pd[id]&&!(PW.owned||[]).some(o=>o.product_id===id)?PW.pd[id]:0;},
+  price(id){const b=PW.price0(id),d=PW.pdOf(id);return d?Math.floor(b*(1-d/100)*10+1e-9)/10:b;},
+  pdBox(){document.querySelectorAll(".pdbox").forEach(n=>n.remove());if(PW.mode==="off")return;
+    const id=Object.keys(PW.pd).find(x=>PW.P[x]&&PW.isAct(x)&&PW.pdOf(x));if(!id)return;const t=TX("prod."+id+".t",PW.P[id].t);
+    const html='<div class="pdbox"><small>მხოლოდ შენთვის</small><h3>შენი პირადი ფასდაკლება: „'+t+'“</h3>'+PW.priceHtml(id)+'<p class="note">ეს ფასი მხოლოდ შენს ანგარიშზე მოქმედებს'+(PW.promoOf(id)?' და მიმდინარე ფასდაკლებას ემატება':'')+'.</p><a class="btn primary" href="#'+PW.PG[PW.P[id].inc[0]]+'" data-want="'+id+'">შეძენა · '+PW.fmt(PW.price(id))+'</a></div>';
+    ["prPromo","homePromo"].forEach(i=>{const e=$(i);if(e)e.insertAdjacentHTML("beforebegin",html);});},
+  price0(id){const p=PW.P[id].p,pr=PW.promoOf(id);if(!pr)return p;if(pr.exact)return Math.floor(p*(1-pr.pct/100)*10+1e-9)/10;return Math.max(.9,Math.round(p*(1-pr.pct/100))-.1);},
   sumOf(id){const inc=PW.P[id].inc,ids=[...new Set(inc.map(f=>PW.F2P[f]).filter(x=>PW.P[x]))].filter((x,_,a)=>!a.some(y=>y!==x&&PW.P[x].inc.every(f=>PW.P[y].inc.includes(f))));return ids.reduce((s,x)=>s+PW.P[x].p,0);},
   key(o){if(!o||o.err||!o.pl)return"";return [o.Y,o.M,o.D,(+o.pl.lat).toFixed(2),(+o.pl.lo).toFixed(2)].join("|");},
   pkey(ks){return [...ks].sort().join("~");},
@@ -1988,7 +1996,7 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       return keys.length===1&&o.chart_key===keys[0];});},
   GIFT:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 9h19v3.5h-19zM12 9v11.5M12 9c-1.6-3.4-5.6-4.2-5.6-1.6C6.4 9 12 9 12 9zm0 0c1.6-3.4 5.6-4.2 5.6-1.6C17.6 9 12 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
   giftHtml(id){const g=PW.P[id]&&PW.P[id].gift;if(!g)return"";return '<p class="pwgift">'+PW.GIFT+'<span>საჩუქრად: <b>'+PW.P[g].t+'</b> <span class="muted">(ღირებულება: '+PW.fmt(PW.P[g].p)+')</span></span></p>';},
-  priceHtml(id){const p=PW.P[id].p,np=PW.price(id),pr=PW.promoOf(id);return '<div class="pwprice">'+(pr?'<s>'+PW.fmt(p)+'</s> ':'')+'<b>'+PW.fmt(np)+'</b>'+(pr&&!PW.pp[id]&&!(pr.wel&&PW._wg)?'<span class="pwtag">−'+pr.pct+'% · '+(pr.wel?'ახალი მომხმარებლის ფასი':'გახსნის ფასი')+'</span>':'')+'</div>';},
+  priceHtml(id){const p=PW.P[id].p,np=PW.price(id),pr=PW.promoOf(id);return '<div class="pwprice">'+(pr?'<s>'+PW.fmt(p)+'</s> ':'')+(PW.pdOf(id)?'<s>'+PW.fmt(PW.price0(id))+'</s> ':'')+'<b>'+PW.fmt(np)+'</b>'+(PW.pdOf(id)?'<span class="pwtag">შენთვის დამატებით −'+PW.pdOf(id)+'%</span>':pr&&!PW.pp[id]&&!(pr.wel&&PW._wg)?'<span class="pwtag">−'+pr.pct+'% · '+(pr.wel?'ახალი მომხმარებლის ფასი':'გახსნის ფასი')+'</span>':'')+'</div>';},
   upHtml(feat){const up={marriage:"love",asc:"self",career:"self",trials:"plan",year:"plan"}[feat]||"full",sum=PW.sumOf(up)+(PW.P[up].xs||0);
     return '<button type="button" class="linkbtn pwup" data-buy="'+up+'">'+(up==="full"?'ან ყველაფერი ერთად':'ან უფრო მომგებიანად, პაკეტით')+': <u>„'+TX("prod."+up+".t",PW.P[up].t)+'“</u> <b>'+PW.fmt(PW.price(up))+'</b> <s class="muted">'+PW.fmt(sum)+'</s></button>';},
   LOCK:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
@@ -2121,14 +2129,15 @@ const PW={mode:"off",owned:[],promo:null,ctx:null,
       const now=Date.now(),live=x=>x&&x.active&&Date.parse(x.starts_at)<=now&&Date.parse(x.ends_at)>now;PW.pp={};po.forEach(x=>{if(!live(x))return;if(x.product_id)PW.pp[x.product_id]={pct:x.pct,ends:Date.parse(x.ends_at)};else if(x.id==="launch")PW.promo={pct:x.pct,ends:Date.parse(x.ends_at)};});
     }catch(e){}
     PW.renderPricing();{const _h=$("homePromo");if(_h)_h.classList.remove("hpwait");}if(PW.mode!=="off")PW.refresh();},
-  async loadOwned(){if(!ACCT.sb||!ACCT.user){PW.owned=[];PW.admin=false;PW.free=false;try{PW.renderPricing();}catch(e){}return}
+  async loadOwned(){if(!ACCT.sb||!ACCT.user){PW.owned=[];PW.pd={};PW.admin=false;PW.free=false;try{PW.renderPricing();}catch(e){}return}
     try{const r=await ACCT.sb.rpc("is_admin");PW.admin=r.data===true;}catch(e){PW.admin=false;}
     try{const r=await ACCT.sb.rpc("has_free_access");PW.free=r.data===true;}catch(e){PW.free=false;}
     const {data,error}=await ACCT.sb.from("purchases").select("product_id,chart_key,status,created_at").eq("status","paid");
     PW.owned=error?[]:data;
+    try{const d=await ACCT.sb.from("personal_discounts").select("product_id,pct").eq("user_id",ACCT.user.id);PW.pd={};(d.data||[]).forEach(x=>{PW.pd[x.product_id]=x.pct;});}catch(e){PW.pd={};}
     try{const g=await ACCT.sb.from("gifts").select("code,product_id,from_name,to_name,claimed_by,redeemed_at,buyer,created_at").order("created_at",{ascending:false});const L=g.data||[];PW.gifts=L.filter(x=>x.claimed_by===ACCT.user.id&&!x.redeemed_at);PW.sent=L.filter(x=>x.buyer===ACCT.user.id);}catch(e){PW.gifts=[];PW.sent=[];}
     try{PW.renderPricing();}catch(e){}try{PW.welPop();}catch(e){}if(PW.mode!=="off")PW.refresh();if(PW.ret)PW.checkRet();try{window.__giftPending&&window.__giftPending();}catch(e){}},
-  renderPricing(){const top=$("prTop"),grid=$("prGrid"),pro=$("prPromo");if(!top)return;
+  renderPricing(){try{PW.pdBox();}catch(e){}const top=$("prTop"),grid=$("prGrid"),pro=$("prPromo");if(!top)return;
     const days=PW.promo?Math.max(1,Math.ceil((PW.promo.ends-Date.now())/864e5)):0;
     pro.innerHTML=PW.promo?'<div class="prpromo"><b>გახსნის ფასები: ყველაფერი −'+PW.promo.pct+'%</b><span>შეთავაზება '+days+' დღეში მთავრდება</span></div>':"";
     const card=(id,cls,badge)=>{const P=PW.P[id],pg=PW.PG[P.inc[0]],sum=P.li?PW.sumOf(id)+(P.xs||0):0;

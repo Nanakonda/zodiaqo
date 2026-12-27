@@ -9059,13 +9059,13 @@ function renderAcctBox(msg){const el=$("acctBody");
   $("acctMk2").addEventListener("change",async e=>{const v=e.target.checked;e.target.disabled=true;
     const {error}=await ACCT.sb.from("marketing_consents").upsert({user_id:ACCT.user.id,consent:v,updated_at:new Date().toISOString()});e.target.disabled=false;
     if(error){e.target.checked=!v;$("acctMkN").textContent="ვერ შეინახა. სცადე თავიდან.";return}ACCT.mk=v;$("acctMkN").textContent=v?"შენახულია: სიახლეებს მიიღებ.":"შენახულია: სიახლეებს აღარ მიიღებ.";});
-  $("acctOut").addEventListener("click",async()=>{await ACCT.sb.auth.signOut();acctClose();});
+  $("acctOut").addEventListener("click",async()=>{await acctSignOut();acctClose();});
   $("acctDel").addEventListener("click",async e=>{const b=e.currentTarget;
     if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="დიახ, სამუდამოდ წაშალე ანგარიში და ყველა მონაცემი";$("acctMsg").textContent="წაშლილ მონაცემებს ვეღარ აღვადგენთ. დასადასტურებლად კიდევ ერთხელ დააჭირე.";return}
     b.disabled=true;const {error}=await ACCT.sb.rpc("delete_my_account");
     if(error){b.disabled=false;$("acctMsg").textContent="ანგარიში ვერ წაიშალა. სცადე თავიდან.";return}
     try{localStorage.removeItem(ME_KEY);localStorage.removeItem("zw_asc");}catch(e){}
-    await ACCT.sb.auth.signOut();renderAcctBox("ანგარიში და მისი მონაცემები წაიშალა.");});
+    await acctSignOut(true);renderAcctBox("ანგარიში და მისი მონაცემები წაიშალა.");});
   el.querySelectorAll("button[data-del]").forEach(b=>b.addEventListener("click",async()=>{
     if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="ნამდვილად გსურს წაშლა?";return}
     b.disabled=true;const {error}=await ACCT.sb.from("people").delete().eq("id",b.dataset.del);
@@ -9114,6 +9114,10 @@ window.__acctSelf=()=>{if(!ACCT.user)return;clearTimeout(acctT);acctT=setTimeout
 window.__acctAsc=async()=>{if(!ACCT.user)return;let a=null;try{a=JSON.parse(localStorage.getItem("zw_asc")||"null");}catch(e){}if(!a)return;
   if(!ACCT.self){await acctSaveSelf();return}
   const {error}=await ACCT.sb.from("people").update({asc_result:a,updated_at:new Date().toISOString()}).eq("id",ACCT.self.id);if(!error)ACCT.self.asc_result=a;};
+/* sign out on this device only; if the server has already dropped the session, supabase-js keeps the stored copy, so clear it here */
+async function acctSignOut(keep){try{await Promise.race([ACCT.sb.auth.signOut({scope:"local"}),new Promise(r=>setTimeout(r,5000))]);}catch(e){}
+  let left=false;try{Object.keys(localStorage).filter(k=>/^sb-.+-auth-token/.test(k)).forEach(k=>{left=true;localStorage.removeItem(k);});}catch(e){}
+  if(left&&!keep)location.reload();}
 async function acctLoad(){const {data,error}=await ACCT.sb.from("people").select("*").order("created_at");if(error)return;
   ACCT.self=data.find(r=>r.is_self)||null;ACCT.people=data.filter(r=>!r.is_self);
   if(ACCT.self){let la=null;try{la=JSON.parse(localStorage.getItem("zw_asc")||"null");}catch(e){}

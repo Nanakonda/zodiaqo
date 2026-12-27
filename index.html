@@ -9295,11 +9295,11 @@ const MSG={all:false,draft:{}};
 async function msgReply(b,a,r){const ri=b.closest(".ri"),box=ri.querySelector(".amrep");
   if(a==="reply"){if(!box.hidden){box.hidden=true;return}
     if(!box.firstChild){box.innerHTML='<label>ვის<input type="email" name="to" autocomplete="off"></label><label>პასუხი<textarea name="text" rows="9" maxlength="8000"></textarea></label><div class="row"><button type="button" class="btn ghost" data-ms="prev">წერილის ნახვა</button><button type="button" class="btn primary" data-ms="send">გაგზავნა</button></div><p class="note" aria-live="polite"></p><iframe title="წერილის ნახვა" sandbox="" hidden></iframe>';
-      const t=box.querySelector("textarea");box.querySelector("input").value=r.email;t.value=MSG.draft[r.id]||"გამარჯობა"+(r.name?", "+r.name:"")+"!\n\n\n\nციალი";t.addEventListener("input",()=>{MSG.draft[r.id]=t.value;});}
+      const t=box.querySelector("textarea");box.querySelector("input").value=r.email;t.value=MSG.draft[r.id]||"გამარჯობა"+(r.name&&r.name.trim()?", "+r.name.trim().split(/\s+/)[0]:"")+"! 💜\n\n\n\nპატივისცემით, ციალის გუნდი ✨";t.addEventListener("input",()=>{MSG.draft[r.id]=t.value;});}
     box.hidden=false;const t=box.querySelector("textarea");t.focus();const i=t.value.indexOf("\n\n");if(i>0&&!MSG.draft[r.id])t.setSelectionRange(i+2,i+2);return}
   const to=box.querySelector("input").value.trim(),text=box.querySelector("textarea").value.trim(),n=box.querySelector(".note"),fr=box.querySelector("iframe"),bs=box.querySelectorAll("button");
   n.className="note";if(a==="send"&&!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to)){n.className="note err";n.textContent="შეამოწმე ელფოსტა.";return}
-  if(text.replace(/^გამარჯობა.*!/,"").replace(/ციალი$/,"").trim().length<2){n.className="note err";n.textContent="ჯერ დაწერე პასუხი.";return}
+  if(text.replace(/^გამარჯობა.*/,"").replace(/პატივისცემით, ციალის გუნდი ✨$/,"").trim().length<2){n.className="note err";n.textContent="ჯერ დაწერე პასუხი.";return}
   bs.forEach(x=>x.disabled=true);n.textContent=a==="send"?"იგზავნება…":"იტვირთება…";let d=null,code="";
   try{const q=await ACCT.sb.functions.invoke("reply",{body:{id:r.id,to,text,preview:a==="prev"}});d=q.data;if(q.error){try{code=(await q.error.context.json()).error||"net";}catch(e){code="net";}}}catch(e){code="net";}
   bs.forEach(x=>x.disabled=false);
